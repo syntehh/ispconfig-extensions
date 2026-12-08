@@ -1,0 +1,3 @@
+<?php
+// ISPConfig extension "deploy": German is the source language of the texts (keys), nothing to translate.
+$wb = array();

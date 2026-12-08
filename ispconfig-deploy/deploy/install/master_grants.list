@@ -1,0 +1,6 @@
+# rights of the slave servers on the master tables (multiserver)
+deploy_server:SELECT,UPDATE
+deploy_site:SELECT,UPDATE
+deploy_job:SELECT,INSERT,UPDATE,DELETE
+deploy_release:SELECT,INSERT,UPDATE,DELETE
+deploy_upload:SELECT,UPDATE,DELETE

@@ -1,0 +1,12 @@
+# ISPConfig extension "deploy" - files in /usr/local/ispconfig
+# action:source(in the extension):target(relative to /usr/local/ispconfig)
+c:interface/deploy:interface/web/deploy
+c:lib/deploy_common.inc.php:interface/web/deploy/lib/deploy_common.inc.php
+c:lib/deploy_archive.inc.php:interface/web/deploy/lib/deploy_archive.inc.php
+c:lib/deploy_detect.inc.php:interface/web/deploy/lib/deploy_detect.inc.php
+d:install:interface/web/deploy/client
+c:client/ispc-deploy:interface/web/deploy/client/ispc-deploy
+d:install:interface/web/sites/lib/menu.d
+d:install:interface/web/admin/lib/menu.d
+c:interface/menu/sites_deploy.menu.php:interface/web/sites/lib/menu.d/deploy.menu.php
+c:interface/menu/admin_deploy.menu.php:interface/web/admin/lib/menu.d/deploy.menu.php

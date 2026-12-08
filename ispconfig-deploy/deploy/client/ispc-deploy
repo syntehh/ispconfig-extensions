@@ -1,0 +1,116 @@
+#!/usr/bin/env bash
+# ispc-deploy - deploy an archive (or directory) to an ISPConfig website through
+# the API of the ISPConfig extension "deploy".
+#
+#   ISPC_DEPLOY_URL=https://panel.example.com:8080/deploy/api.php \
+#   ISPC_DEPLOY_TOKEN=ispd_... \
+#   ispc-deploy build.zip [--label v1.2.3] [--mode replace|merge] [--subdir shop]
+#               [--strip auto|none|DIR] [--no-hooks] [--no-wait] [--insecure]
+#   ispc-deploy --git            deploy the configured Git branch instead of an archive
+#   ispc-deploy ./dist           a directory is zipped first (without .git)
+#
+# Needs curl, sha256sum and jq or python3. Exit code 0 = deployed, 1 = error,
+# 2 = deployment failed on the server.
+set -euo pipefail
+
+URL="${ISPC_DEPLOY_URL:-}"
+TOKEN="${ISPC_DEPLOY_TOKEN:-}"
+LABEL=""; MODE=""; SUBDIR=""; SUBDIR_SET=0; STRIP="auto"; HOOKS=1; WAIT=1; GIT=0
+INSECURE="${ISPC_DEPLOY_INSECURE:-0}"
+SRC=""
+
+die() { echo "ispc-deploy: $*" >&2; exit 1; }
+while [ $# -gt 0 ]; do
+  case "$1" in
+    --url) URL="$2"; shift 2 ;;
+    --token) TOKEN="$2"; shift 2 ;;
+    --label) LABEL="$2"; shift 2 ;;
+    --mode) MODE="$2"; shift 2 ;;
+    --subdir) SUBDIR="$2"; SUBDIR_SET=1; shift 2 ;;
+    --strip) STRIP="$2"; shift 2 ;;
+    --no-hooks) HOOKS=0; shift ;;
+    --no-wait) WAIT=0; shift ;;
+    --insecure|-k) INSECURE=1; shift ;;
+    --git) GIT=1; shift ;;
+    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -*) die "unbekannte Option $1" ;;
+    *) SRC="$1"; shift ;;
+  esac
+done
+[ -n "$URL" ] || die "ISPC_DEPLOY_URL fehlt"
+[ -n "$TOKEN" ] || die "ISPC_DEPLOY_TOKEN fehlt"
+[ "$STRIP" = "none" ] && STRIP=""
+
+CURL=(curl -sS --fail-with-body --retry 3 --retry-delay 2 --connect-timeout 20 -H "Authorization: Bearer $TOKEN")
+[ "$INSECURE" = "1" ] && CURL+=(-k)
+
+json() { # json <key path like job.status> < input
+  if command -v jq >/dev/null 2>&1; then jq -r ".$1 // empty"; else
+    python3 -c 'import json,sys
+d=json.load(sys.stdin)
+for k in sys.argv[1].split("."):
+    d=d.get(k) if isinstance(d,dict) else None
+    if d is None: break
+print("" if d is None else (json.dumps(d) if isinstance(d,(list,dict)) else d))' "$1"; fi
+}
+call() { # call <action> [curl args...]
+  local action="$1"; shift
+  local out
+  if ! out=$("${CURL[@]}" "$@" "$URL?action=$action"); then
+    echo "$out" | json error >&2 || true
+    die "Anfrage $action fehlgeschlagen"
+  fi
+  printf '%s' "$out"
+}
+
+TMP=$(mktemp -d); trap 'rm -rf "$TMP"' EXIT
+FORM=(--data-urlencode "label=$LABEL" --data-urlencode "strip=$STRIP" -d "hooks=$HOOKS")
+[ -n "$MODE" ] && FORM+=(-d "mode=$MODE")
+[ "$SUBDIR_SET" = "1" ] && FORM+=(--data-urlencode "subdir=$SUBDIR")
+
+if [ "$GIT" = "1" ]; then
+  RES=$(call deploy -X POST -d "source=git" "${FORM[@]}")
+else
+  [ -n "$SRC" ] || die "Archiv oder Verzeichnis angeben"
+  if [ -d "$SRC" ]; then
+    command -v zip >/dev/null || die "zip fehlt (zum Packen des Verzeichnisses)"
+    (cd "$SRC" && zip -qr "$TMP/deploy.zip" . -x '.git/*')
+    FILE="$TMP/deploy.zip"; NAME="$(basename "$(cd "$SRC" && pwd)").zip"
+  else
+    [ -f "$SRC" ] || die "$SRC nicht gefunden"
+    FILE="$SRC"; NAME="$(basename "$SRC")"
+  fi
+  SIZE=$(stat -c%s "$FILE" 2>/dev/null || stat -f%z "$FILE")
+  SHA=$(sha256sum "$FILE" | cut -d' ' -f1)
+  echo "Upload $NAME ($SIZE Bytes)"
+  RES=$(call upload_start -X POST --data-urlencode "filename=$NAME" -d "size=$SIZE" -d "sha256=$SHA")
+  UPID=$(echo "$RES" | json upload_id); CS=$(echo "$RES" | json chunk_size); N=$(echo "$RES" | json chunks)
+  [ -n "$UPID" ] || die "Upload konnte nicht gestartet werden"
+  for ((i = 0; i < N; i++)); do
+    dd if="$FILE" of="$TMP/chunk" bs="$CS" skip="$i" count=1 status=none
+    CSHA=$(sha256sum "$TMP/chunk" | cut -d' ' -f1)
+    call "upload_chunk&upload_id=$UPID&index=$i" -X POST -H "Content-Type: application/octet-stream" -H "X-Chunk-SHA256: $CSHA" --data-binary @"$TMP/chunk" >/dev/null
+    printf '\r  %d/%d' "$((i + 1))" "$N"
+  done
+  echo
+  call upload_finish -X POST -d "upload_id=$UPID" -d "sha256=$SHA" >/dev/null
+  RES=$(call deploy -X POST -d "upload_id=$UPID" "${FORM[@]}")
+fi
+
+JOB=$(echo "$RES" | json job_id)
+[ -n "$JOB" ] || die "kein Job angelegt"
+echo "Job #$JOB angelegt"
+[ "$WAIT" = "1" ] || exit 0
+
+OFF=0
+while true; do
+  R=$("${CURL[@]}" -G -d "job_id=$JOB" -d "offset=$OFF" -d "wait=1" "$URL?action=job") || { sleep 3; continue; }
+  LOG=$(echo "$R" | json job.log)
+  [ -n "$LOG" ] && printf '%s\n' "$LOG"
+  OFF=$(echo "$R" | json job.log_offset)
+  ST=$(echo "$R" | json job.status)
+  case "$ST" in
+    success) echo "Deployment erfolgreich."; exit 0 ;;
+    failed|cancelled) echo "Deployment fehlgeschlagen: $(echo "$R" | json job.result.error)" >&2; exit 2 ;;
+  esac
+done

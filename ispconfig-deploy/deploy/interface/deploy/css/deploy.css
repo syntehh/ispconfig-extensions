@@ -1,0 +1,36 @@
+/* ISPConfig extension "deploy" */
+.deploy-root [hidden] { display: none !important; }
+.deploy-root .deploy-tabs { margin-bottom: 15px; }
+.deploy-root .deploy-pane { display: none; }
+.deploy-root .deploy-pane.active { display: block; }
+.deploy-root .deploy-status-line p { margin: 0 0 12px; color: #555; }
+.deploy-root .deploy-sources { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+.deploy-root .deploy-source { border: 1px solid #ccc; border-radius: 3px; padding: 6px 12px; font-weight: normal; cursor: pointer; margin: 0; }
+.deploy-root .deploy-source.active { border-color: #337ab7; background: #eef4fb; }
+.deploy-root .deploy-source input { margin-right: 4px; }
+.deploy-root .deploy-drop { border: 2px dashed #b9c4cf; border-radius: 4px; padding: 34px 16px; text-align: center; cursor: pointer; background: #fafbfc; transition: background .15s, border-color .15s; }
+.deploy-root .deploy-drop:hover, .deploy-root .deploy-drop:focus, .deploy-root .deploy-drop.over { border-color: #337ab7; background: #eef4fb; outline: none; }
+.deploy-root .deploy-drop-inner strong { display: block; font-size: 16px; margin-bottom: 4px; }
+.deploy-root .deploy-drop-inner span, .deploy-root .deploy-drop-inner small { display: block; color: #777; }
+.deploy-root .deploy-progress { margin-top: 12px; }
+.deploy-root .deploy-progress .progress { margin: 6px 0; }
+.deploy-root .deploy-inline { display: flex; gap: 6px; align-items: center; }
+.deploy-root .deploy-inline select { flex: 1; }
+.deploy-root .deploy-inline-select { display: inline-block; width: auto; margin-left: 6px; }
+.deploy-root .deploy-mono, .deploy-root .deploy-log, .deploy-root .deploy-files, .deploy-root .deploy-code, .deploy-root .deploy-key { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; }
+.deploy-root .deploy-log { max-height: 460px; min-height: 120px; overflow: auto; white-space: pre-wrap; word-break: break-all; background: #1e2329; color: #d6dde5; border: 0; }
+.deploy-root .deploy-files { max-height: 260px; overflow: auto; }
+.deploy-root .deploy-key, .deploy-root .deploy-code { white-space: pre-wrap; word-break: break-all; }
+.deploy-root .deploy-summary { margin-bottom: 10px; }
+.deploy-root .deploy-detect { margin: 10px 0; }
+.deploy-root .deploy-options { margin-top: 14px; }
+.deploy-root .deploy-go { margin-top: 10px; padding-top: 12px; border-top: 1px solid #eee; }
+.deploy-root .deploy-details { margin: 8px 0; }
+.deploy-root .deploy-details summary { cursor: pointer; color: #337ab7; }
+.deploy-root .deploy-sql .form-inline { margin: 6px 0; }
+.deploy-root .deploy-newdb { margin-left: 20px; }
+.deploy-root .deploy-narrow { max-width: 160px; }
+.deploy-root .deploy-help { margin-top: -6px; }
+.deploy-root .deploy-token { display: inline-block; margin-top: 6px; font-size: 13px; user-select: all; }
+.deploy-root .deploy-table td { vertical-align: middle !important; }
+.deploy-root .deploy-phase { margin-bottom: 6px; }
