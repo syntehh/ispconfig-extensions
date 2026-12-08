@@ -1,0 +1,47 @@
+<div class='page-header'>
+	<h1><tmpl_var name="list_head_txt"></h1>
+</div>
+<p><tmpl_var name="list_desc_txt"></p>
+
+<tmpl_if name="msg">
+<div class="alert alert-success clear">{tmpl_var name='msg'}</div>
+</tmpl_if>
+<tmpl_if name="error">
+<div class="alert alert-danger clear">{tmpl_var name='error'}</div>
+</tmpl_if>
+
+<p class="fieldset-legend">{tmpl_var name="toolsarea_head_txt"}</p>
+<p>{tmpl_var name='sync_button'} <tmpl_if name="pending_txt">&nbsp; <span class="label label-info">{tmpl_var name='pending_txt'}</span></tmpl_if></p>
+
+<p class="fieldset-legend"><tmpl_var name="list_head_txt"></p>
+<div class="table-wrapper marginTop15">
+<table class="table">
+	<thead class="dark form-group-sm">
+		<tr>
+			<th><tmpl_var name="name_txt"></th>
+			<th class="tiny-col"><tmpl_var name="type_txt"></th>
+			<th class="tiny-col"><tmpl_var name="version_txt"></th>
+			<th class="small-col"><tmpl_var name="state_txt"></th>
+			<th><tmpl_var name="in_use_txt"></th>
+			<th class="small-col text-right"></th>
+		</tr>
+	</thead>
+	<tbody>
+		<tmpl_loop name="records">
+		<tr>
+			<td>{tmpl_var name="name"}<tmpl_if name="details"><br><small class="text-muted">{tmpl_var name="details"}</small></tmpl_if></td>
+			<td>{tmpl_var name="type"}</td>
+			<td>{tmpl_var name="version"}</td>
+			<td>{tmpl_var name="state"}</td>
+			<td>{tmpl_var name="sites"}</td>
+			<td class="text-right">{tmpl_var name="actions"}</td>
+		</tr>
+		</tmpl_loop>
+		<tmpl_unless name="records">
+		<tr><td colspan="6">{tmpl_var name='no_entries_txt'}</td></tr>
+		</tmpl_unless>
+	</tbody>
+</table>
+</div>
+<p class="fieldset-legend"><tmpl_var name="howto_head_txt"></p>
+<p>{tmpl_var name='howto_txt'}</p>

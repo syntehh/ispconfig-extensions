@@ -1,0 +1,10 @@
+# <action>:<source in extension dir>:<target below /usr/local/ispconfig>
+# c = copy, s = symlink, d = directory
+# - Panel pages (no module.conf.php: no own tab, reached through System).
+#   lib/plugin.d is picked up by the core plugin loader at login.
+# - menu.d of the admin module adds the entry below "Directive Snippets".
+c:interface/module:interface/web/webpresets
+# ISPConfig 3.3.3 ships no admin/lib/menu.d any more: "c" does not create the folder and skips the file silently
+d:install:interface/web/admin/lib/menu.d
+c:interface/menu/webpresets.menu.php:interface/web/admin/lib/menu.d/webpresets.menu.php
+c:lib/webpresets_catalog.inc.php:interface/lib/classes/webpresets_catalog.inc.php
