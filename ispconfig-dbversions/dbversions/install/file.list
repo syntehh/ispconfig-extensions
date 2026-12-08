@@ -1,0 +1,15 @@
+# Aktion:Quelle:Ziel (relativ zu /usr/local/ispconfig)
+# Panel
+c:interface:interface/web/dbversions
+c:lib/dbversions_catalog.inc.php:interface/web/dbversions/lib/dbversions_catalog.inc.php
+c:version:interface/web/dbversions/version
+# ISPConfig 3.3.3 liefert admin/lib/menu.d nicht mehr mit: "c" legt den Ordner nicht an und überspringt die Datei stillschweigend
+d:install:interface/web/admin/lib/menu.d
+c:interface/menu/dbversions.menu.php:interface/web/admin/lib/menu.d/dbversions.menu.php
+c:interface/limits/dbversions.php:interface/web/client/lib/limits.d/dbversions.php
+# Server
+c:server/lib:server/lib/dbversions
+c:lib/dbversions_catalog.inc.php:server/lib/dbversions/dbversions_catalog.inc.php
+c:server/dbversions_plugin.inc.php:server/plugins-available/dbversions_plugin.inc.php
+s:server/dbversions_plugin.inc.php:server/plugins-enabled/dbversions_plugin.inc.php
+c:server/cron/500-dbversions_monitor.inc.php:server/lib/classes/cron.d/500-dbversions_monitor.inc.php

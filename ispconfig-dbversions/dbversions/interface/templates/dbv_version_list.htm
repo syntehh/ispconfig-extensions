@@ -1,0 +1,46 @@
+<div class='page-header'><h1>{tmpl_var name="title_txt"}</h1></div>
+<tmpl_if name="error"><div class="alert alert-danger">{tmpl_var name="error"}</div></tmpl_if>
+<tmpl_if name="msg"><div class="alert alert-success">{tmpl_var name="msg"}</div></tmpl_if>
+<p>{tmpl_var name="intro_txt"}</p>
+<div class="panel" style="padding:20px">
+	<div class="form-group">
+		<label for="dbv_engine" class="col-sm-3 control-label">{tmpl_var name='engine_txt'}</label>
+		<div class="col-sm-9"><select name="engine" id="dbv_engine" class="form-control"><option value="mysql">MySQL</option><option value="mariadb">MariaDB</option><option value="pgsql">PostgreSQL</option></select></div>
+	</div>
+	<div class="form-group">
+		<label for="dbv_version" class="col-sm-3 control-label">{tmpl_var name='version_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="version" id="dbv_version" class="form-control" placeholder="16.8" /></div>
+	</div>
+	<div class="form-group">
+		<label for="dbv_label" class="col-sm-3 control-label">{tmpl_var name='label_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="label" id="dbv_label" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="dbv_eol" class="col-sm-3 control-label">{tmpl_var name='eol_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="eol" id="dbv_eol" class="form-control" placeholder="2028-11" /></div>
+	</div>
+	<div class="form-group">
+		<label class="col-sm-3 control-label"></label>
+		<div class="col-sm-9"><label style="font-weight:normal"><input type="checkbox" name="enable" value="1" checked="checked" /> {tmpl_var name='enable_txt'}</label></div>
+	</div>
+	<input type="hidden" name="action" id="dbv_action" value="add" />
+	<input type="hidden" name="version_id" id="dbv_version_id" value="0" />
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" onclick="jQuery('#dbv_action').val('add');" data-submit-form="pageForm" data-form-action="dbversions/version_list.php">{tmpl_var name='add_txt'}</button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="dbversions/server_list.php">{tmpl_var name='back_txt'}</button>
+	</div></div>
+</div>
+<div class="panel">
+	<div class="table-wrapper marginTop15">
+		<table class="table">
+			<thead class="dark form-group-sm"><tr><th>{tmpl_var name='version_txt'}</th><th>{tmpl_var name='image_txt'}</th><th>{tmpl_var name='eol_txt'}</th><th>{tmpl_var name='used_txt'}</th><th></th></tr></thead>
+			<tbody>
+			<tmpl_loop name="records">
+				<tr><td>{tmpl_var name='label'}</td><td><code>{tmpl_var name='image'}</code></td><td>{tmpl_var name='eol'}</td><td>{tmpl_var name='used'}</td>
+				<td class="text-right"><tmpl_if name="deletable"><button type="button" class="btn btn-default formbutton-danger formbutton-narrow" title="{tmpl_var name='delete_txt'}" onclick="jQuery('#dbv_action').val('delete'); jQuery('#dbv_version_id').val('{tmpl_var name='version_id'}');" data-submit-form="pageForm" data-form-action="dbversions/version_list.php"><span class="icon icon-delete"></span></button></tmpl_if></td></tr>
+			</tmpl_loop>
+			</tbody>
+		</table>
+		<tmpl_unless name="records"><p style="padding:10px">{tmpl_var name='none_txt'}</p></tmpl_unless>
+	</div>
+</div>

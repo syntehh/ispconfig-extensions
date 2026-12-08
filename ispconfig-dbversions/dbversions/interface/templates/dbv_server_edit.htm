@@ -1,0 +1,116 @@
+<div class='page-header'><h1>{tmpl_var name="title_txt"}: {tmpl_var name="server_name"}</h1></div>
+<tmpl_if name="error"><div class="alert alert-danger">{tmpl_var name="error"}</div></tmpl_if>
+<tmpl_if name="msg"><div class="alert alert-success">{tmpl_var name="msg"}</div></tmpl_if>
+<div class="panel" style="padding:20px">
+	<div class="form-group">
+		<label class="col-sm-3 control-label">{tmpl_var name='docker_txt'}</label>
+		<div class="col-sm-9"><p class="form-control-static"><span class="label label-<tmpl_if name='docker_ok'>success<tmpl_else>warning</tmpl_if>">{tmpl_var name='docker_state'}</span></p></div>
+	</div>
+	<div class="form-group">
+		<label for="enabled" class="col-sm-3 control-label">{tmpl_var name='enabled_txt'}</label>
+		<div class="col-sm-9"><input type="checkbox" name="enabled" id="enabled" value="y" {tmpl_var name='enabled_checked'} /></div>
+	</div>
+	<div class="form-group">
+		<label class="col-sm-3 control-label">{tmpl_var name='versions_txt'}</label>
+		<div class="col-sm-9">
+			<tmpl_if name="rate_limited"><div class="alert alert-warning">{tmpl_var name='rate_limit_txt'}</div></tmpl_if>
+			<div class="alert alert-info" style="margin-bottom:10px">{tmpl_var name='versions_help'} {tmpl_var name='eol_warn_txt'}</div>
+			<tmpl_loop name="version_groups">
+			<div class="dbv-vgroup" data-engine="{tmpl_var name='engine'}">
+				<div class="dbv-vgroup-head"><strong>{tmpl_var name='engine_label'}</strong> <span class="text-muted">(<span class="dbv-vcount">{tmpl_var name='checked_count'}</span>/{tmpl_var name='count'})</span>
+					<a href="#" data-dbv-select="all">{tmpl_var name='select_all_txt'}</a> · <a href="#" data-dbv-select="supported">{tmpl_var name='select_supported_txt'}</a> · <a href="#" data-dbv-select="none">{tmpl_var name='select_none_txt'}</a></div>
+				<div class="dbv-vlist">
+				<tmpl_loop name="items">
+					<label class="dbv-vitem<tmpl_if name='eol_past'> dbv-eol</tmpl_if>" title="{tmpl_var name='image'}"><input type="checkbox" name="versions[]" value="{tmpl_var name='key'}" data-supported="{tmpl_var name='supported'}" {tmpl_var name='checked'} /> {tmpl_var name='label'}
+						<small><tmpl_if name='eol'><tmpl_if name='eol_past'><span class="text-danger">{tmpl_var name='eol'}</span><tmpl_else>{tmpl_var name='eol'}</tmpl_if></tmpl_if><tmpl_if name='custom'> · {tmpl_var name='custom_txt'}</tmpl_if><tmpl_if name='no_tls'> · {tmpl_var name='no_tls_txt'}</tmpl_if> · <tmpl_if name='pulled'><span class="text-success">{tmpl_var name='pulled_txt'}</span><tmpl_else>{tmpl_var name='not_pulled_txt'}</tmpl_if><tmpl_if name='pull_error'> · <span class="text-danger" title="{tmpl_var name='pull_error'}">{tmpl_var name='pull_error_txt'}</span></tmpl_if></small></label>
+				</tmpl_loop>
+				</div>
+			</div>
+			</tmpl_loop>
+			<p><a href="#" data-load-content="dbversions/version_list.php">{tmpl_var name='custom_versions_txt'} &raquo;</a></p>
+		</div>
+	</div>
+	<div class="form-group">
+		<label class="col-sm-3 control-label">{tmpl_var name='ports_txt'}</label>
+		<div class="col-sm-4"><input type="number" name="port_min" value="{tmpl_var name='port_min'}" class="form-control" /></div>
+		<div class="col-sm-1 text-center"><p class="form-control-static">–</p></div>
+		<div class="col-sm-4"><input type="number" name="port_max" value="{tmpl_var name='port_max'}" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="bind_ip" class="col-sm-3 control-label">{tmpl_var name='bind_ip_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="bind_ip" id="bind_ip" value="{tmpl_var name='bind_ip'}" class="form-control" /><span class="help-block">{tmpl_var name='bind_ip_help'}</span></div>
+	</div>
+	<div class="form-group">
+		<label for="remote_enabled" class="col-sm-3 control-label">{tmpl_var name='remote_enabled_txt'}</label>
+		<div class="col-sm-9"><input type="checkbox" name="remote_enabled" id="remote_enabled" value="y" {tmpl_var name='remote_enabled_checked'} /></div>
+	</div>
+	<div class="form-group">
+		<label for="remote_ip" class="col-sm-3 control-label">{tmpl_var name='remote_ip_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="remote_ip" id="remote_ip" value="{tmpl_var name='remote_ip'}" class="form-control" placeholder="{tmpl_var name='server_ip_hint'}" /><span class="help-block">{tmpl_var name='remote_ip_help'} ({tmpl_var name='server_ip_hint'}).</span></div>
+	</div>
+	<div class="form-group">
+		<label for="firewall" class="col-sm-3 control-label">{tmpl_var name='firewall_txt'}</label>
+		<div class="col-sm-9"><input type="checkbox" name="firewall" id="firewall" value="y" {tmpl_var name='firewall_checked'} /><span class="help-block">{tmpl_var name='firewall_help'}</span></div>
+	</div>
+	<div class="form-group">
+		<label for="memory_default" class="col-sm-3 control-label">{tmpl_var name='memory_default_txt'}</label>
+		<div class="col-sm-9"><div class="input-group"><input type="number" name="memory_default" id="memory_default" value="{tmpl_var name='memory_default'}" class="form-control" /><span class="input-group-addon">MB</span></div></div>
+	</div>
+	<div class="form-group">
+		<label for="memory_max" class="col-sm-3 control-label">{tmpl_var name='memory_max_txt'}</label>
+		<div class="col-sm-9"><div class="input-group"><input type="number" name="memory_max" id="memory_max" value="{tmpl_var name='memory_max'}" class="form-control" /><span class="input-group-addon">MB</span></div></div>
+	</div>
+	<div class="form-group">
+		<label for="cpu_limit" class="col-sm-3 control-label">{tmpl_var name='cpu_limit_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="cpu_limit" id="cpu_limit" value="{tmpl_var name='cpu_limit'}" class="form-control" /><span class="help-block">{tmpl_var name='cpu_limit_help'}</span></div>
+	</div>
+	<div class="form-group">
+		<label for="data_dir" class="col-sm-3 control-label">{tmpl_var name='data_dir_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="data_dir" id="data_dir" value="{tmpl_var name='data_dir'}" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="backup_dir" class="col-sm-3 control-label">{tmpl_var name='backup_dir_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="backup_dir" id="backup_dir" value="{tmpl_var name='backup_dir'}" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="backup_keep_manual" class="col-sm-3 control-label">{tmpl_var name='backup_keep_manual_txt'}</label>
+		<div class="col-sm-9"><input type="number" name="backup_keep_manual" id="backup_keep_manual" value="{tmpl_var name='backup_keep_manual'}" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="docker_bin" class="col-sm-3 control-label">{tmpl_var name='docker_bin_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="docker_bin" id="docker_bin" value="{tmpl_var name='docker_bin'}" class="form-control" /></div>
+	</div>
+	<div class="form-group">
+		<label for="image_registry" class="col-sm-3 control-label">{tmpl_var name='registry_txt'}</label>
+		<div class="col-sm-9"><input type="text" name="image_registry" id="image_registry" value="{tmpl_var name='image_registry'}" class="form-control" placeholder="mirror.gcr.io/library" /><span class="help-block">{tmpl_var name='registry_help'}</span></div>
+	</div>
+	<input type="hidden" name="id" value="{tmpl_var name='id'}" />
+	<input type="hidden" name="save" value="1" />
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" data-submit-form="pageForm" data-form-action="dbversions/server_edit.php">{tmpl_var name='btn_save_txt'}</button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="dbversions/server_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+	</div></div>
+</div>
+<style>
+.dbv-vgroup { border: 1px solid #ddd; border-radius: 3px; margin-bottom: 10px; }
+.dbv-vgroup-head { background: #f5f5f5; padding: 6px 10px; border-bottom: 1px solid #ddd; }
+.dbv-vgroup-head a { font-size: 12px; margin-left: 4px; }
+.dbv-vlist { padding: 6px 10px; columns: 2; }
+.dbv-vitem { display: block; font-weight: normal; margin: 2px 0; break-inside: avoid; }
+.dbv-vitem small { color: #777; display: block; margin-left: 18px; }
+.dbv-eol { color: #888; }
+@media (max-width: 991px) { .dbv-vlist { columns: 1; } }
+</style>
+<script type="text/javascript">
+jQuery('.dbv-vgroup').on('click', '[data-dbv-select]', function(e) {
+	e.preventDefault();
+	var g = jQuery(this).closest('.dbv-vgroup'), mode = jQuery(this).data('dbv-select');
+	g.find('input[type=checkbox]').each(function() {
+		jQuery(this).prop('checked', mode === 'all' || (mode === 'supported' && jQuery(this).data('supported') == 1));
+	});
+	g.find('.dbv-vcount').text(g.find('input:checked').length);
+});
+jQuery('.dbv-vgroup').on('change', 'input[type=checkbox]', function() {
+	var g = jQuery(this).closest('.dbv-vgroup'); g.find('.dbv-vcount').text(g.find('input:checked').length);
+});
+</script>

@@ -1,0 +1,61 @@
+<!-- dbversions: erweiterte Einstellungen, Status und Backups -->
+            <div id="dbv-advanced-wrap">
+                <div class="dbv-advanced-head"><a href="#" id="dbv-advanced-toggle"><strong>{tmpl_var name='dbv_advanced_txt'} &gt;&gt;</strong></a></div>
+                <div id="dbv-advanced" style="display:none">
+                    <div id="dbv-advanced-core"></div>
+                    <div class="dbv-container-only">
+                        <div class="form-group">
+                            <label for="dbv_ssl_enforce" class="col-sm-3 control-label">{tmpl_var name='dbv_ssl_enforce_txt'} <span class="dbv-help" title="{tmpl_var name='dbv_ssl_enforce_help'}">?</span></label>
+                            <div class="col-sm-9"><input type="checkbox" name="dbv_ssl_enforce" id="dbv_ssl_enforce" value="y" {tmpl_var name='dbv_ssl_enforce_checked'} /></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dbv_timezone" class="col-sm-3 control-label">{tmpl_var name='dbv_timezone_txt'}</label>
+                            <div class="col-sm-9"><select name="dbv_timezone" id="dbv_timezone" class="form-control">{tmpl_var name='dbv_timezone_options'}</select></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dbv_update_schedule" class="col-sm-3 control-label">{tmpl_var name='dbv_update_schedule_txt'} <span class="dbv-help" title="{tmpl_var name='dbv_update_schedule_help'}">?</span></label>
+                            <div class="col-sm-9"><select name="dbv_update_schedule" id="dbv_update_schedule" class="form-control">{tmpl_var name='dbv_update_schedule_options'}</select></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dbv_memory_limit" class="col-sm-3 control-label">{tmpl_var name='dbv_memory_txt'} <span class="dbv-help" title="{tmpl_var name='dbv_memory_help'}">?</span></label>
+                            <div class="col-sm-9"><div class="input-group"><input type="number" min="256" max="{tmpl_var name='dbv_memory_max'}" step="64" name="dbv_memory_limit" id="dbv_memory_limit" value="{tmpl_var name='dbv_memory_limit'}" class="form-control" /><span class="input-group-addon">MB</span></div>
+                            <span class="help-block">max. {tmpl_var name='dbv_memory_max'} MB</span></div>
+                        </div>
+                        <div class="form-group">
+                            <div class="col-sm-3"></div>
+                            <div class="col-sm-9"><div class="alert alert-info dbv-info"><span class="icon icon-info"></span> {tmpl_var name='dbv_info_txt'}</div></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="dbv_settings" class="col-sm-3 control-label">{tmpl_var name='dbv_settings_txt'} <span class="dbv-help" title="{tmpl_var name='dbv_settings_help'}">?</span></label>
+                            <div class="col-sm-9"><textarea name="dbv_settings" id="dbv_settings" class="form-control" rows="8" spellcheck="false" style="font-family:monospace">{tmpl_var name='dbv_settings'}</textarea></div>
+                        </div>
+                        <div class="form-group">
+                            <label class="col-sm-3 control-label">{tmpl_var name='dbv_directives_txt'} <span class="dbv-help" title="{tmpl_var name='dbv_directives_help'}">?</span></label>
+                            <div class="col-sm-9"><ul id="dbv-directives" class="dbv-directives"></ul></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="dbv-status-wrap" class="dbv-container-only" style="display:none">
+                <div class="dbv-advanced-head"><strong>{tmpl_var name='dbv_status_txt'}</strong></div>
+                <div id="dbv-status"></div>
+            </div>
+<style>
+#dbv-advanced-wrap .dbv-advanced-head, #dbv-status-wrap .dbv-advanced-head { border: 1px solid #ddd; background: #f5f5f5; padding: 8px 12px; margin: 15px 0; border-radius: 3px; }
+.dbv-help { display: inline-block; width: 15px; height: 15px; line-height: 15px; border-radius: 50%; background: #337ab7; color: #fff; font-size: 10px; text-align: center; cursor: help; vertical-align: super; }
+.dbv-directives { columns: 2; font-family: monospace; font-size: 12px; padding-left: 18px; margin: 0; }
+.dbv-directives li { cursor: pointer; break-inside: avoid; }
+.dbv-directives li:hover code { text-decoration: underline; }
+.dbv-directives li span { color: #777; font-family: sans-serif; }
+.dbv-status-table td { padding: 3px 12px 3px 0; vertical-align: top; }
+.dbv-status-table td:first-child { color: #666; white-space: nowrap; }
+.dbv-badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; color: #fff; background: #777; }
+.dbv-ok { background: #3c763d; } .dbv-warn { background: #b58a1b; } .dbv-bad { background: #a94442; }
+.dbv-log { max-height: 320px; overflow: auto; font-size: 11px; background: #222; color: #ddd; padding: 8px; white-space: pre-wrap; }
+.dbv-buttons .btn { margin: 0 6px 6px 0; }
+.dbv-backups td, .dbv-backups th { padding: 4px 10px 4px 0; }
+.dbv-msg { margin: 8px 0; }
+@media (max-width: 767px) { .dbv-directives { columns: 1; } }
+</style>
+<script type="text/javascript">window.dbvForm = {tmpl_var name='dbv_js'};</script>
+<script type="text/javascript" src="dbversions/js/dbversions.js?v={tmpl_var name='dbv_asset_version'}"></script>

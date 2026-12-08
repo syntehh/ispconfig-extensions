@@ -1,0 +1,17 @@
+<div class="form-group" id="dbv-version-group">
+                <tmpl_if name="dbv_type_locked">
+                    <label for="type_disabled" class="col-sm-3 control-label">{tmpl_var name='dbv_version_txt'}</label>
+                    <div class="col-sm-9"><select name="type_disabled" id="type_disabled" class="form-control" disabled="disabled">
+                        {tmpl_var name='dbv_type_options'}
+                    </select>
+                    <input type="hidden" name="type" id="type_hidden" value="{tmpl_var name='dbv_current_type'}" />
+                    <span class="help-block dbv-container-only">{tmpl_var name='dbv_version_locked_txt'}</span></div>
+                <tmpl_else>
+                    <label for="type" class="col-sm-3 control-label">{tmpl_var name='dbv_version_txt'}</label>
+                    <div class="col-sm-9"><select name="type" id="type" class="form-control">
+                        {tmpl_var name='dbv_type_options'}
+                    </select>
+                    <tmpl_if name="dbv_current_type"><span class="help-block dbv-container-only">{tmpl_var name='dbv_version_locked_txt'}</span><tmpl_else><span class="help-block dbv-container-only">{tmpl_var name='dbv_version_new_txt'}</span></tmpl_if></div>
+                </tmpl_if>
+                <div class="col-sm-3"></div><div class="col-sm-9"><div class="alert alert-warning" id="dbv-eol-warning" style="display:none;margin:8px 0 0"></div></div>
+            </div>

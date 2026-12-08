@@ -1,0 +1,5 @@
+# Rechte der Slave-Server (ispcsrv*) auf die Master-Tabellen
+dbversions_server:SELECT,UPDATE
+dbversions_status:SELECT,INSERT,UPDATE,DELETE
+dbversions_backup:SELECT,INSERT,UPDATE,DELETE
+dbversions_version:SELECT
