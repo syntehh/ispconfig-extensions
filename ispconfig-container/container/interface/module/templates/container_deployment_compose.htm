@@ -1,0 +1,10 @@
+<div id="ctr-deploy" data-id="{tmpl_var name='deployment_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}" data-status="{tmpl_var name='status_json'}" data-lng="{tmpl_var name='js_lng'}" data-tab="compose">
+	<p>{tmpl_var name='effective_desc_txt'}</p>
+	<tmpl_if name="effective_compose"><pre class="ctr-log">{tmpl_var name='effective_compose'}</pre><tmpl_else><p class="text-muted">{tmpl_var name='effective_empty_txt'}</p></tmpl_if>
+	<details><summary>{tmpl_var name='original_compose_txt'}</summary><pre class="ctr-log">{tmpl_var name='original_compose'}</pre></details>
+</div>
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-load-content="container/container_deployment_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<script type="text/javascript" src="container/js/deployment.js?v=1.1.2"></script>

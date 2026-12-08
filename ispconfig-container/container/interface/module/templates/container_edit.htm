@@ -1,0 +1,246 @@
+<tmpl_if name="show_status">
+<style>
+	#ctr-status .ctr-grid { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 6px 0 12px; }
+	#ctr-status .ctr-grid > div { min-width: 150px; }
+	#ctr-status .ctr-k { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .04em; opacity: .65; }
+	#ctr-status .ctr-v { font-size: 14px; font-variant-numeric: tabular-nums; }
+	#ctr-status .ctr-bar { height: 4px; background: rgba(127,127,127,.25); border-radius: 2px; margin-top: 3px; width: 140px; }
+	#ctr-status .ctr-bar > span { display: block; height: 4px; border-radius: 2px; background: #5cb85c; }
+	#ctr-status .ctr-actions .btn { margin: 0 4px 6px 0; }
+	#ctr-status .ctr-state { font-size: 13px; padding: 4px 10px; }
+	#ctr-status code { white-space: nowrap; }
+	#ctr-status pre { margin: 6px 0 0; white-space: pre-wrap; }
+	#ctr-msg { display: none; margin: 8px 0; }
+</style>
+<div id="ctr-status" class="panel panel-default" data-id="{tmpl_var name='container_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}">
+	<div class="panel-heading"><strong>{tmpl_var name='status_head_txt'}</strong>
+		<span id="ctr-state" class="label label-{tmpl_var name='state_class'} ctr-state">{tmpl_var name='state_txt'}</span>
+		<tmpl_if name="health"><span class="label label-info ctr-state">{tmpl_var name='health_txt'}: {tmpl_var name='health'}</span></tmpl_if>
+		<span id="ctr-pending" class="text-muted" style="display:none; margin-left:8px;"><i class="fa fa-refresh fa-spin"></i> {tmpl_var name='changes_pending_txt'}</span>
+	</div>
+	<div class="panel-body">
+		<tmpl_if name="status_text"><p class="text-warning">{tmpl_var name='status_text'}</p></tmpl_if>
+		<tmpl_if name="last_error"><div class="alert alert-danger"><strong>{tmpl_var name='last_error_txt'}:</strong><pre>{tmpl_var name='last_error'}</pre></div></tmpl_if>
+
+		<div class="ctr-grid">
+			<div><span class="ctr-k">{tmpl_var name='cpu_txt'}</span><span class="ctr-v" id="ctr-cpu">{tmpl_var name='cpu_percent'} %</span></div>
+			<div><span class="ctr-k">{tmpl_var name='memory_txt'}</span><span class="ctr-v" id="ctr-mem">{tmpl_var name='mem_usage'} / {tmpl_var name='mem_limit'}</span>
+				<div class="ctr-bar"><span id="ctr-membar" style="width: {tmpl_var name='mem_percent'}%"></span></div></div>
+			<div><span class="ctr-k">{tmpl_var name='pids_txt'}</span><span class="ctr-v" id="ctr-pids">{tmpl_var name='pids'}</span></div>
+			<div><span class="ctr-k">{tmpl_var name='network_txt'}</span><span class="ctr-v">{tmpl_var name='net_io'}</span></div>
+			<div><span class="ctr-k">{tmpl_var name='disk_io_txt'}</span><span class="ctr-v">{tmpl_var name='blk_io'}</span></div>
+			<div><span class="ctr-k">{tmpl_var name='started_txt'}</span><span class="ctr-v">{tmpl_var name='started_at'}</span></div>
+			<div><span class="ctr-k">{tmpl_var name='image_id_txt'}</span><span class="ctr-v"><code>{tmpl_var name='image_id'}</code></span></div>
+			<div><span class="ctr-k">{tmpl_var name='updated_txt'}</span><span class="ctr-v" id="ctr-updated">{tmpl_var name='updated'}</span></div>
+		</div>
+
+		<div class="ctr-grid">
+			<div><span class="ctr-k">{tmpl_var name='endpoints_txt'}</span>
+				<tmpl_loop name="endpoints"><div class="ctr-v"><code>{tmpl_var name='endpoint'}</code> &rarr; {tmpl_var name='container_port'}</div></tmpl_loop>
+				<tmpl_unless name="endpoints"><span class="ctr-v">&ndash;</span></tmpl_unless>
+			</div>
+			<div><span class="ctr-k">{tmpl_var name='internal_host_txt'}</span><span class="ctr-v"><code>{tmpl_var name='internal_host'}</code></span></div>
+			<div><span class="ctr-k">{tmpl_var name='data_dir_txt'}</span><span class="ctr-v"><code>{tmpl_var name='data_dir'}</code></span></div>
+			<div><span class="ctr-k">{tmpl_var name='docker_name_txt'}</span><span class="ctr-v"><code>{tmpl_var name='docker_name'}</code> / <code>{tmpl_var name='network_name'}</code></span></div>
+		</div>
+
+		<div class="ctr-actions">
+			<button type="button" class="btn btn-default formbutton-success" data-ctr-op="start"><i class="fa fa-play"></i> {tmpl_var name='btn_start_txt'}</button>
+			<button type="button" class="btn btn-default" data-ctr-op="stop" data-ctr-confirm="{tmpl_var name='confirm_stop_txt'}"><i class="fa fa-stop"></i> {tmpl_var name='btn_stop_txt'}</button>
+			<button type="button" class="btn btn-default" data-ctr-op="restart"><i class="fa fa-repeat"></i> {tmpl_var name='btn_restart_txt'}</button>
+			<button type="button" class="btn btn-default" data-ctr-op="pull" data-ctr-confirm="{tmpl_var name='confirm_pull_txt'}"><i class="fa fa-cloud-download"></i> {tmpl_var name='btn_pull_txt'}</button>
+			<button type="button" class="btn btn-default formbutton-danger" data-ctr-op="recreate" data-ctr-confirm="{tmpl_var name='confirm_recreate_txt'}"><i class="fa fa-refresh"></i> {tmpl_var name='btn_recreate_txt'}</button>
+			<button type="button" class="btn btn-default" data-load-content="container/container_logs.php?id={tmpl_var name='container_id'}"><i class="fa fa-file-text-o"></i> {tmpl_var name='btn_logs_txt'}</button>
+			<button type="button" class="btn btn-default" data-load-content="container/container_edit.php?id={tmpl_var name='container_id'}"><i class="fa fa-refresh"></i> {tmpl_var name='btn_refresh_txt'}</button>
+		</div>
+		<div id="ctr-msg" class="alert"></div>
+
+		<tmpl_if name="proxy_url">
+		<hr>
+		<p><strong>{tmpl_var name='proxy_head_txt'}</strong> &ndash; <code>{tmpl_var name='proxy_domain'}</code> &rarr; <code>{tmpl_var name='proxy_url'}</code></p>
+		<tmpl_if name="proxy_nginx">
+			<p class="formHint">{tmpl_var name='proxy_desc_txt'}</p>
+			<tmpl_if name="proxy_active">
+				<p class="text-success"><i class="fa fa-check"></i> {tmpl_var name='proxy_active_txt'}</p>
+				<tmpl_if name="proxy_may_edit"><button type="button" class="btn btn-default" data-ctr-op="proxy_off">{tmpl_var name='btn_proxy_off_txt'}</button></tmpl_if>
+			<tmpl_else>
+				<tmpl_if name="proxy_may_edit"><button type="button" class="btn btn-default formbutton-success" data-ctr-op="proxy_on">{tmpl_var name='btn_proxy_on_txt'}</button></tmpl_if>
+			</tmpl_if>
+		<tmpl_else>
+			<p class="formHint">{tmpl_var name='proxy_apache_txt'}</p>
+			<pre>{tmpl_var name='apache_snippet'}</pre>
+		</tmpl_if>
+		</tmpl_if>
+	</div>
+</div>
+</tmpl_if>
+
+<tmpl_if name="locked_for_client">
+	<div class="alert alert-info">{tmpl_var name='locked_for_client_txt'}</div>
+</tmpl_if>
+
+<tmpl_if name="no_sites_hint"><div class="alert alert-warning"><i class="fa fa-exclamation-triangle"></i> {tmpl_var name='no_sites_hint'}</div></tmpl_if>
+<p class="fieldset-legend">{tmpl_var name='section_general_txt'}</p>
+<div class="form-group">
+	<label for="parent_domain_id" class="col-sm-3 control-label">{tmpl_var name='parent_domain_id_txt'}</label>
+	<div class="col-sm-9">
+	<tmpl_if name="edit_disabled">
+		<select name="parent_domain_id_disabled" id="parent_domain_id" class="form-control" disabled="disabled">{tmpl_var name='parent_domain_id'}</select>
+		<input type="hidden" name="parent_domain_id" value="{tmpl_var name='parent_domain_id_value'}" />
+	<tmpl_else>
+		<select name="parent_domain_id" id="parent_domain_id" class="form-control">{tmpl_var name='parent_domain_id'}</select>
+	</tmpl_if>
+	</div>
+</div>
+<div class="form-group">
+	<label for="name" class="col-sm-3 control-label">{tmpl_var name='name_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="name" id="name" value="{tmpl_var name='name'}" class="form-control" maxlength="63" <tmpl_if name="edit_disabled">readonly="readonly"</tmpl_if> />
+		<p class="formHint">{tmpl_var name='name_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="description" class="col-sm-3 control-label">{tmpl_var name='description_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="description" id="description" value="{tmpl_var name='description'}" class="form-control" maxlength="255" /></div>
+</div>
+<div class="form-group">
+	<label for="image" class="col-sm-3 control-label">{tmpl_var name='image_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="image" id="image" value="{tmpl_var name='image'}" class="form-control" maxlength="255" placeholder="redis:7-alpine" />
+		<p class="formHint">{tmpl_var name='image_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="registry_id" class="col-sm-3 control-label">{tmpl_var name='registry_id_txt'}</label>
+	<div class="col-sm-9"><select name="registry_id" id="registry_id" class="form-control">{tmpl_var name='registry_id'}</select></div>
+</div>
+<div class="form-group">
+	<label for="command" class="col-sm-3 control-label">{tmpl_var name='command_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="command" id="command" value="{tmpl_var name='command'}" class="form-control" maxlength="2000" />
+		<p class="formHint">{tmpl_var name='command_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="entrypoint" class="col-sm-3 control-label">{tmpl_var name='entrypoint_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="entrypoint" id="entrypoint" value="{tmpl_var name='entrypoint'}" class="form-control" maxlength="255" />
+		<p class="formHint">{tmpl_var name='entrypoint_hint_txt'}</p>
+	</div>
+</div>
+
+<p class="fieldset-legend">{tmpl_var name='section_network_txt'}</p>
+<div class="form-group">
+	<label for="ports" class="col-sm-3 control-label">{tmpl_var name='ports_txt'}</label>
+	<div class="col-sm-9">
+		<textarea name="ports" id="ports" class="form-control" rows="3" style="font-family: monospace;">{tmpl_var name='ports'}</textarea>
+		<p class="formHint">{tmpl_var name='ports_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="proxy_port" class="col-sm-3 control-label">{tmpl_var name='proxy_port_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="proxy_port" id="proxy_port" value="{tmpl_var name='proxy_port'}" class="form-control" maxlength="5" style="max-width: 120px;" />
+		<p class="formHint">{tmpl_var name='proxy_port_hint_txt'}</p>
+	</div>
+</div>
+
+<p class="fieldset-legend">{tmpl_var name='section_storage_txt'}</p>
+<div class="form-group">
+	<label for="env" class="col-sm-3 control-label">{tmpl_var name='env_txt'}</label>
+	<div class="col-sm-9">
+		<textarea name="env" id="env" class="form-control" rows="5" style="font-family: monospace;">{tmpl_var name='env'}</textarea>
+		<p class="formHint">{tmpl_var name='env_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="volumes" class="col-sm-3 control-label">{tmpl_var name='volumes_txt'}</label>
+	<div class="col-sm-9">
+		<textarea name="volumes" id="volumes" class="form-control" rows="3" style="font-family: monospace;" placeholder="data:/data">{tmpl_var name='volumes'}</textarea>
+		<p class="formHint">{tmpl_var name='volumes_hint_txt'}</p>
+	</div>
+</div>
+
+<p class="fieldset-legend">{tmpl_var name='section_resources_txt'}</p>
+<div class="form-group">
+	<label for="memory_limit" class="col-sm-3 control-label">{tmpl_var name='memory_limit_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="memory_limit" id="memory_limit" value="{tmpl_var name='memory_limit'}" class="form-control" maxlength="7" style="max-width: 120px;" /></div>
+</div>
+<div class="form-group">
+	<label for="cpu_limit" class="col-sm-3 control-label">{tmpl_var name='cpu_limit_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="cpu_limit" id="cpu_limit" value="{tmpl_var name='cpu_limit'}" class="form-control" maxlength="5" style="max-width: 120px;" />
+		<p class="formHint">{tmpl_var name='cpu_limit_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="restart_policy" class="col-sm-3 control-label">{tmpl_var name='restart_policy_txt'}</label>
+	<div class="col-sm-9"><select name="restart_policy" id="restart_policy" class="form-control" style="max-width: 240px;">{tmpl_var name='restart_policy'}</select></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='run_as_site_user_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='run_as_site_user'}<p class="formHint">{tmpl_var name='run_as_site_user_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='active'}</div>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+
+<div class="clear"><div class="right">
+	<tmpl_unless name="locked_for_client">
+	<button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="container/container_edit.php">{tmpl_var name='btn_save_txt'}</button>
+	</tmpl_unless>
+	<button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="container/container_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>
+
+<tmpl_if name="show_status">
+<script type="text/javascript">
+(function($) {
+	var $box = $('#ctr-status');
+	var id = $box.data('id');
+	var labels = {
+		running: ['success', '{tmpl_var name="state_running_txt"}'], exited: ['default', '{tmpl_var name="state_exited_txt"}'],
+		pending: ['warning', '{tmpl_var name="state_pending_txt"}'], pulling: ['warning', '{tmpl_var name="state_pulling_txt"}'],
+		error: ['danger', '{tmpl_var name="state_error_txt"}'], missing: ['danger', '{tmpl_var name="state_missing_txt"}'],
+		disabled: ['default', '{tmpl_var name="state_disabled_txt"}'], created: ['warning', '{tmpl_var name="state_created_txt"}'],
+		restarting: ['warning', '{tmpl_var name="state_restarting_txt"}'], paused: ['default', '{tmpl_var name="state_paused_txt"}'],
+		dead: ['danger', '{tmpl_var name="state_dead_txt"}']
+	};
+	function fmtBytes(b) { b = +b || 0; var u = ['B','KiB','MiB','GiB','TiB'], i = 0; while (b >= 1024 && i < u.length - 1) { b /= 1024; i++; } return b.toFixed(i ? 1 : 0).replace('.', ',') + ' ' + u[i]; }
+	function setToken(r) { if (r && r.csrf_id) { $box.data('csrf-id', r.csrf_id); $box.data('csrf-key', r.csrf_key); } }
+	function msg(ok, text) {
+		if (!text) return;
+		$('#ctr-msg').removeClass('alert-success alert-danger').addClass(ok ? 'alert-success' : 'alert-danger').text(text).show();
+	}
+	function poll() {
+		if (!$('#ctr-status').length || $('#ctr-status').data('id') != id) return; // page changed
+		$.getJSON('container/container_action.php', { id: id, status: 1, _: Date.now() }, function(r) {
+			setToken(r);
+			if (!r || !r.ok) return;
+			var s = r.status, l = labels[s.state] || ['default', s.state];
+			$('#ctr-state').attr('class', 'label label-' + l[0] + ' ctr-state').text(l[1]);
+			$('#ctr-cpu').text((+s.cpu_percent || 0).toFixed(2).replace('.', ',') + ' %');
+			$('#ctr-mem').text(fmtBytes(s.mem_usage) + ' / ' + fmtBytes(s.mem_limit));
+			$('#ctr-membar').css('width', (s.mem_limit > 0 ? Math.min(100, Math.round(s.mem_usage / s.mem_limit * 100)) : 0) + '%');
+			$('#ctr-pids').text(s.pids || 0);
+			if (s.updated > 0) { var d = new Date(s.updated * 1000), z = function(n) { return (n < 10 ? '0' : '') + n; }; $('#ctr-updated').text(z(d.getDate()) + '.' + z(d.getMonth() + 1) + '.' + d.getFullYear() + ' ' + z(d.getHours()) + ':' + z(d.getMinutes()) + ':' + z(d.getSeconds())); }
+			$('#ctr-pending').toggle(s.changes_pending > 0 || s.actions_pending > 0);
+		});
+		setTimeout(poll, 10000);
+	}
+	$box.on('click', '[data-ctr-op]', function() {
+		var $b = $(this), op = $b.data('ctr-op'), c = $b.data('ctr-confirm');
+		if (c && !window.confirm(c)) return;
+		$b.prop('disabled', true);
+		$.post('container/container_action.php', { id: id, op: op, _csrf_id: $box.data('csrf-id'), _csrf_key: $box.data('csrf-key') }, function(r) {
+			setToken(r);
+			msg(r && r.ok, r ? r.msg : 'Error');
+			$('#ctr-pending').show();
+		}, 'json').fail(function() { msg(false, 'Request failed'); }).always(function() { $b.prop('disabled', false); });
+	});
+	setTimeout(poll, 3000);
+})(jQuery);
+</script>
+</tmpl_if>

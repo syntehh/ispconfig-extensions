@@ -1,0 +1,11 @@
+<?php
+$wb['list_head_txt'] = 'Containers';
+$wb['list_desc_txt'] = 'Containers run isolated per website. Their data lives in the website directory below /private/containers/ and is part of the website backup.';
+$wb['add_new_record_txt'] = 'Add new container';
+$wb['active_txt'] = 'Active';
+$wb['name_txt'] = 'Name';
+$wb['parent_domain_id_txt'] = 'Website';
+$wb['server_id_txt'] = 'Server';
+$wb['image_txt'] = 'Image';
+$wb['state_txt'] = 'State';
+$wb['endpoints_txt'] = 'Reachable at';

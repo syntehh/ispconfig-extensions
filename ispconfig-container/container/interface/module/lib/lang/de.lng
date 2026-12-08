@@ -1,0 +1,13 @@
+<?php
+$wb['Container'] = 'Container';
+$wb['Container Websites'] = 'Container Websites';
+$wb['Add container'] = 'Container hinzufügen';
+$wb['My containers'] = 'Meine Container';
+$wb['Custom Deployments'] = 'Custom Deployments';
+$wb['Add deployment'] = 'Deployment hinzufügen';
+$wb['My deployments'] = 'Meine Deployments';
+$wb['Settings'] = 'Einstellungen';
+$wb['Registries'] = 'Registries';
+$wb['Server settings'] = 'Server-Einstellungen';
+$wb['Documentation'] = 'Dokumentation';
+$wb['Container module'] = 'Container Modul';

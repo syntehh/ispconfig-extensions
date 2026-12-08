@@ -1,0 +1,15 @@
+<?php
+$wb['registry_desc_txt'] = 'Zugangsdaten für eine private Container-Registry. Die Server melden sich nur für den Download eines Images an und speichern den Login nicht.';
+$wb['name_txt'] = 'Bezeichnung';
+$wb['registry_host_txt'] = 'Registry-Host';
+$wb['registry_host_hint_txt'] = 'z.&nbsp;B. ghcr.io, registry.gitlab.com, registry.firma.de:5000. Für Docker Hub: docker.io';
+$wb['username_txt'] = 'Benutzername';
+$wb['password_txt'] = 'Passwort / Token';
+$wb['password_keep_txt'] = 'Leer lassen, um das gespeicherte Passwort zu behalten.';
+$wb['active_txt'] = 'Aktiv';
+$wb['name_error_empty'] = 'Bitte eine Bezeichnung angeben.';
+$wb['registry_host_error_empty'] = 'Bitte den Registry-Host angeben.';
+$wb['registry_host_error_regex'] = 'Der Registry-Host ist ungültig (nur Hostname und optional :Port).';
+$wb['username_error_empty'] = 'Bitte einen Benutzernamen angeben.';
+$wb['password_error_empty'] = 'Bitte ein Passwort oder Token angeben.';
+$wb['registry_in_use_txt'] = 'Die Registry wird noch von Containern verwendet.';

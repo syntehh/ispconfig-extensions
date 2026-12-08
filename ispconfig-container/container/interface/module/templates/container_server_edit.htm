@@ -1,0 +1,54 @@
+<p class="formHint">{tmpl_var name='server_desc_txt'}</p>
+<div class="form-group">
+	<label for="server_id" class="col-sm-3 control-label">{tmpl_var name='server_id_txt'}</label>
+	<div class="col-sm-9"><select name="server_id" id="server_id" class="form-control">{tmpl_var name='server_id'}</select></div>
+</div>
+<div class="form-group">
+	<label for="docker_binary" class="col-sm-3 control-label">{tmpl_var name='docker_binary_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="docker_binary" id="docker_binary" value="{tmpl_var name='docker_binary'}" class="form-control" maxlength="255" /></div>
+</div>
+<div class="form-group">
+	<label for="bind_ip" class="col-sm-3 control-label">{tmpl_var name='bind_ip_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="bind_ip" id="bind_ip" value="{tmpl_var name='bind_ip'}" class="form-control" maxlength="45" style="max-width: 240px;" />
+		<p class="formHint">{tmpl_var name='bind_ip_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='port_range_txt'}</label>
+	<div class="col-sm-9 form-inline">
+		<input type="text" name="port_min" id="port_min" value="{tmpl_var name='port_min'}" class="form-control" maxlength="5" style="width: 100px;" /> &ndash;
+		<input type="text" name="port_max" id="port_max" value="{tmpl_var name='port_max'}" class="form-control" maxlength="5" style="width: 100px;" />
+		<p class="formHint">{tmpl_var name='port_range_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="pids_limit" class="col-sm-3 control-label">{tmpl_var name='pids_limit_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="pids_limit" id="pids_limit" value="{tmpl_var name='pids_limit'}" class="form-control" maxlength="6" style="max-width: 120px;" /></div>
+</div>
+<div class="form-group">
+	<label for="log_max_size" class="col-sm-3 control-label">{tmpl_var name='log_max_size_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="log_max_size" id="log_max_size" value="{tmpl_var name='log_max_size'}" class="form-control" maxlength="10" style="max-width: 120px;" />
+		<p class="formHint">{tmpl_var name='log_max_size_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='allow_image_user_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='allow_image_user'}<p class="formHint">{tmpl_var name='allow_image_user_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='allow_host_gateway_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='allow_host_gateway'}<p class="formHint">{tmpl_var name='allow_host_gateway_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='active'}</div>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="container/container_server_edit.php">{tmpl_var name='btn_save_txt'}</button>
+	<button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="container/container_server_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>

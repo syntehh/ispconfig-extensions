@@ -1,0 +1,39 @@
+<div class='page-header'>
+	<h1>{tmpl_var name='logs_head_txt'}: {tmpl_var name='container_name'} <small>{tmpl_var name='domain'}</small></h1>
+</div>
+
+<div id="ctr-logs" data-id="{tmpl_var name='container_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}">
+	<p class="text-muted">{tmpl_var name='logs_updated_txt'}: <span id="ctr-log-updated">{tmpl_var name='log_updated'}</span>
+		<i class="fa fa-refresh fa-spin" id="ctr-log-spin" style="margin-left: 6px;"></i></p>
+	<pre id="ctr-log" style="max-height: 65vh; overflow: auto; font-size: 12px; line-height: 1.45; white-space: pre-wrap; word-break: break-all;"><tmpl_if name="log_tail">{tmpl_var name='log_tail'}<tmpl_else>{tmpl_var name='logs_empty_txt'}</tmpl_if></pre>
+</div>
+
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-load-content="container/container_edit.php?id={tmpl_var name='container_id'}">{tmpl_var name='btn_back_txt'}</button>
+</div></div>
+
+<script type="text/javascript">
+(function($) {
+	var $box = $('#ctr-logs'), id = $box.data('id'), last = '';
+	var pre = document.getElementById('ctr-log');
+	pre.scrollTop = pre.scrollHeight;
+	// start watching: the server refreshes the log tail every minute for 10 minutes
+	$.post('container/container_action.php', { id: id, op: 'logs', _csrf_id: $box.data('csrf-id'), _csrf_key: $box.data('csrf-key') }, function() {}, 'json');
+	function poll() {
+		if (!$('#ctr-logs').length || $('#ctr-logs').data('id') != id) return;
+		$.getJSON('container/container_action.php', { id: id, status: 1, log: 1, _: Date.now() }, function(r) {
+			if (!r || !r.ok) return;
+			var s = r.status;
+			if (s.log_tail && s.log_tail !== last) {
+				last = s.log_tail;
+				var atBottom = pre.scrollTop + pre.clientHeight >= pre.scrollHeight - 20;
+				pre.textContent = s.log_tail;
+				if (atBottom) pre.scrollTop = pre.scrollHeight;
+			}
+			$('#ctr-log-updated').text(s.log_updated_txt || '-');
+		});
+		setTimeout(poll, 10000);
+	}
+	setTimeout(poll, 2000);
+})(jQuery);
+</script>

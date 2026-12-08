@@ -1,0 +1,9 @@
+<div id="ctr-deploy" data-id="{tmpl_var name='deployment_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}" data-status="{tmpl_var name='status_json'}" data-lng="{tmpl_var name='js_lng'}" data-tab="log">
+	<p class="text-muted">{tmpl_var name='logs_updated_txt'}: <span id="ctr-log-updated">{tmpl_var name='log_updated'}</span> <i class="fa fa-refresh fa-spin"></i></p>
+	<pre id="ctr-log" class="ctr-log"><tmpl_if name="log_tail">{tmpl_var name='log_tail'}<tmpl_else>{tmpl_var name='logs_empty_txt'}</tmpl_if></pre>
+</div>
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-load-content="container/container_deployment_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<script type="text/javascript" src="container/js/deployment.js?v=1.1.2"></script>

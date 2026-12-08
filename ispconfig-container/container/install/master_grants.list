@@ -1,0 +1,7 @@
+# Rights of the slave server processes ($app->dbmaster) on the master tables
+container_status:SELECT,INSERT,UPDATE,DELETE
+container_server:SELECT
+container_registry:SELECT
+container_instance:SELECT
+container_deployment_status:SELECT,INSERT,UPDATE,DELETE
+container_deployment:SELECT

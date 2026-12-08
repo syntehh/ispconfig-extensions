@@ -1,0 +1,8 @@
+<?php
+$wb['list_head_txt'] = 'Registries';
+$wb['list_desc_txt'] = 'Private Registries für eigene Images. Öffentliche Images (Docker Hub, ghcr.io, quay.io ...) brauchen keinen Eintrag.';
+$wb['add_new_record_txt'] = 'Neue Registry';
+$wb['active_txt'] = 'Aktiv';
+$wb['name_txt'] = 'Bezeichnung';
+$wb['registry_host_txt'] = 'Host';
+$wb['username_txt'] = 'Benutzer';

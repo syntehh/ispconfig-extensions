@@ -1,0 +1,55 @@
+<div class='page-header'><h1>Container Modul</h1></div>
+<style>#ctr-help h3{margin-top:22px} #ctr-help pre{font-size:12px} #ctr-help td,#ctr-help th{padding:4px 10px 4px 0;vertical-align:top}</style>
+<div id="ctr-help">
+<p>Das Container-Modul startet Docker-Container für Ihre Websites – einzeln (<em>Container Websites</em>) oder als Multi-Container-Anwendung per Docker Compose (<em>Custom Deployments</em>).</p>
+
+<h3>Custom Deployment anlegen</h3>
+<ol>
+<li><em>Deployment hinzufügen</em> öffnen, Domain wählen (oder mit <strong>+</strong> neu anlegen).</li>
+<li>Docker-Compose-Datei einfügen. Host-Ports immer über die Variablen angeben.</li>
+<li>Speichern. Der Server richtet das Deployment innerhalb einer Minute ein, den Fortschritt zeigt der Reiter <em>Container</em>.</li>
+</ol>
+<pre>services:
+  app:
+    image: ghcr.io/example/app:1.4
+    ports:
+      - "127.0.0.1:${PROXY_PORT}:8080"   # die Domain leitet hierher weiter
+    environment:
+      APP_URL: https://${DOMAIN}
+      DB_HOST: db
+    volumes:
+      - ./uploads:/srv/uploads
+    depends_on: [db]
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: app
+      MARIADB_USER: app
+      MARIADB_PASSWORD: geheim
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - dbdata:/var/lib/mysql
+volumes:
+  dbdata:</pre>
+
+<h3>Variablen</h3>
+<table>
+<tr><th>${PROXY_PORT}</th><td>Port, auf den die Domain weitergeleitet wird (nginx). Bei aktivem <em>Container SSL</em> per https.</td></tr>
+<tr><th>${PORT} … ${PORT5}</th><td>Weitere Ports, nur lokal auf dem Server erreichbar (z.&nbsp;B. für PHP-Anwendungen der Website: <code>127.0.0.1:Port</code>).</td></tr>
+<tr><th>${DOMAIN}</th><td>Die gewählte Domain.</td></tr>
+</table>
+<p>Andere Variablen gibt es nicht. <code>$$</code> erzeugt ein einzelnes <code>$</code>.</p>
+
+<h3>Daten, Volumes und Backups</h3>
+<p>Relative Pfade (<code>./daten</code>) und benannte Volumes werden im Website-Verzeichnis unter <code>/private/deployments/&lt;ID&gt;/</code> abgelegt – sie zählen zur Quota und sind im Website-Backup enthalten. Dateien, die Sie einbinden (z.&nbsp;B. <code>./nginx.conf:/etc/nginx/nginx.conf:ro</code>), laden Sie vorher per SFTP/FTP dorthin hoch.
+Der Reiter <em>Backup</em> erstellt zusätzlich Sofort-Backups (<code>/private/deployment-backups/&lt;ID&gt;/</code>, die letzten 5 bleiben erhalten) und stellt sie wieder her.</p>
+
+<h3>Netzwerk</h3>
+<p>Die Services eines Deployments erreichen sich über ihren Namen. Alle Container und Deployments derselben Website hängen außerdem im Netz der Website und erreichen sich dort ebenfalls über ihren Namen.</p>
+
+<h3>Sicherheitsvorgaben</h3>
+<p>Container laufen als Website-Benutzer ohne Linux-Capabilities, mit festen RAM-, CPU- und Prozess-Limits und rotierenden Logs. Nicht erlaubt sind u.&nbsp;a. <code>build</code>, <code>privileged</code>, <code>cap_add</code>, <code>devices</code>, <code>network_mode</code>, <code>pid</code>, <code>container_name</code>, <code>env_file</code>, <code>secrets</code>/<code>configs</code>, absolute Host-Pfade und frei gewählte Host-Ports. Der Reiter <em>Docker-Compose</em> zeigt, wie der Server Ihr Deployment tatsächlich startet.</p>
+
+<h3>Images, die als root starten müssen</h3>
+<p>Einige Images funktionieren nur mit ihrem eigenen Benutzer. Dafür muss „Als Website-Benutzer ausführen“ deaktiviert werden – das ist nur möglich, wenn der Administrator es für den Server freigegeben hat.</p>
+</div>

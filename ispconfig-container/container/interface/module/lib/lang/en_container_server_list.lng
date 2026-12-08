@@ -1,0 +1,9 @@
+<?php
+$wb['list_head_txt'] = 'Server settings';
+$wb['list_desc_txt'] = 'Servers that may run containers.';
+$wb['add_new_record_txt'] = 'Enable a server';
+$wb['active_txt'] = 'Active';
+$wb['server_id_txt'] = 'Server';
+$wb['bind_ip_txt'] = 'Bind address';
+$wb['port_range_txt'] = 'Port range';
+$wb['container_count_txt'] = 'Containers';

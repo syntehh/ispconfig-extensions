@@ -1,0 +1,31 @@
+<div id="ctr-deploy" data-id="{tmpl_var name='deployment_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}" data-status="{tmpl_var name='status_json'}" data-lng="{tmpl_var name='js_lng'}" data-tab="container">
+	<div class="ctr-bar">
+		<span class="ctr-k">{tmpl_var name='state_label_txt'}</span> <span id="ctr-state" class="label label-default ctr-state">{tmpl_var name='state_txt'}</span>
+		<span id="ctr-pending" class="text-muted" style="display:none"><i class="fa fa-refresh fa-spin"></i> {tmpl_var name='changes_pending_txt'}</span>
+		<span id="ctr-updated" class="text-muted pull-right"></span>
+	</div>
+	<div id="ctr-error" class="alert alert-danger" style="display:none"><strong>{tmpl_var name='last_error_txt'}:</strong><pre></pre></div>
+	<div id="ctr-msg" class="alert" style="display:none"></div>
+	<div class="ctr-actions">
+		<button type="button" class="btn btn-default formbutton-success" data-ctr-op="start"><i class="fa fa-play"></i> {tmpl_var name='btn_start_txt'}</button>
+		<button type="button" class="btn btn-default" data-ctr-op="stop" data-ctr-confirm="{tmpl_var name='confirm_stop_txt'}"><i class="fa fa-stop"></i> {tmpl_var name='btn_stop_txt'}</button>
+		<button type="button" class="btn btn-default" data-ctr-op="restart"><i class="fa fa-repeat"></i> {tmpl_var name='btn_restart_txt'}</button>
+		<button type="button" class="btn btn-default" data-ctr-op="pull" data-ctr-confirm="{tmpl_var name='confirm_pull_txt'}"><i class="fa fa-cloud-download"></i> {tmpl_var name='btn_pull_txt'}</button>
+		<button type="button" class="btn btn-default formbutton-danger" data-ctr-op="recreate" data-ctr-confirm="{tmpl_var name='confirm_recreate_txt'}"><i class="fa fa-refresh"></i> {tmpl_var name='btn_recreate_txt'}</button>
+	</div>
+	<tmpl_if name="proxy_url"><p class="ctr-proxy"><i class="fa fa-globe"></i> <code>{tmpl_var name='proxy_domain'}</code> &rarr; <code>{tmpl_var name='proxy_url'}</code> <tmpl_if name="proxy_active"><span class="text-success"><i class="fa fa-check"></i> {tmpl_var name='proxy_active_txt'}</span></tmpl_if></p></tmpl_if>
+	<div class="table-wrapper marginTop15">
+	<table class="table ctr-table">
+		<thead class="dark"><tr>
+			<th>{tmpl_var name='service_txt'}</th><th>{tmpl_var name='image_txt'}</th><th>{tmpl_var name='state_label_txt'}</th><th>{tmpl_var name='ports_txt'}</th><th>{tmpl_var name='started_txt'}</th><th class="text-right"></th>
+		</tr></thead>
+		<tbody id="ctr-services"></tbody>
+	</table>
+	</div>
+	<p class="formHint">{tmpl_var name='container_tab_hint_txt'} <code>ispc-web{tmpl_var name='parent_domain_id_value'}</code></p>
+</div>
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-load-content="container/container_deployment_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<script type="text/javascript" src="container/js/deployment.js?v=1.1.2"></script>

@@ -1,0 +1,17 @@
+# <action>:<source in extension dir>:<target below /usr/local/ispconfig>
+# c = copy, s = symlink, d = directory
+# - The interface module is copied: its scripts include ../../lib/... and a
+#   symlinked directory would resolve those paths inside the extension dir.
+# - Server classes are copied: $app->uses() refuses symlinked class files.
+c:interface/module:interface/web/container
+c:interface/limits/container.php:interface/web/client/lib/limits.d/container.php
+c:lib/container_spec.inc.php:interface/lib/classes/container_spec.inc.php
+c:lib/container_spec.inc.php:server/lib/classes/container_spec.inc.php
+c:server/container_docker.inc.php:server/lib/classes/container_docker.inc.php
+c:server/container_deploy.inc.php:server/lib/classes/container_deploy.inc.php
+c:lib/container_compose.inc.php:interface/lib/classes/container_compose.inc.php
+c:lib/container_compose.inc.php:server/lib/classes/container_compose.inc.php
+c:lib/container_yaml:interface/lib/classes/container_yaml
+c:lib/container_yaml:server/lib/classes/container_yaml
+s:server/container_plugin.inc.php:server/plugins-enabled/container_plugin.inc.php
+s:server/cron/500-container_monitor.inc.php:server/lib/classes/cron.d/500-container_monitor.inc.php

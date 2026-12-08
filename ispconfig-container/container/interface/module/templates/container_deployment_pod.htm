@@ -1,0 +1,170 @@
+<style>
+	#ctr-pod textarea.ctr-code { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 1.5; min-height: 320px; background: #fbfbf7; tab-size: 2; }
+	#ctr-pod .ctr-vars a { cursor: pointer; margin-right: 4px; }
+	#ctr-pod .ctr-assigned { margin: 6px 0 0; font-size: 12px; }
+	#ctr-pod .ctr-assigned code { margin-right: 10px; }
+	#ctr-pod .ctr-domain { display: flex; }
+	#ctr-pod .ctr-domain select { flex: 1; }
+	#ctr-pod .ctr-domain .btn { margin-left: 4px; }
+	#ctr-pod .ctr-sep { border-top: 1px solid rgba(127,127,127,.25); margin: 18px 0 14px; }
+</style>
+<div id="ctr-pod">
+<tmpl_if name="locked_for_client"><div class="alert alert-info">{tmpl_var name='locked_for_client_txt'}</div></tmpl_if>
+<tmpl_if name="proxy_conflict"><div class="alert alert-warning">{tmpl_var name='proxy_conflict_txt'}</div></tmpl_if>
+
+<tmpl_if name="no_sites_hint"><div class="alert alert-warning"><i class="fa fa-exclamation-triangle"></i> {tmpl_var name='no_sites_hint'}</div></tmpl_if>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='server_txt'}</label>
+	<div class="col-sm-9">
+	<tmpl_if name="edit_disabled">
+		<select class="form-control" disabled="disabled">{tmpl_var name='server_options'}</select>
+	<tmpl_else>
+		<tmpl_if name="multi_server">
+			<select id="ctr-filter-server" class="form-control"><option value="">{tmpl_var name='select_all_txt'}</option>{tmpl_var name='server_options'}</select>
+		<tmpl_else>
+			<select class="form-control" disabled="disabled">{tmpl_var name='server_options'}</select>
+		</tmpl_if>
+	</tmpl_if>
+	</div>
+</div>
+<tmpl_if name="show_client">
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='client_txt'}*</label>
+	<div class="col-sm-9">
+		<select id="ctr-filter-client" class="form-control" <tmpl_if name="edit_disabled">disabled="disabled"</tmpl_if>><option value="">- {tmpl_var name='select_please_txt'} -</option>{tmpl_var name='client_options'}</select>
+	</div>
+</div>
+</tmpl_if>
+<div class="form-group">
+	<label for="parent_domain_id" class="col-sm-3 control-label">{tmpl_var name='parent_domain_id_txt'}*</label>
+	<div class="col-sm-9">
+	<tmpl_if name="edit_disabled">
+		<select class="form-control" disabled="disabled">{tmpl_var name='parent_domain_id'}</select>
+		<input type="hidden" name="parent_domain_id" value="{tmpl_var name='parent_domain_id_value'}" />
+	<tmpl_else>
+		<div class="ctr-domain">
+			<select name="parent_domain_id" id="parent_domain_id" class="form-control">{tmpl_var name='parent_domain_id'}</select>
+			<button type="button" class="btn btn-default formbutton-success" title="{tmpl_var name='add_website_txt'}" data-load-content="sites/web_vhost_domain_edit.php"><i class="fa fa-plus"></i></button>
+		</div>
+	</tmpl_if>
+	</div>
+</div>
+<div class="form-group">
+	<label for="description" class="col-sm-3 control-label">{tmpl_var name='description_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="description" id="description" value="{tmpl_var name='description'}" class="form-control" maxlength="255" /></div>
+</div>
+<div class="form-group">
+	<label for="compose" class="col-sm-3 control-label">{tmpl_var name='compose_txt'}*</label>
+	<div class="col-sm-9">
+		<textarea name="compose" id="compose" class="form-control ctr-code" rows="18" spellcheck="false" wrap="off" placeholder="services:&#10;  app:&#10;    image: nginxinc/nginx-unprivileged:alpine&#10;    ports:&#10;      - &quot;127.0.0.1:${PROXY_PORT}:8080&quot;&#10;    volumes:&#10;      - ./html:/usr/share/nginx/html:ro">{tmpl_var name='compose'}</textarea>
+		<p class="formHint ctr-vars">{tmpl_var name='variables_txt'}:
+			<a data-ctr-var="${PROXY_PORT}">${PROXY_PORT}</a>, <a data-ctr-var="${PORT}">${PORT}</a>, <a data-ctr-var="${PORT2}">${PORT2}</a>,
+			<a data-ctr-var="${PORT3}">${PORT3}</a>, <a data-ctr-var="${PORT4}">${PORT4}</a>, <a data-ctr-var="${PORT5}">${PORT5}</a>, <a data-ctr-var="${DOMAIN}">${DOMAIN}</a>
+		</p>
+		<tmpl_if name="assigned_vars">
+		<p class="ctr-assigned">{tmpl_var name='assigned_txt'}: <tmpl_loop name="assigned_vars"><code>{tmpl_var name='var'} = {tmpl_var name='port'}</code></tmpl_loop></p>
+		</tmpl_if>
+		<div class="alert alert-info" style="margin-top: 8px;"><i class="fa fa-info-circle"></i> {tmpl_var name='security_hint_txt'}</div>
+		<p class="formHint">{tmpl_var name='compose_hint_txt'}<tmpl_if name="data_dir"> <code>{tmpl_var name='data_dir'}</code></tmpl_if></p>
+	</div>
+</div>
+<tmpl_if name="proxy_url">
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='proxy_head_txt'}</label>
+	<div class="col-sm-9" style="padding-top: 7px;">
+		<code>{tmpl_var name='proxy_domain'}</code> &rarr; <code>{tmpl_var name='proxy_url'}</code>
+		<tmpl_if name="proxy_active"><span class="text-success"> <i class="fa fa-check"></i> {tmpl_var name='proxy_active_txt'}</span></tmpl_if>
+		<tmpl_if name="proxy_pending"><span class="text-muted"> {tmpl_var name='proxy_pending_txt'}</span></tmpl_if>
+		<tmpl_if name="proxy_apache"><p class="formHint">{tmpl_var name='proxy_apache_txt'}</p><pre>{tmpl_var name='apache_snippet'}</pre></tmpl_if>
+	</div>
+</div>
+</tmpl_if>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='container_ssl_txt'} <i class="fa fa-question-circle text-info" title="{tmpl_var name='container_ssl_hint_txt'}"></i></label>
+	<div class="col-sm-9">{tmpl_var name='container_ssl'}<p class="formHint">{tmpl_var name='container_ssl_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label for="auto_update" class="col-sm-3 control-label">{tmpl_var name='auto_update_txt'}</label>
+	<div class="col-sm-9"><select name="auto_update" id="auto_update" class="form-control">{tmpl_var name='auto_update'}</select><p class="formHint">{tmpl_var name='auto_update_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='resources_txt'}</label>
+	<div class="col-sm-9 form-inline">
+		<input type="text" name="memory_limit" id="memory_limit" value="{tmpl_var name='memory_limit'}" class="form-control" maxlength="7" style="width: 110px;" /> MB &nbsp;
+		<input type="text" name="cpu_limit" id="cpu_limit" value="{tmpl_var name='cpu_limit'}" class="form-control" maxlength="5" style="width: 90px;" /> % CPU
+		<p class="formHint">{tmpl_var name='resources_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='run_as_site_user_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='run_as_site_user'}<p class="formHint">{tmpl_var name='run_as_site_user_hint_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+	<div class="col-sm-9">{tmpl_var name='active'}</div>
+</div>
+
+<div class="ctr-sep"></div>
+<div class="form-group">
+	<div class="col-sm-offset-3 col-sm-9"><p>{tmpl_var name='registry_desc_txt'}</p></div>
+</div>
+<div class="form-group">
+	<label for="registry_host" class="col-sm-3 control-label">{tmpl_var name='registry_host_txt'}</label>
+	<div class="col-sm-9">
+		<input type="text" name="registry_host" id="registry_host" value="{tmpl_var name='registry_host'}" class="form-control" maxlength="255" />
+		<p class="formHint">{tmpl_var name='registry_host_hint_txt'}</p>
+	</div>
+</div>
+<div class="form-group">
+	<label for="registry_user" class="col-sm-3 control-label">{tmpl_var name='registry_user_txt'}</label>
+	<div class="col-sm-9"><input type="text" name="registry_user" id="registry_user" value="{tmpl_var name='registry_user'}" class="form-control" maxlength="255" autocomplete="off" /></div>
+</div>
+<div class="form-group">
+	<label for="registry_password" class="col-sm-3 control-label">{tmpl_var name='registry_password_txt'}</label>
+	<div class="col-sm-9">
+		<input type="password" name="registry_password" id="registry_password" value="" class="form-control" maxlength="1024" autocomplete="new-password" />
+		<tmpl_if name="edit_disabled"><p class="formHint">{tmpl_var name='password_keep_txt'}</p></tmpl_if>
+	</div>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<div class="clear"><div class="right">
+	<tmpl_unless name="locked_for_client">
+	<button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="container/container_deployment_edit.php">{tmpl_var name='btn_save_txt'}</button>
+	</tmpl_unless>
+	<button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="container/container_deployment_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>
+</div>
+
+<script type="text/javascript">
+(function($) {
+	// insert a variable at the cursor of the compose textarea
+	$('#ctr-pod').on('click', '[data-ctr-var]', function() {
+		var ta = document.getElementById('compose'), v = $(this).data('ctr-var');
+		var s = ta.selectionStart || 0, e = ta.selectionEnd || 0;
+		ta.value = ta.value.substring(0, s) + v + ta.value.substring(e);
+		ta.focus(); ta.selectionStart = ta.selectionEnd = s + v.length;
+	});
+	// tab key inserts two spaces (YAML)
+	$('#compose').on('keydown', function(ev) {
+		if (ev.key === 'Tab' && !ev.shiftKey) {
+			ev.preventDefault();
+			var s = this.selectionStart, e = this.selectionEnd;
+			this.value = this.value.substring(0, s) + '  ' + this.value.substring(e);
+			this.selectionStart = this.selectionEnd = s + 2;
+		}
+	});
+	// filter the website list by server and client
+	function reloadDomains() {
+		var $sel = $('#parent_domain_id');
+		if (!$sel.length) return;
+		var cur = $sel.val();
+		$.getJSON('container/container_ajax.php', { type: 'domains', server_id: $('#ctr-filter-server').val() || '', group_id: $('#ctr-filter-client').val() || '', _: Date.now() }, function(list) {
+			$sel.empty().append($('<option>').val('').text('- {tmpl_var name="select_please_txt"} -'));
+			$.each(list || [], function(i, d) { $sel.append($('<option>').val(d.id).text(d.domain)); });
+			if (cur && $sel.find('option[value="' + cur + '"]').length) $sel.val(cur);
+		});
+	}
+	$('#ctr-filter-server, #ctr-filter-client').on('change', reloadDomains);
+})(jQuery);
+</script>

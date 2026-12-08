@@ -1,0 +1,15 @@
+<?php
+$wb['registry_desc_txt'] = 'Credentials of a private container registry. The servers log in only to pull an image and do not keep the login.';
+$wb['name_txt'] = 'Name';
+$wb['registry_host_txt'] = 'Registry host';
+$wb['registry_host_hint_txt'] = 'e.g. ghcr.io, registry.gitlab.com, registry.company.com:5000. For Docker Hub: docker.io';
+$wb['username_txt'] = 'Username';
+$wb['password_txt'] = 'Password / token';
+$wb['password_keep_txt'] = 'Leave empty to keep the stored password.';
+$wb['active_txt'] = 'Active';
+$wb['name_error_empty'] = 'Please enter a name.';
+$wb['registry_host_error_empty'] = 'Please enter the registry host.';
+$wb['registry_host_error_regex'] = 'The registry host is invalid (hostname and optional :port only).';
+$wb['username_error_empty'] = 'Please enter a username.';
+$wb['password_error_empty'] = 'Please enter a password or token.';
+$wb['registry_in_use_txt'] = 'The registry is still used by containers.';

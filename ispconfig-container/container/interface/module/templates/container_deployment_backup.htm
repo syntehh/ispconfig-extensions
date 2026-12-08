@@ -1,0 +1,26 @@
+<div id="ctr-deploy" data-id="{tmpl_var name='deployment_id'}" data-csrf-id="{tmpl_var name='action_csrf_id'}" data-csrf-key="{tmpl_var name='action_csrf_key'}" data-status="{tmpl_var name='status_json'}" data-lng="{tmpl_var name='js_lng'}" data-tab="backup">
+	<div class="ctr-bar">
+		<span class="ctr-k">{tmpl_var name='state_label_txt'}</span> <span id="ctr-state" class="label label-default ctr-state">{tmpl_var name='state_txt'}</span>
+		<span id="ctr-pending" class="text-muted" style="display:none"><i class="fa fa-refresh fa-spin"></i> {tmpl_var name='changes_pending_txt'}</span>
+		<span id="ctr-updated" class="text-muted pull-right"></span>
+	</div>
+	<div id="ctr-error" class="alert alert-danger" style="display:none"><strong>{tmpl_var name='last_error_txt'}:</strong><pre></pre></div>
+	<div id="ctr-msg" class="alert" style="display:none"></div>
+	<p>{tmpl_var name='backup_desc_txt'} <code>{tmpl_var name='backup_dir'}</code></p>
+	<div class="ctr-actions">
+		<button type="button" class="btn btn-default formbutton-success" data-ctr-op="backup" data-ctr-confirm="{tmpl_var name='confirm_backup_txt'}"><i class="fa fa-floppy-o"></i> {tmpl_var name='btn_backup_txt'}</button>
+		<button type="button" class="btn btn-default" data-ctr-op="backups"><i class="fa fa-refresh"></i> {tmpl_var name='btn_refresh_txt'}</button>
+	</div>
+	<div class="table-wrapper marginTop15">
+	<table class="table ctr-table">
+		<thead class="dark"><tr><th>{tmpl_var name='backup_date_txt'}</th><th>{tmpl_var name='backup_file_txt'}</th><th class="text-right">{tmpl_var name='backup_size_txt'}</th><th class="text-right"></th></tr></thead>
+		<tbody id="ctr-backups"></tbody>
+	</table>
+	</div>
+	<p class="formHint">{tmpl_var name='backup_hint_txt'}</p>
+</div>
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-load-content="container/container_deployment_list.php">{tmpl_var name='btn_back_txt'}</button>
+</div></div>
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+<script type="text/javascript" src="container/js/deployment.js?v=1.1.2"></script>

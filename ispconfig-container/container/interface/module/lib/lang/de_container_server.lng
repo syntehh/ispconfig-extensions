@@ -1,0 +1,26 @@
+<?php
+$wb['server_desc_txt'] = 'Container laufen nur auf Servern, die hier freigeschaltet sind. Auf dem Server muss Docker installiert sein.';
+$wb['server_id_txt'] = 'Server';
+$wb['docker_binary_txt'] = 'Docker-CLI';
+$wb['bind_ip_txt'] = 'Bind-Adresse';
+$wb['bind_ip_hint_txt'] = 'An diese Adresse werden die Container-Ports gebunden. 127.0.0.1 = nur lokal (empfohlen, Zugriff über PHP-Anwendungen oder die Website-Weiterleitung).';
+$wb['port_range_txt'] = 'Port-Bereich';
+$wb['port_range_hint_txt'] = 'Aus diesem Bereich werden die Host-Ports automatisch vergeben.';
+$wb['pids_limit_txt'] = 'Max. Prozesse pro Container';
+$wb['log_max_size_txt'] = 'Max. Loggröße';
+$wb['log_max_size_hint_txt'] = 'Pro Logdatei, 3 Dateien werden rotiert (z.&nbsp;B. 10m).';
+$wb['allow_image_user_txt'] = 'Kunden dürfen den Image-Benutzer verwenden';
+$wb['allow_image_user_hint_txt'] = 'Erlaubt Kunden, "Als Website-Benutzer ausführen" abzuschalten. Der Container läuft dann mit dem Benutzer des Images (oft root im Container) und den Docker-Standard-Capabilities. Dateien in den Volumes können dann anderen UIDs gehören und zählen nicht zur Website-Quota.';
+$wb['allow_host_gateway_txt'] = 'host.docker.internal';
+$wb['allow_host_gateway_hint_txt'] = 'Trägt host.docker.internal als Adresse des Hosts in die Container ein (z.&nbsp;B. für die Datenbank des Servers, wenn sie auf der Docker-Bridge lauscht).';
+$wb['active_txt'] = 'Aktiv';
+$wb['server_id_error_empty'] = 'Bitte einen Server wählen.';
+$wb['server_id_error_unique'] = 'Für diesen Server gibt es bereits Einstellungen.';
+$wb['docker_binary_error_regex'] = 'Bitte einen absoluten Pfad angeben.';
+$wb['bind_ip_error_ip'] = 'Die Bind-Adresse muss eine IP-Adresse sein.';
+$wb['port_range_error'] = 'Ports müssen zwischen 1024 und 65535 liegen.';
+$wb['port_order_error'] = 'Der Endport muss größer als der Startport sein.';
+$wb['port_in_use_error'] = 'Port %d wird vom Container "%s" verwendet und liegt außerhalb des neuen Bereichs.';
+$wb['pids_limit_error'] = 'Die Prozessgrenze muss zwischen 32 und 100000 liegen.';
+$wb['log_max_size_error'] = 'Ungültige Größe, z.&nbsp;B. 10m oder 500k.';
+$wb['server_in_use_txt'] = 'Auf diesem Server gibt es noch Container.';

@@ -1,0 +1,26 @@
+<?php
+$wb['server_desc_txt'] = 'Containers only run on servers that are enabled here. Docker must be installed on the server.';
+$wb['server_id_txt'] = 'Server';
+$wb['docker_binary_txt'] = 'Docker CLI';
+$wb['bind_ip_txt'] = 'Bind address';
+$wb['bind_ip_hint_txt'] = 'Container ports are bound to this address. 127.0.0.1 = local only (recommended, access through PHP applications or the website forwarding).';
+$wb['port_range_txt'] = 'Port range';
+$wb['port_range_hint_txt'] = 'Host ports are assigned automatically from this range.';
+$wb['pids_limit_txt'] = 'Max. processes per container';
+$wb['log_max_size_txt'] = 'Max. log size';
+$wb['log_max_size_hint_txt'] = 'Per log file, 3 files are rotated (e.g. 10m).';
+$wb['allow_image_user_txt'] = 'Clients may use the image user';
+$wb['allow_image_user_hint_txt'] = 'Allows clients to switch off "Run as website user". The container then runs with the user of the image (often root inside the container) and the Docker default capabilities. Files in the volumes may then belong to other UIDs and do not count towards the website quota.';
+$wb['allow_host_gateway_txt'] = 'host.docker.internal';
+$wb['allow_host_gateway_hint_txt'] = 'Adds host.docker.internal as address of the host to the containers (e.g. for the database of the server when it listens on the Docker bridge).';
+$wb['active_txt'] = 'Active';
+$wb['server_id_error_empty'] = 'Please select a server.';
+$wb['server_id_error_unique'] = 'There are already settings for this server.';
+$wb['docker_binary_error_regex'] = 'Please enter an absolute path.';
+$wb['bind_ip_error_ip'] = 'The bind address must be an IP address.';
+$wb['port_range_error'] = 'Ports must be between 1024 and 65535.';
+$wb['port_order_error'] = 'The end port must be greater than the start port.';
+$wb['port_in_use_error'] = 'Port %d is used by container "%s" and is outside of the new range.';
+$wb['pids_limit_error'] = 'The process limit must be between 32 and 100000.';
+$wb['log_max_size_error'] = 'Invalid size, e.g. 10m or 500k.';
+$wb['server_in_use_txt'] = 'There are still containers on this server.';

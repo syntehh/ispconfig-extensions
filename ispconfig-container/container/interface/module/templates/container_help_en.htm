@@ -1,0 +1,55 @@
+<div class='page-header'><h1>Container module</h1></div>
+<style>#ctr-help h3{margin-top:22px} #ctr-help pre{font-size:12px} #ctr-help td,#ctr-help th{padding:4px 10px 4px 0;vertical-align:top}</style>
+<div id="ctr-help">
+<p>The container module runs Docker containers for your websites – single containers (<em>Container Websites</em>) or multi-container applications with Docker Compose (<em>Custom Deployments</em>).</p>
+
+<h3>Create a custom deployment</h3>
+<ol>
+<li>Open <em>Add deployment</em>, select the domain (or create one with <strong>+</strong>).</li>
+<li>Paste your Docker Compose file. Always specify host ports through the variables.</li>
+<li>Save. The server sets the deployment up within a minute, the <em>Container</em> tab shows the progress.</li>
+</ol>
+<pre>services:
+  app:
+    image: ghcr.io/example/app:1.4
+    ports:
+      - "127.0.0.1:${PROXY_PORT}:8080"   # the domain forwards here
+    environment:
+      APP_URL: https://${DOMAIN}
+      DB_HOST: db
+    volumes:
+      - ./uploads:/srv/uploads
+    depends_on: [db]
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: app
+      MARIADB_USER: app
+      MARIADB_PASSWORD: secret
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - dbdata:/var/lib/mysql
+volumes:
+  dbdata:</pre>
+
+<h3>Variables</h3>
+<table>
+<tr><th>${PROXY_PORT}</th><td>Port the domain is forwarded to (nginx). Via https when <em>Container SSL</em> is enabled.</td></tr>
+<tr><th>${PORT} … ${PORT5}</th><td>More ports, only reachable locally on the server (e.g. for PHP applications of the website: <code>127.0.0.1:port</code>).</td></tr>
+<tr><th>${DOMAIN}</th><td>The selected domain.</td></tr>
+</table>
+<p>There are no other variables. <code>$$</code> gives a single <code>$</code>.</p>
+
+<h3>Data, volumes and backups</h3>
+<p>Relative paths (<code>./data</code>) and named volumes are stored in the website directory below <code>/private/deployments/&lt;ID&gt;/</code> – they count towards the quota and are part of the website backup. Files you mount (e.g. <code>./nginx.conf:/etc/nginx/nginx.conf:ro</code>) have to be uploaded there via SFTP/FTP first.
+The <em>Backup</em> tab additionally creates instant backups (<code>/private/deployment-backups/&lt;ID&gt;/</code>, the last 5 are kept) and restores them.</p>
+
+<h3>Network</h3>
+<p>The services of a deployment reach each other by name. All containers and deployments of the same website are also attached to the website network and reach each other there by name.</p>
+
+<h3>Security settings</h3>
+<p>Containers run as the website user without Linux capabilities, with fixed memory, CPU and process limits and rotating logs. Not allowed are e.g. <code>build</code>, <code>privileged</code>, <code>cap_add</code>, <code>devices</code>, <code>network_mode</code>, <code>pid</code>, <code>container_name</code>, <code>env_file</code>, <code>secrets</code>/<code>configs</code>, absolute host paths and freely chosen host ports. The <em>Docker-Compose</em> tab shows how the server actually starts your deployment.</p>
+
+<h3>Images that need to start as root</h3>
+<p>Some images only work with their own user. For them "Run as website user" has to be disabled – possible only when the administrator allowed it for the server.</p>
+</div>

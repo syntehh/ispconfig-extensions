@@ -1,0 +1,11 @@
+<?php
+$wb['list_head_txt'] = 'My deployments';
+$wb['list_desc_txt'] = 'Own multi-container applications via Docker Compose, each bound to a domain.';
+$wb['add_new_record_txt'] = 'Add deployment';
+$wb['active_txt'] = 'Active';
+$wb['parent_domain_id_txt'] = 'Domain';
+$wb['description_txt'] = 'Description';
+$wb['server_id_txt'] = 'Server';
+$wb['state_txt'] = 'State';
+$wb['services_txt'] = 'Containers (running / total)';
+$wb['proxy_txt'] = 'Forwarding';
