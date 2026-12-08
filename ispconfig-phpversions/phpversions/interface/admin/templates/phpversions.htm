@@ -1,0 +1,66 @@
+<div class='page-header'>
+	<h1><tmpl_var name="page_title_txt"></h1>
+</div>
+<p><tmpl_var name="page_desc_txt"></p>
+
+<tmpl_if name="msg">
+<div id="OKMsg"><p><tmpl_var name="msg"></p></div>
+</tmpl_if>
+<tmpl_if name="error">
+<div id="errorMsg"><h3><tmpl_var name="error_txt"></h3><ol><li><tmpl_var name="error"></li></ol></div>
+</tmpl_if>
+
+<tmpl_loop name="servers">
+<h4 class="marginTop15"><tmpl_var name="server_name"> <small>&middot; <tmpl_var name="detected_at_txt">: <tmpl_var name="detected_at"></small></h4>
+<div class="table-wrapper marginTop15">
+	<table class="table">
+		<thead class="dark form-group-sm">
+			<tr>
+				<th><tmpl_var name="col_name_txt"></th>
+				<th class="small-col"><tmpl_var name="col_active_txt"></th>
+				<th><tmpl_var name="col_version_txt"></th>
+				<th class="small-col"><tmpl_var name="col_source_txt"></th>
+				<th><tmpl_var name="col_binary_txt"></th>
+			</tr>
+		</thead>
+		<tbody>
+			<tmpl_loop name="rows">
+			<tr>
+				<td><tmpl_var name="name"></td>
+				<td><tmpl_var name="active"></td>
+				<td><tmpl_if name="state" op="==" value="ok"><strong><tmpl_var name="version"></strong><tmpl_else><span class="text-danger"><tmpl_var name="not_detected_txt"></span></tmpl_if></td>
+				<td><tmpl_var name="source"></td>
+				<td><tmpl_if name="binary"><code><tmpl_var name="binary"></code></tmpl_if></td>
+			</tr>
+			</tmpl_loop>
+		</tbody>
+	</table>
+</div>
+</tmpl_loop>
+
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-default" type="button" data-submit-form="pageForm" data-form-action="admin/phpversions.php?phpversions_action=scan"><tmpl_var name="btn_scan_txt"></button>
+</div></div>
+<p class="text-muted"><tmpl_var name="scan_hint_txt"></p>
+
+<h4 class="marginTop15"><tmpl_var name="settings_head_txt"></h4>
+<div class="form-group">
+	<label for="sort" class="col-sm-3 control-label"><tmpl_var name="sort_txt"></label>
+	<div class="col-sm-9"><select name="sort" id="sort" class="form-control"><tmpl_var name="sort_options"></select></div>
+</div>
+<div class="form-group">
+	<label for="default_position" class="col-sm-3 control-label"><tmpl_var name="default_position_txt"></label>
+	<div class="col-sm-9"><select name="default_position" id="default_position" class="form-control"><tmpl_var name="default_position_options"></select></div>
+</div>
+<div class="form-group">
+	<label class="col-sm-3 control-label"><tmpl_var name="default_show_version_txt"></label>
+	<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="default_show_version" id="default_show_version" value="y" <tmpl_var name="default_show_version_checked">></label></div></div>
+</div>
+<p class="text-muted"><tmpl_var name="default_name_hint_txt"></p>
+
+<input type="hidden" name="_csrf_id" value="<tmpl_var name="_csrf_id">">
+<input type="hidden" name="_csrf_key" value="<tmpl_var name="_csrf_key">">
+
+<div class="clear"><div class="right">
+	<button class="btn btn-default formbutton-success" type="button" data-submit-form="pageForm" data-form-action="admin/phpversions.php?phpversions_action=save"><tmpl_var name="btn_save_txt"></button>
+</div></div>

@@ -1,0 +1,4 @@
+# phpversions: Server-Dateien (jeder Server). Panel-Dateien kopiert installer.php nur auf dem Master.
+c:lib/phpversions_detect.inc.php:server/lib/classes/phpversions_detect.inc.php
+c:server/100-phpversions.inc.php:server/lib/classes/cron.d/100-phpversions.inc.php
+c:server/phpversions_plugin.inc.php:server/plugins-available/phpversions_plugin.inc.php
