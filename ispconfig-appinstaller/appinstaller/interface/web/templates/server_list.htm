@@ -1,0 +1,24 @@
+<div class='page-header'><h1><tmpl_var name="page_servers_title"></h1></div>
+<p><tmpl_var name="servers_intro"></p>
+<div class="panel panel_list_appinstaller_server">
+	<div class="table-wrapper marginTop15">
+		<table class="table">
+			<thead class="dark form-group-sm"><tr>
+				<th><tmpl_var name="col_server"></th><th><tmpl_var name="col_enabled"></th><th><tmpl_var name="col_programs"></th><th><tmpl_var name="col_containers"></th>
+				<th>Docker</th><th>PHP</th><th><tmpl_var name="col_ports"></th><th><tmpl_var name="col_apps"></th><th><tmpl_var name="col_seen"></th><th></th>
+			</tr></thead>
+			<tbody>
+			<tmpl_loop name="records">
+				<tr>
+					<td><a href="#" data-load-content="appinstaller/server_edit.php?server_id={tmpl_var name='server_id'}">{tmpl_var name='server_name'}</a></td>
+					<td><tmpl_if name="enabled"><span class="label label-success"><tmpl_var name="yes_txt"></span><tmpl_else><span class="label label-default"><tmpl_var name="no_txt"></span></tmpl_if></td>
+					<td><tmpl_if name="programs"><tmpl_var name="yes_txt"><tmpl_else><tmpl_var name="no_txt"></tmpl_if></td>
+					<td><tmpl_if name="containers"><tmpl_var name="yes_txt"><tmpl_else><tmpl_var name="no_txt"></tmpl_if></td>
+					<td>{tmpl_var name='docker'}</td><td>{tmpl_var name='php'}</td><td>{tmpl_var name='ports'}</td><td>{tmpl_var name='apps'}</td><td>{tmpl_var name='seen'}</td>
+					<td class="text-right"><a class="btn btn-default formbutton-default formbutton-narrow" href="#" data-load-content="appinstaller/server_edit.php?server_id={tmpl_var name='server_id'}"><span class="icon icon-edit"></span></a></td>
+				</tr>
+			</tmpl_loop>
+			</tbody>
+		</table>
+	</div>
+</div>

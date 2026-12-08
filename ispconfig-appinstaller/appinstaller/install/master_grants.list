@@ -1,0 +1,4 @@
+# table:privileges - rights of the slave server users (ispcsrvN) on master tables
+appinstaller_status:SELECT,INSERT,UPDATE,DELETE
+appinstaller_server:SELECT,INSERT,UPDATE
+appinstaller_instance:SELECT

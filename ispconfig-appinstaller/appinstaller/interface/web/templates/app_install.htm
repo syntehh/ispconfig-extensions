@@ -1,0 +1,242 @@
+<style>
+.ai-wrap .ai-step{margin:0 0 6px;font-size:15px;font-weight:600;color:#333}
+.ai-wrap .ai-step span{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#337ab7;color:#fff;text-align:center;margin-right:8px;font-size:13px}
+.ai-icon{display:inline-block;border-radius:10px;color:#fff;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;letter-spacing:-.5px;flex:none}
+.ai-cat{margin:18px 0 8px;font-size:13px;font-weight:600;text-transform:uppercase;color:#777;letter-spacing:.04em}
+.ai-grid{display:flex;flex-wrap:wrap;gap:12px}
+.ai-tile{position:relative;display:flex;gap:12px;align-items:flex-start;width:300px;min-height:110px;padding:12px;border:1px solid #ddd;border-radius:6px;background:#fff;cursor:pointer;transition:border-color .15s,box-shadow .15s}
+.ai-tile:hover{border-color:#337ab7;box-shadow:0 1px 6px rgba(51,122,183,.25)}
+.ai-tile.selected{border-color:#337ab7;box-shadow:0 0 0 2px #337ab7 inset}
+.ai-tile.disabled{opacity:.55;cursor:not-allowed}
+.ai-tile h4{margin:0 0 3px;font-size:15px}
+.ai-tile p{margin:0;font-size:12px;color:#555;line-height:1.4}
+.ai-badges{margin-top:6px}
+.ai-badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;margin-right:4px;background:#eee;color:#555}
+.ai-badge.program{background:#e8f1fa;color:#245a8d}
+.ai-badge.docker{background:#e6f6f4;color:#11706a}
+.ai-badge.beta{background:#fcf3e3;color:#8a5a00}
+.ai-reason{font-size:11px;color:#a94442;margin-top:4px}
+.ai-head{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.ai-head h3{margin:0}
+.ai-existing{margin:8px 0 0;padding:0;list-style:none}
+.ai-existing li{display:inline-block;margin:0 6px 6px 0}
+.ai-help{color:#777;font-size:12px;margin-top:4px}
+.ai-pwrow{display:flex;gap:6px}
+.ai-pwrow input{flex:1}
+</style>
+
+<div class='page-header'>
+	<h1><tmpl_var name="page_install_title"></h1>
+</div>
+
+<tmpl_if name="error">
+<div class='alert alert-danger clear'>
+	<div class='alert-label'><strong><tmpl_var name="error_heading"></strong></div>
+	<div class='alert-content'><ul style="list-style-type:none;padding-left:0;margin:0"><tmpl_var name="error"></ul></div>
+</div>
+</tmpl_if>
+
+<div class="ai-wrap">
+<tmpl_if name="has_websites">
+<tmpl_if name="no_server">
+	<div class="alert alert-warning"><tmpl_var name="hint_no_server"><tmpl_if name="is_admin"> <a href="#" data-load-content="appinstaller/server_list.php"><tmpl_var name="hint_no_server_link"></a></tmpl_if></div>
+</tmpl_if>
+
+<div class="panel panel_appinstaller" style="padding:20px;">
+	<div class="ai-step"><span>1</span><tmpl_var name="step1_title"></div>
+	<div class="form-group" style="max-width:640px">
+		<select name="domain_id" id="ai_domain_id" class="form-control">{tmpl_var name='website_options'}</select>
+		<div class="ai-help"><tmpl_var name="step1_help"></div>
+	</div>
+	<tmpl_if name="has_existing">
+		<div class="ai-help"><tmpl_var name="existing_on_site"></div>
+		<ul class="ai-existing">
+		<tmpl_loop name="existing">
+			<li><a href="#" class="btn btn-default btn-xs" data-load-content="appinstaller/app_show.php?id={tmpl_var name='ex_id'}">{tmpl_var name='ex_name'} ({tmpl_var name='ex_path'})</a></li>
+		</tmpl_loop>
+		</ul>
+	</tmpl_if>
+</div>
+
+<tmpl_if name="domain_id" op="!=" value="0">
+<div class="panel panel_appinstaller" style="padding:20px;">
+	<div class="ai-step"><span>2</span><tmpl_var name="step2_title"></div>
+	<tmpl_loop name="categories">
+		<div class="ai-cat">{tmpl_var name='cat_title'}</div>
+		<div class="ai-grid">
+		<tmpl_loop name="tiles">
+			<div class="ai-tile<tmpl_if name='tile_selected'> selected</tmpl_if><tmpl_unless name='tile_available'> disabled</tmpl_unless>" data-app="{tmpl_var name='tile_key'}" data-available="{tmpl_var name='tile_available'}">
+				{tmpl_var name='tile_icon'}
+				<div>
+					<h4>{tmpl_var name='tile_name'}</h4>
+					<p>{tmpl_var name='tile_desc'}</p>
+					<div class="ai-badges">
+						<span class="ai-badge {tmpl_var name='tile_kind_class'}">{tmpl_var name='tile_kind'}</span>
+						<span class="ai-badge">{tmpl_var name='tile_version'}</span>
+						<tmpl_if name="tile_beta"><span class="ai-badge beta">Beta</span></tmpl_if>
+					</div>
+					<tmpl_unless name="tile_available"><div class="ai-reason">{tmpl_var name='tile_reason'}</div></tmpl_unless>
+				</div>
+			</div>
+		</tmpl_loop>
+		</div>
+	</tmpl_loop>
+</div>
+</tmpl_if>
+
+<tmpl_if name="app_selected">
+<div class="panel panel_appinstaller" style="padding:20px;" id="ai_step3">
+	<div class="ai-step"><span>3</span><tmpl_var name="step3_title"></div>
+	<div class="ai-head">
+		{tmpl_var name='app_icon'}
+		<div>
+			<h3>{tmpl_var name='app_name'} <small>{tmpl_var name='ai_app_version'}</small></h3>
+			<div class="ai-help">{tmpl_var name='app_desc'}</div>
+		</div>
+	</div>
+
+	<tmpl_if name="hint_errors">
+	<div class="alert alert-warning"><ul style="list-style-type:none;padding-left:0;margin:0">{tmpl_var name='hint_errors'}</ul></div>
+	</tmpl_if>
+	<tmpl_if name="app_beta">
+	<div class="alert alert-info"><tmpl_var name="hint_beta"></div>
+	</tmpl_if>
+	<tmpl_if name="app_needs_https">
+	<div class="alert alert-warning"><tmpl_var name="hint_needs_https"></div>
+	</tmpl_if>
+	<tmpl_if name="app_composer">
+	<div class="alert alert-info"><tmpl_var name="hint_composer"></div>
+	</tmpl_if>
+
+	<input type="hidden" name="app" value="{tmpl_var name='app_key'}">
+
+	<tmpl_if name="app_subdir">
+	<div class="form-group">
+		<label for="install_path" class="col-sm-3 control-label"><tmpl_var name="lbl_install_path"></label>
+		<div class="col-sm-6">
+			<div class="input-group"><span class="input-group-addon">{tmpl_var name='website_domain'}/</span><input type="text" name="install_path" id="install_path" value="{tmpl_var name='val_install_path'}" class="form-control" placeholder="<tmpl_var name='ph_install_path'>"></div>
+			<div class="ai-help"><tmpl_var name="help_install_path"></div>
+		</div>
+	</div>
+	</tmpl_if>
+
+	<tmpl_if name="field_site_title">
+	<div class="form-group">
+		<label for="site_title" class="col-sm-3 control-label"><tmpl_var name="lbl_site_title"></label>
+		<div class="col-sm-6"><input type="text" name="site_title" id="site_title" value="{tmpl_var name='val_site_title'}" maxlength="100" class="form-control"></div>
+	</div>
+	</tmpl_if>
+	<tmpl_if name="field_admin_user">
+	<div class="form-group">
+		<label for="admin_user" class="col-sm-3 control-label"><tmpl_var name="lbl_admin_user"></label>
+		<div class="col-sm-6"><input type="text" name="admin_user" id="admin_user" value="{tmpl_var name='val_admin_user'}" maxlength="32" class="form-control" autocomplete="off"></div>
+	</div>
+	</tmpl_if>
+	<tmpl_if name="field_admin_email">
+	<div class="form-group">
+		<label for="admin_email" class="col-sm-3 control-label"><tmpl_var name="lbl_admin_email"></label>
+		<div class="col-sm-6"><input type="email" name="admin_email" id="admin_email" value="{tmpl_var name='val_admin_email'}" maxlength="128" class="form-control"></div>
+	</div>
+	</tmpl_if>
+	<tmpl_if name="field_admin_password">
+	<div class="form-group">
+		<label for="admin_password" class="col-sm-3 control-label"><tmpl_var name="lbl_admin_password"></label>
+		<div class="col-sm-6">
+			<div class="ai-pwrow"><input type="text" name="admin_password" id="admin_password" value="" maxlength="64" class="form-control" autocomplete="new-password" placeholder="<tmpl_var name='ph_password'>"><button type="button" class="btn btn-default" id="ai_genpw"><tmpl_var name="btn_generate"></button></div>
+			<div class="ai-help"><tmpl_var name="help_password"></div>
+		</div>
+	</div>
+	</tmpl_if>
+	<tmpl_if name="field_version">
+	<div class="form-group">
+		<label for="version" class="col-sm-3 control-label"><tmpl_var name="lbl_version"></label>
+		<div class="col-sm-3"><select name="version" id="version" class="form-control"><tmpl_loop name="versions"><option value="{tmpl_var name='ver_value'}" {tmpl_var name='ver_selected'}>{tmpl_var name='ver_value'}</option></tmpl_loop></select></div>
+		<div class="col-sm-6"><div class="ai-help"><tmpl_var name="help_version"></div></div>
+	</div>
+	</tmpl_if>
+	<tmpl_if name="field_language">
+	<div class="form-group">
+		<label for="language" class="col-sm-3 control-label"><tmpl_var name="lbl_language"></label>
+		<div class="col-sm-3"><select name="language" id="language" class="form-control"><option value="de" {tmpl_var name='lang_de_selected'}>Deutsch</option><option value="en" {tmpl_var name='lang_en_selected'}>English</option></select></div>
+	</div>
+	</tmpl_if>
+
+	<div class="form-group">
+		<label class="col-sm-3 control-label"><tmpl_var name="lbl_what_happens"></label>
+		<div class="col-sm-9" style="padding-top:7px">
+			<ul style="padding-left:18px;margin:0">
+			<tmpl_if name="app_kind_program">
+				<li><tmpl_var name="what_files"></li>
+				<tmpl_if name="app_db"><li><tmpl_var name="what_db"></li></tmpl_if>
+				<tmpl_if name="preset_name"><li><tmpl_var name="what_preset"> <strong>{tmpl_var name='preset_name'}</strong></li><tmpl_else><tmpl_unless name="server_type_apache"><li><tmpl_var name="what_nginx"></li></tmpl_unless></tmpl_if>
+				<li><tmpl_var name="what_php"> <tmpl_if name="app_min_php">(PHP ≥ {tmpl_var name='app_min_php'})</tmpl_if></li>
+			</tmpl_if>
+			<tmpl_if name="app_kind_container">
+				<li><tmpl_var name="what_container"> ({tmpl_var name='app_memory'} MB RAM)</li>
+				<li><tmpl_var name="what_proxy"></li>
+				<li><tmpl_var name="what_data"></li>
+			</tmpl_if>
+			<tmpl_if name="app_kind_service">
+				<li><tmpl_var name="what_container"> ({tmpl_var name='app_memory'} MB RAM)</li>
+				<li><tmpl_var name="what_service"></li>
+				<li><tmpl_var name="what_data"></li>
+			</tmpl_if>
+				<li><tmpl_var name="what_credentials"></li>
+			</ul>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<div class="col-sm-offset-3 col-sm-9">
+			<div class="checkbox"><label><input type="checkbox" name="accept_license" value="1"> <tmpl_var name="lbl_accept_license"> <a href="{tmpl_var name='app_license_url'}" target="_blank" rel="noopener noreferrer">{tmpl_var name='app_license'}</a></label></div>
+			<tmpl_if name="app_kind_program">
+			<div class="checkbox"><label><input type="checkbox" name="overwrite" value="1"> <tmpl_var name="lbl_overwrite"></label></div>
+			</tmpl_if>
+			<tmpl_if name="app_kind_container">
+			<div class="checkbox"><label><input type="checkbox" name="confirm_proxy" value="1"> <tmpl_var name="lbl_confirm_proxy"></label></div>
+			</tmpl_if>
+		</div>
+	</div>
+
+	<input type="hidden" name="action" value="install">
+	<input type="hidden" name="_csrf_id" value="{tmpl_var name='_csrf_id'}">
+	<input type="hidden" name="_csrf_key" value="{tmpl_var name='_csrf_key'}">
+
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" id="ai_install_btn" data-confirm="{tmpl_var name='confirm_txt'}"><tmpl_var name="btn_install"></button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="appinstaller/app_install.php?domain_id={tmpl_var name='domain_id'}"><tmpl_var name="btn_cancel"></button>
+	</div></div>
+</div>
+</tmpl_if>
+
+<tmpl_else>
+	<div class="alert alert-info"><tmpl_var name="hint_no_websites"></div>
+</tmpl_if>
+</div>
+
+<script>
+(function(){
+	$('#ai_domain_id').on('change', function(){
+		ISPConfig.loadContent('appinstaller/app_install.php?domain_id=' + encodeURIComponent($(this).val()));
+	});
+	$('.ai-tile').on('click', function(){
+		if($(this).attr('data-available') != '1') return;
+		ISPConfig.loadContent('appinstaller/app_install.php?domain_id={tmpl_var name="domain_id"}&app=' + encodeURIComponent($(this).attr('data-app')));
+	});
+	$('#ai_genpw').on('click', function(){
+		var c = 'abcdefghijkmnopqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789', pw = '', a = new Uint32Array(20);
+		window.crypto.getRandomValues(a);
+		for(var i = 0; i < 20; i++) pw += c.charAt(a[i] % c.length);
+		var sp = '-_.!#%+=', b = new Uint32Array(4); window.crypto.getRandomValues(b);
+		for(var n = 0; n < 2; n++) { var pos = 1 + (b[n] % 18); pw = pw.substr(0, pos) + sp.charAt(b[n + 2] % sp.length) + pw.substr(pos + 1); }
+		if(!/[a-z]/.test(pw) || !/[A-Z]/.test(pw) || !/[0-9]/.test(pw)) { $(this).click(); return; }
+		$('#admin_password').val(pw);
+	});
+	$('#ai_install_btn').on('click', function(e){
+		e.preventDefault();
+		if(!window.confirm($(this).attr('data-confirm'))) return;
+		ISPConfig.submitForm('pageForm', 'appinstaller/app_install.php?domain_id={tmpl_var name="domain_id"}&app={tmpl_var name="app_key"}');
+	});
+	if($('#ai_step3').length) { $('html, body, #pageContent').animate({scrollTop: $('#ai_step3').offset().top - 80}, 300); }
+})();
+</script>

@@ -1,0 +1,193 @@
+<style>
+.ai-icon{display:inline-block;border-radius:10px;color:#fff;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;flex:none}
+.ai-head{display:flex;gap:14px;align-items:center}
+.ai-head h1{margin:0}
+.ai-bar{height:10px;background:#eee;border-radius:5px;overflow:hidden;margin:10px 0 6px}
+.ai-bar i{display:block;height:10px;background:#337ab7;transition:width .4s}
+.ai-kv{display:grid;grid-template-columns:200px 1fr;gap:6px 14px;margin:0}
+.ai-kv dt{font-weight:600;color:#555}
+.ai-kv dd{margin:0;word-break:break-all}
+.ai-secret{font-family:monospace;background:#f7f7f7;padding:1px 6px;border-radius:3px}
+.ai-log{max-height:340px;overflow:auto;background:#1e1e1e;color:#ddd;font-size:12px;padding:10px;border-radius:4px;white-space:pre-wrap}
+.ai-actions .btn{margin:0 6px 6px 0}
+.ai-sec{margin-top:18px}
+.ai-sec h3{font-size:16px;margin:0 0 10px}
+</style>
+
+<div class='page-header ai-head'>
+	{tmpl_var name='app_icon'}
+	<div>
+		<h1>{tmpl_var name='app_name'} <small>{tmpl_var name='domain'}{tmpl_var name='path'}</small></h1>
+		<div><span class="label label-{tmpl_var name='state_class'}" id="ai_state">{tmpl_var name='state_label'}</span> <small class="text-muted">{tmpl_var name='kind_txt'} · <tmpl_var name="lbl_created"> {tmpl_var name='created'}</small></div>
+	</div>
+</div>
+
+<div class="panel" style="padding:20px;" id="ai_show" data-id="{tmpl_var name='id'}" data-state="{tmpl_var name='state'}">
+
+	<div id="ai_progress_box" <tmpl_unless name="busy">style="display:none"</tmpl_unless>>
+		<tmpl_if name="is_new"><div class="alert alert-info"><tmpl_var name="hint_started"></div></tmpl_if>
+		<div class="ai-bar"><i id="ai_bar" style="width:{tmpl_var name='progress'}%"></i></div>
+		<div class="text-muted" id="ai_step">{tmpl_var name='step'}</div>
+	</div>
+
+	<div class="alert alert-danger" id="ai_error_box" <tmpl_unless name="failed">style="display:none"</tmpl_unless>>
+		<strong><tmpl_var name="lbl_failed"></strong> <span id="ai_message">{tmpl_var name='message'}</span>
+	</div>
+
+	<div id="ai_done_box" <tmpl_unless name="done">style="display:none"</tmpl_unless>>
+		<tmpl_if name="url_mismatch"><div class="alert alert-warning">{tmpl_var name='hint_url_mismatch_txt'} <button type="button" class="btn btn-default btn-sm ai-act" data-act="update_url" style="margin-left:6px"><tmpl_var name="btn_update_url"></button></div></tmpl_if>
+		<tmpl_if name="offer_redirect"><div class="alert alert-info"><tmpl_var name="hint_no_redirect"> <button type="button" class="btn btn-default btn-sm ai-act" data-act="https_redirect" style="margin-left:6px"><tmpl_var name="btn_enable_redirect"></button></div></tmpl_if>
+		<tmpl_if name="done_message"><div class="alert alert-warning">{tmpl_var name='done_message'}</div></tmpl_if>
+		<tmpl_if name="info_hint"><div class="alert alert-info">{tmpl_var name='info_hint'}</div></tmpl_if>
+		<dl class="ai-kv">
+			<dt><tmpl_var name="lbl_url"></dt><dd><a href="{tmpl_var name='url'}" target="_blank" rel="noopener noreferrer" id="ai_url">{tmpl_var name='url'}</a></dd>
+			<tmpl_if name="admin_url"><dt><tmpl_var name="lbl_admin_url"></dt><dd><a href="{tmpl_var name='admin_url'}" target="_blank" rel="noopener noreferrer">{tmpl_var name='admin_url'}</a></dd></tmpl_if>
+			<tmpl_if name="version"><dt><tmpl_var name="lbl_version"></dt><dd id="ai_version">{tmpl_var name='version'}</dd></tmpl_if>
+		</dl>
+	</div>
+
+	<tmpl_if name="has_credentials">
+	<div class="ai-sec">
+		<h3><tmpl_var name="sec_credentials"></h3>
+		<dl class="ai-kv">
+			<tmpl_if name="cred_user"><dt><tmpl_var name="lbl_admin_user"></dt><dd class="ai-secret">{tmpl_var name='cred_user'}</dd></tmpl_if>
+			<dt>{tmpl_var name='login_label'}</dt><dd><span class="ai-secret ai-hidden" data-secret="{tmpl_var name='cred_password'}">••••••••••••</span> <a href="#" class="ai-reveal"><tmpl_var name="btn_show"></a></dd>
+			<tmpl_if name="has_db">
+			<dt><tmpl_var name="lbl_db_name"></dt><dd class="ai-secret">{tmpl_var name='cred_db_name'}</dd>
+			<dt><tmpl_var name="lbl_db_user"></dt><dd class="ai-secret">{tmpl_var name='cred_db_user'}</dd>
+			<dt><tmpl_var name="lbl_db_password"></dt><dd><span class="ai-secret ai-hidden" data-secret="{tmpl_var name='cred_db_password'}">••••••••••••</span> <a href="#" class="ai-reveal"><tmpl_var name="btn_show"></a></dd>
+			</tmpl_if>
+		</dl>
+		<div class="ai-help text-muted" style="margin-top:8px"><tmpl_var name="hint_credentials"> <a href="#" id="ai_clear_cred"><tmpl_var name="btn_clear_credentials"></a></div>
+	</div>
+	</tmpl_if>
+
+	<tmpl_if name="is_docker">
+	<div class="ai-sec">
+		<h3><tmpl_var name="sec_container"></h3>
+		<dl class="ai-kv">
+			<tmpl_if name="proxy"><dt><tmpl_var name="lbl_internal_port"></dt><dd>127.0.0.1:{tmpl_var name='port'}</dd></tmpl_if>
+			<tmpl_loop name="extra_ports"><dt>{tmpl_var name='ep_name'}</dt><dd class="ai-secret">{tmpl_var name='ep_addr'}</dd></tmpl_loop>
+			<dt><tmpl_var name="lbl_memory"></dt><dd>{tmpl_var name='memory'} MB <span class="text-muted" id="ai_mem">{tmpl_var name='container_mem'}</span></dd>
+			<dt><tmpl_var name="lbl_containers"></dt><dd id="ai_containers">{tmpl_var name='container_state'}</dd>
+		</dl>
+	</div>
+	</tmpl_if>
+
+	<tmpl_if name="notes">
+	<div class="ai-sec">
+		<h3><tmpl_var name="sec_notes"></h3>
+		<ul style="padding-left:18px">{tmpl_var name='notes'}</ul>
+	</div>
+	</tmpl_if>
+
+	<div class="ai-sec ai-actions">
+		<h3><tmpl_var name="sec_actions"></h3>
+		<button type="button" class="btn btn-default ai-act" data-act="retry" id="ai_btn_retry" <tmpl_unless name="failed">style="display:none"</tmpl_unless>><tmpl_var name="btn_retry"></button>
+		<tmpl_if name="is_docker">
+		<button type="button" class="btn btn-default ai-act" data-act="start"><tmpl_var name="btn_start"></button>
+		<button type="button" class="btn btn-default ai-act" data-act="stop"><tmpl_var name="btn_stop"></button>
+		<button type="button" class="btn btn-default ai-act" data-act="restart"><tmpl_var name="btn_restart"></button>
+		<button type="button" class="btn btn-default ai-act" data-act="update"><tmpl_var name="btn_update_images"></button>
+		</tmpl_if>
+		<tmpl_if name="can_update_url"><button type="button" class="btn btn-default ai-act" data-act="update_url" title="<tmpl_var name='help_update_url'>"><tmpl_var name="btn_update_url"></button></tmpl_if>
+		<button type="button" class="btn btn-default" data-load-content="appinstaller/app_list.php"><tmpl_var name="btn_back"></button>
+		<div class="text-muted" id="ai_act_msg" style="margin-top:6px"></div>
+	</div>
+
+	<div class="ai-sec">
+		<h3><a href="#" onclick="$('#ai_logbox').toggle();return false;"><tmpl_var name="sec_log"> ▾</a></h3>
+		<div id="ai_logbox" <tmpl_unless name="busy">style="display:none"</tmpl_unless>><div class="ai-log" id="ai_log">{tmpl_var name='log'}</div></div>
+	</div>
+	<tmpl_if name="is_docker">
+	<div class="ai-sec">
+		<h3><a href="#" onclick="$('#ai_clogbox').toggle();return false;"><tmpl_var name="sec_container_log"> ▾</a></h3>
+		<div id="ai_clogbox" style="display:none"><div class="ai-log" id="ai_clog">{tmpl_var name='container_log'}</div></div>
+	</div>
+	</tmpl_if>
+
+	<div class="ai-sec">
+		<h3><tmpl_var name="sec_remove"></h3>
+		<tmpl_if name="is_program">
+			<div class="checkbox"><label><input type="checkbox" name="remove_files" value="1"> <tmpl_var name="lbl_remove_files"></label></div>
+			<tmpl_if name="has_db"><div class="checkbox"><label><input type="checkbox" name="remove_data" value="1"> <tmpl_var name="lbl_remove_db"></label></div></tmpl_if>
+		<tmpl_else>
+			<div class="checkbox"><label><input type="checkbox" name="remove_data" value="1"> <tmpl_var name="lbl_remove_container_data"></label></div>
+		</tmpl_if>
+		<div class="ai-help text-muted"><tmpl_var name="hint_remove"></div>
+		<input type="hidden" name="id" value="{tmpl_var name='id'}">
+		<input type="hidden" name="action" value="delete">
+		<input type="hidden" name="_csrf_id" id="ai_csrf_id" value="{tmpl_var name='_csrf_id'}">
+		<input type="hidden" name="_csrf_key" id="ai_csrf_key" value="{tmpl_var name='_csrf_key'}">
+		<button type="button" class="btn btn-danger" id="ai_delete" data-confirm="{tmpl_var name='confirm_delete'}" style="margin-top:8px"><tmpl_var name="btn_remove"></button>
+	</div>
+</div>
+
+<script>
+(function(){
+	var $box = $('#ai_show'), id = $box.attr('data-id'), timer = null, urlWait = 0, sawUpdating = false;
+	function csrf(d){ if(d && d.csrf_id){ $('#ai_csrf_id').val(d.csrf_id); $('#ai_csrf_key').val(d.csrf_key); } }
+	function poll(){
+		if(!$('#ai_show').length || $('#ai_show').attr('data-id') != id) return;
+		$.getJSON('appinstaller/app_status.php', {id: id}, function(d){
+			if(!d || !d.ok) return;
+			$('#ai_state').text(d.state_label).attr('class', 'label label-' + d.state_class);
+			$('#ai_bar').css('width', d.progress + '%');
+			$('#ai_step').text(d.step);
+			$('#ai_log').text(d.log);
+			if($('#ai_clog').length) $('#ai_clog').text(d.container_log);
+			if(d.containers !== undefined) $('#ai_containers').text(d.containers);
+			if(d.mem !== undefined) $('#ai_mem').text(d.mem);
+			var busy = (['queued','installing','removing','updating'].indexOf(d.state) >= 0);
+			$('#ai_progress_box').toggle(busy);
+			$('#ai_error_box').toggle(d.state == 'failed');
+			$('#ai_btn_retry').toggle(d.state == 'failed');
+			$('#ai_message').text(d.message);
+			var wasBusy = (['queued','installing','removing','updating'].indexOf($box.attr('data-state')) >= 0);
+			$box.attr('data-state', d.state);
+			if(wasBusy && !busy) { ISPConfig.loadContent('appinstaller/app_show.php?id=' + id); return; }
+			if(urlWait) {
+				// "Update address" was clicked: wait for the server job (up to a minute until it starts)
+				if(d.state == 'updating') sawUpdating = true;
+				if((sawUpdating && !busy) || (!busy && d.url && d.url != $('#ai_url').text()) || Date.now() - urlWait > 240000) { ISPConfig.loadContent('appinstaller/app_show.php?id=' + id); return; }
+				timer = setTimeout(poll, 3000); return;
+			}
+			timer = setTimeout(poll, busy ? 2500 : 15000);
+		}).fail(function(){ timer = setTimeout(poll, 10000); });
+	}
+	timer = setTimeout(poll, 1500);
+
+	$('.ai-reveal').on('click', function(e){
+		e.preventDefault();
+		var $s = $(this).prev('.ai-secret');
+		if($s.hasClass('ai-hidden')) { $s.text($s.attr('data-secret')).removeClass('ai-hidden'); $(this).text('<tmpl_var name="btn_hide">'); }
+		else { $s.text('••••••••••••').addClass('ai-hidden'); $(this).text('<tmpl_var name="btn_show">'); }
+	});
+	function act(name, cb){
+		$.post('appinstaller/app_action.php', {id: id, action: name, _csrf_id: $('#ai_csrf_id').val(), _csrf_key: $('#ai_csrf_key').val()}, function(d){
+			csrf(d);
+			$('#ai_act_msg').text(d && d.message ? d.message : '');
+			if(cb) cb(d);
+			clearTimeout(timer); timer = setTimeout(poll, 2000);
+		}, 'json').fail(function(){ $('#ai_act_msg').text('Error'); });
+	}
+	$('.ai-act').on('click', function(){
+		var a = $(this).attr('data-act');
+		act(a, function(d){
+			if(d && d.ok && a == 'https_redirect') setTimeout(function(){ ISPConfig.loadContent('appinstaller/app_show.php?id=' + id); }, 1500);
+			if(d && d.ok && a == 'update_url') { urlWait = Date.now(); sawUpdating = false; clearTimeout(timer); timer = setTimeout(poll, 3000); }
+		});
+	});
+	$('#ai_clear_cred').on('click', function(e){
+		e.preventDefault();
+		if(!window.confirm('<tmpl_var name="confirm_clear_credentials">')) return;
+		act('clear_credentials', function(){ ISPConfig.loadContent('appinstaller/app_show.php?id=' + id); });
+	});
+	$('#ai_delete').on('click', function(e){
+		e.preventDefault();
+		if(!window.confirm($(this).attr('data-confirm'))) return;
+		clearTimeout(timer);
+		ISPConfig.submitForm('pageForm', 'appinstaller/app_action.php');
+	});
+})();
+</script>

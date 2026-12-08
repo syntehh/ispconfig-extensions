@@ -1,0 +1,61 @@
+<style>
+.ai-icon{display:inline-block;border-radius:6px;color:#fff;font-weight:700;text-align:center;font-family:Arial,Helvetica,sans-serif;vertical-align:middle;margin-right:6px}
+.ai-progress{display:inline-block;width:80px;height:6px;background:#eee;border-radius:3px;vertical-align:middle;margin-left:6px;overflow:hidden}
+.ai-progress i{display:block;height:6px;background:#337ab7}
+</style>
+<div class='page-header'>
+	<h1><tmpl_var name="page_list_title"></h1>
+</div>
+
+<div class="panel panel_list_appinstaller">
+	<div class="pnl_toolsarea">
+		<fieldset><legend><tmpl_var name="toolsarea_head_txt"></legend>
+			<div class="buttons">
+				<button class="btn btn-default formbutton-success" type="button" data-load-content="appinstaller/app_install.php"><span class="icon icon-plus"></span> <tmpl_var name="btn_new_app"></button>
+			</div>
+		</fieldset>
+	</div>
+	<tmpl_if name="has_records">
+	<div class="table-wrapper marginTop15">
+		<table class="table">
+			<thead class="dark form-group-sm">
+				<tr>
+					<th><tmpl_var name="col_app"></th>
+					<th><tmpl_var name="col_website"></th>
+					<th><tmpl_var name="col_path"></th>
+					<tmpl_if name="is_admin"><th><tmpl_var name="col_client"></th></tmpl_if>
+					<th><tmpl_var name="col_version"></th>
+					<th><tmpl_var name="col_state"></th>
+					<th class="text-right"></th>
+				</tr>
+			</thead>
+			<tbody>
+			<tmpl_loop name="records">
+				<tr>
+					<td><a href="#" data-load-content="appinstaller/app_show.php?id={tmpl_var name='id'}">{tmpl_var name='icon'}{tmpl_var name='app_name'}</a> <small class="text-muted">{tmpl_var name='kind'}</small></td>
+					<td><a href="#" data-load-content="appinstaller/app_show.php?id={tmpl_var name='id'}">{tmpl_var name='domain'}</a></td>
+					<td>{tmpl_var name='path'}</td>
+					<tmpl_if name="is_admin"><td>{tmpl_var name='client'}</td></tmpl_if>
+					<td>{tmpl_var name='version'}</td>
+					<td><span class="label label-{tmpl_var name='state_class'}">{tmpl_var name='state'}</span><tmpl_if name="is_busy"><span class="ai-progress"><i style="width:{tmpl_var name='progress'}%"></i></span></tmpl_if></td>
+					<td class="text-right">
+						<tmpl_if name="url"><a class="btn btn-default formbutton-default formbutton-narrow" href="{tmpl_var name='url'}" target="_blank" rel="noopener noreferrer" title="<tmpl_var name='btn_open'>"><span class="icon icon-link"></span></a></tmpl_if>
+						<a class="btn btn-default formbutton-default formbutton-narrow" href="#" data-load-content="appinstaller/app_show.php?id={tmpl_var name='id'}" title="<tmpl_var name='btn_details'>"><span class="icon icon-edit"></span></a>
+					</td>
+				</tr>
+			</tmpl_loop>
+			</tbody>
+		</table>
+	</div>
+	<tmpl_else>
+		<div class="alert alert-info marginTop15"><tmpl_var name="list_empty"></div>
+	</tmpl_if>
+</div>
+<tmpl_if name="any_running">
+<script>
+(function(){
+	var t = setTimeout(function(){ if($('.panel_list_appinstaller').length) ISPConfig.loadContent('appinstaller/app_list.php'); }, 5000);
+	$(document).one('ajaxSend', function(){ });
+})();
+</script>
+</tmpl_if>

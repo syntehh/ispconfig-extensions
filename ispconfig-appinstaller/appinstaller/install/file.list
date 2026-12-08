@@ -1,0 +1,15 @@
+# action:source:target   c = copy, s = symlink, d = directory (relative to /usr/local/ispconfig)
+# --- panel
+c:interface/web:interface/web/appinstaller
+c:lib/appinstaller_catalog.inc.php:interface/web/appinstaller/lib/appinstaller_catalog.inc.php
+c:interface/menu/appinstaller.menu.php:interface/web/sites/lib/menu.d/appinstaller.menu.php
+c:interface/menu/appinstaller_admin.menu.php:interface/web/admin/lib/menu.d/appinstaller.menu.php
+d:install:interface/web/sites/lib/plugin.d
+c:interface/plugin/appinstaller_sites_plugin.inc.php:interface/web/sites/lib/plugin.d/appinstaller_sites_plugin.inc.php
+c:interface/limits/appinstaller.php:interface/web/client/lib/limits.d/appinstaller.php
+# --- server
+c:server/lib:server/lib/appinstaller
+c:lib/appinstaller_catalog.inc.php:server/lib/appinstaller/appinstaller_catalog.inc.php
+c:server/appinstaller_plugin.inc.php:server/plugins-available/appinstaller_plugin.inc.php
+s:server/appinstaller_plugin.inc.php:server/plugins-enabled/appinstaller_plugin.inc.php
+c:server/cron/500-appinstaller_monitor.inc.php:server/lib/classes/cron.d/500-appinstaller_monitor.inc.php

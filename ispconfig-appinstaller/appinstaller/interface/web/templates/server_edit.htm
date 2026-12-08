@@ -1,0 +1,36 @@
+<div class='page-header'><h1><tmpl_var name="page_server_edit_title">: {tmpl_var name='server_name'}</h1></div>
+<tmpl_if name="msg"><div class='alert alert-success'>{tmpl_var name='msg'}</div></tmpl_if>
+<tmpl_if name="error"><div class='alert alert-danger clear'><div class='alert-content'><ul style="list-style-type:none;padding-left:0;margin:0">{tmpl_var name='error'}</ul></div></div></tmpl_if>
+<div class="panel" style="padding:20px;">
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_server_enabled"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="enabled" value="1" {tmpl_var name='enabled_checked'}> <tmpl_var name="help_server_enabled"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_allow_programs"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="allow_programs" value="1" {tmpl_var name='allow_programs_checked'}> <tmpl_var name="help_allow_programs"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_allow_containers"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="allow_containers" value="1" {tmpl_var name='allow_containers_checked'}> <tmpl_var name="help_allow_containers"></label></div>
+		<tmpl_unless name="docker_ok"><div class="text-danger"><tmpl_var name="hint_docker_missing"></div></tmpl_unless></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_port_range"></label>
+		<div class="col-sm-2"><input type="number" name="port_from" value="{tmpl_var name='port_from'}" class="form-control"></div>
+		<div class="col-sm-2"><input type="number" name="port_to" value="{tmpl_var name='port_to'}" class="form-control"></div>
+		<div class="col-sm-5 ai-help text-muted" style="padding-top:7px"><tmpl_var name="help_port_range"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_max_parallel"></label>
+		<div class="col-sm-2"><input type="number" name="max_parallel" min="1" max="8" value="{tmpl_var name='max_parallel'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_send_mail"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="send_mail" value="1" {tmpl_var name='send_mail_checked'}> <tmpl_var name="help_send_mail"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_mail_from"></label>
+		<div class="col-sm-4"><input type="email" name="mail_from" value="{tmpl_var name='mail_from'}" class="form-control" placeholder="noreply@…"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_offered_apps"></label>
+		<div class="col-sm-9">
+			<tmpl_loop name="apps"><div class="checkbox" style="margin-top:0"><label><input type="checkbox" name="app_{tmpl_var name='a_key'}" value="1" {tmpl_var name='a_checked'}> {tmpl_var name='a_name'} <small class="text-muted">{tmpl_var name='a_kind'}<tmpl_if name="a_beta"> · Beta</tmpl_if></small></label></div></tmpl_loop>
+		</div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_server_info"></label>
+		<div class="col-sm-9" style="padding-top:7px">Docker: {tmpl_var name='info_docker'} · Compose: {tmpl_var name='info_compose'} · PHP: {tmpl_var name='info_php'} · <tmpl_var name="col_seen">: {tmpl_var name='info_seen'}</div></div>
+	<input type="hidden" name="server_id" value="{tmpl_var name='server_id'}">
+	<input type="hidden" name="action" value="save">
+	<input type="hidden" name="_csrf_id" value="{tmpl_var name='_csrf_id'}">
+	<input type="hidden" name="_csrf_key" value="{tmpl_var name='_csrf_key'}">
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" data-submit-form="pageForm" data-form-action="appinstaller/server_edit.php"><tmpl_var name="btn_save"></button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="appinstaller/server_list.php"><tmpl_var name="btn_back"></button>
+	</div></div>
+</div>
