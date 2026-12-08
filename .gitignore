@@ -1,0 +1,9 @@
+# gebaute Pakete
+dist/
+*.tar.gz
+*.zip
+
+# Editor und Sicherungen
+*.bak
+.idea/
+.vscode/
