@@ -1,0 +1,15 @@
+<?php
+$wb['list_head_txt'] = 'Redis-Instanzen';
+$wb['list_desc_txt'] = 'Eigene Redis-Instanzen pro Website. Jede Instanz läuft als eigener Dienst unter dem Benutzer der Website und ist nur über ihren Unix-Socket erreichbar.';
+$wb['add_new_record_txt'] = 'Neue Redis-Instanz anlegen';
+$wb['active_txt'] = 'Aktiv';
+$wb['server_id_txt'] = 'Server';
+$wb['parent_domain_id_txt'] = 'Website';
+$wb['description_txt'] = 'Bezeichnung';
+$wb['maxmemory_txt'] = 'RAM (MB)';
+$wb['status_txt'] = 'Status';
+$wb['socket_path_txt'] = 'Socket';
+$wb['redisinst_status_ok_txt'] = 'Läuft';
+$wb['redisinst_status_pending_txt'] = 'Wird eingerichtet';
+$wb['redisinst_status_stopped_txt'] = 'Gestoppt';
+$wb['redisinst_status_error_txt'] = 'Fehler';

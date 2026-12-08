@@ -1,0 +1,42 @@
+# redisinst file list, processed by extension_installer::enable_files()
+# Format: <action>:<source in extension dir>:<target below /usr/local/ispconfig>
+#   c = copy, s = symlink, d = create directory (source must exist, it is ignored)
+#
+# Panel files are copied, not symlinked: the controllers include
+# '../../lib/config.inc.php' relative to the working directory, so they must
+# physically live in interface/web/sites/.
+
+# --- Panel: Redis pages in the "Sites" module
+c:interface/web/sites/redisinst_instance_list.php:interface/web/sites/redisinst_instance_list.php
+c:interface/web/sites/redisinst_instance_edit.php:interface/web/sites/redisinst_instance_edit.php
+c:interface/web/sites/redisinst_instance_del.php:interface/web/sites/redisinst_instance_del.php
+c:interface/web/sites/form/redisinst_instance.tform.php:interface/web/sites/form/redisinst_instance.tform.php
+c:interface/web/sites/list/redisinst_instance.list.php:interface/web/sites/list/redisinst_instance.list.php
+c:interface/web/sites/templates/redisinst_instance_edit.htm:interface/web/sites/templates/redisinst_instance_edit.htm
+c:interface/web/sites/templates/redisinst_instance_list.htm:interface/web/sites/templates/redisinst_instance_list.htm
+c:interface/web/sites/lib/lang/de_redisinst_instance.lng:interface/web/sites/lib/lang/de_redisinst_instance.lng
+c:interface/web/sites/lib/lang/en_redisinst_instance.lng:interface/web/sites/lib/lang/en_redisinst_instance.lng
+c:interface/web/sites/lib/lang/de_redisinst_instance_list.lng:interface/web/sites/lib/lang/de_redisinst_instance_list.lng
+c:interface/web/sites/lib/lang/en_redisinst_instance_list.lng:interface/web/sites/lib/lang/en_redisinst_instance_list.lng
+
+# --- Panel: menu entry in the "Sites" module
+c:interface/web/sites/lib/menu.d/redisinst.menu.php:interface/web/sites/lib/menu.d/redisinst.menu.php
+
+# --- Panel: interface plugin (deletes the instances when a website is deleted)
+d:install:interface/web/sites/lib/plugin.d
+c:interface/web/sites/lib/plugin.d/redisinst_sites_plugin.inc.php:interface/web/sites/lib/plugin.d/redisinst_sites_plugin.inc.php
+
+# --- Panel: client / reseller / client template limits (core limit registry)
+c:interface/web/client/lib/limits.d/redisinst.php:interface/web/client/lib/limits.d/redisinst.php
+
+# --- Server: code that runs as root is COPIED below server/ (the installer makes
+# copies there root:root 0640). Nothing executed by server.php / cron.php is
+# loaded from the extension directory, which belongs to the panel user.
+#
+# The plugin goes straight into plugins-enabled. It is deliberately not placed in
+# plugins-available: the ISPConfig updater scans that directory for core plugins.
+c:lib/redisinst_manager.inc.php:server/lib/redisinst_manager.inc.php
+c:server/plugins-available/redisinst_plugin.inc.php:server/plugins-enabled/redisinst_plugin.inc.php
+
+# --- Server: status cron job (every 5 minutes)
+c:server/lib/classes/cron.d/600-redisinst_status.inc.php:server/lib/classes/cron.d/600-redisinst_status.inc.php

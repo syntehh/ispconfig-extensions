@@ -1,0 +1,4 @@
+# Slave servers write the runtime status of their instances back into the
+# master database (status, status_msg, memory_used_mb, socket_path).
+# <table>:<privilege>[,<privilege>...]
+redisinst_instance:SELECT,UPDATE

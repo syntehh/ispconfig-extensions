@@ -1,0 +1,15 @@
+<?php
+$wb['list_head_txt'] = 'Redis instances';
+$wb['list_desc_txt'] = 'Dedicated Redis instances per website. Every instance runs as its own service under the website user and is reachable through its unix socket only.';
+$wb['add_new_record_txt'] = 'Add new Redis instance';
+$wb['active_txt'] = 'Active';
+$wb['server_id_txt'] = 'Server';
+$wb['parent_domain_id_txt'] = 'Website';
+$wb['description_txt'] = 'Description';
+$wb['maxmemory_txt'] = 'RAM (MB)';
+$wb['status_txt'] = 'Status';
+$wb['socket_path_txt'] = 'Socket';
+$wb['redisinst_status_ok_txt'] = 'Running';
+$wb['redisinst_status_pending_txt'] = 'Being set up';
+$wb['redisinst_status_stopped_txt'] = 'Stopped';
+$wb['redisinst_status_error_txt'] = 'Error';

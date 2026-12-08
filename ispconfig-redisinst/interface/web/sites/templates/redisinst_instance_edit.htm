@@ -1,0 +1,148 @@
+<tmpl_if name="show_connection">
+<div class="panel panel-default">
+    <div class="panel-heading"><strong>{tmpl_var name='connection_head_txt'}</strong></div>
+    <div class="panel-body">
+        <div class="form-group">
+            <label class="col-sm-3 control-label">{tmpl_var name='status_txt'}</label>
+            <div class="col-sm-9">
+                <p class="form-control-static">
+                    <tmpl_if name="status_value" op="==" value="ok"><span class="label label-success">{tmpl_var name='status_label'}</span></tmpl_if>
+                    <tmpl_if name="status_value" op="==" value="pending"><span class="label label-info">{tmpl_var name='status_label'}</span></tmpl_if>
+                    <tmpl_if name="status_value" op="==" value="stopped"><span class="label label-default">{tmpl_var name='status_label'}</span></tmpl_if>
+                    <tmpl_if name="status_value" op="==" value="error"><span class="label label-danger">{tmpl_var name='status_label'}</span></tmpl_if>
+                    <tmpl_if name="status_value" op="==" value="ok">&nbsp; {tmpl_var name='memory_used_txt'}: {tmpl_var name='memory_used_value'} MB</tmpl_if>
+                    <tmpl_if name="status_msg_value"><br /><small>{tmpl_var name='status_msg_value'}</small></tmpl_if>
+                    <tmpl_if name="status_updated_value"><br /><small class="text-muted">{tmpl_var name='status_updated_txt'}: {tmpl_var name='status_updated_value'}</small></tmpl_if>
+                </p>
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">{tmpl_var name='socket_path_txt'}</label>
+            <div class="col-sm-9">
+                <input type="text" class="form-control" readonly="readonly" value="{tmpl_var name='socket_path_value'}" onclick="this.select();" />
+            </div>
+        </div>
+        <div class="form-group">
+            <label class="col-sm-3 control-label">{tmpl_var name='examples_txt'}</label>
+            <div class="col-sm-9">
+                <p class="formHint"><strong>PHP Sessions</strong> ({tmpl_var name='example_php_session_txt'})</p>
+                <pre style="white-space:pre-wrap;word-break:break-all;">session.save_handler = redis
+session.save_path = "unix://{tmpl_var name='socket_path_value'}?auth={tmpl_var name='password_value'}&amp;database=0"</pre>
+                <p class="formHint"><strong>Symfony / Shopware 6</strong> (.env)</p>
+                <pre style="white-space:pre-wrap;word-break:break-all;">REDIS_URL="redis://{tmpl_var name='password_value'}@{tmpl_var name='socket_path_value'}"</pre>
+                <p class="formHint"><strong>redis-cli</strong> (SSH)</p>
+                <pre style="white-space:pre-wrap;word-break:break-all;">redis-cli -s {tmpl_var name='socket_path_value'} --askpass</pre>
+                <p class="formHint">{tmpl_var name='examples_db_hint_txt'} 0 – {tmpl_var name='db_last_value'}</p>
+            </div>
+        </div>
+    </div>
+</div>
+</tmpl_if>
+
+<div class="form-group">
+    <tmpl_if name="edit_disabled">
+        <label for="parent_domain_id" class="col-sm-3 control-label">{tmpl_var name='parent_domain_id_txt'}</label>
+        <div class="col-sm-9">
+            <select name="parent_domain_id" id="parent_domain_id" class="form-control" disabled="disabled">
+                {tmpl_var name='parent_domain_id'}
+            </select>
+        </div>
+        <input type="hidden" name="parent_domain_id" value="{tmpl_var name='parent_domain_id_value'}" />
+    <tmpl_else>
+        <label for="parent_domain_id" class="col-sm-3 control-label">{tmpl_var name='parent_domain_id_txt'}</label>
+        <div class="col-sm-9">
+            <select name="parent_domain_id" id="parent_domain_id" class="form-control">
+                {tmpl_var name='parent_domain_id'}
+            </select>
+        </div>
+    </tmpl_if>
+</div>
+
+<div class="form-group">
+    <label for="description" class="col-sm-3 control-label">{tmpl_var name='description_txt'}</label>
+    <div class="col-sm-9">
+        <input type="text" name="description" id="description" value="{tmpl_var name='description'}" class="form-control" maxlength="64" />
+        <p class="formHint">{tmpl_var name='description_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="maxmemory" class="col-sm-3 control-label">{tmpl_var name='maxmemory_txt'}</label>
+    <div class="col-sm-9">
+        <div class="input-group">
+            <input type="text" name="maxmemory" id="maxmemory" value="{tmpl_var name='maxmemory'}" class="form-control" maxlength="6" />
+            <span class="input-group-addon">MB</span>
+        </div>
+        <p class="formHint">{tmpl_var name='maxmemory_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="db_count" class="col-sm-3 control-label">{tmpl_var name='db_count_txt'}</label>
+    <div class="col-sm-9">
+        <select name="db_count" id="db_count" class="form-control">
+            {tmpl_var name='db_count'}
+        </select>
+        <p class="formHint">{tmpl_var name='db_count_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="maxmemory_policy" class="col-sm-3 control-label">{tmpl_var name='maxmemory_policy_txt'}</label>
+    <div class="col-sm-9">
+        <select name="maxmemory_policy" id="maxmemory_policy" class="form-control">
+            {tmpl_var name='maxmemory_policy'}
+        </select>
+        <p class="formHint">{tmpl_var name='maxmemory_policy_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="persistence" class="col-sm-3 control-label">{tmpl_var name='persistence_txt'}</label>
+    <div class="col-sm-9">
+        <select name="persistence" id="persistence" class="form-control">
+            {tmpl_var name='persistence'}
+        </select>
+        <p class="formHint">{tmpl_var name='persistence_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label for="password" class="col-sm-3 control-label">{tmpl_var name='password_txt'}</label>
+    <div class="col-sm-9">
+        <div class="input-group">
+            <input type="text" name="password" id="redisinst_password" value="{tmpl_var name='password'}" class="form-control" maxlength="64" autocomplete="off" />
+            <span class="input-group-btn">
+                <button class="btn btn-default" type="button" id="redisinst_genpw">{tmpl_var name='generate_password_txt'}</button>
+            </span>
+        </div>
+        <p class="formHint">{tmpl_var name='password_hint_txt'}</p>
+    </div>
+</div>
+
+<div class="form-group">
+    <label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+    <div class="col-sm-9">
+        {tmpl_var name='active'}
+    </div>
+</div>
+
+<input type="hidden" name="id" value="{tmpl_var name='id'}">
+
+<div class="clear"><div class="right">
+    <button class="btn btn-default formbutton-success" type="button" value="{tmpl_var name='btn_save_txt'}" data-submit-form="pageForm" data-form-action="sites/redisinst_instance_edit.php">{tmpl_var name='btn_save_txt'}</button>
+    <button class="btn btn-default formbutton-default" type="button" value="{tmpl_var name='btn_cancel_txt'}" data-load-content="sites/redisinst_instance_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+</div></div>
+
+<script language="JavaScript" type="text/javascript">
+    jQuery('#redisinst_genpw').on('click', function() {
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+        var values = new Uint32Array(32);
+        window.crypto.getRandomValues(values);
+        var pw = '';
+        for (var i = 0; i < values.length; i++) {
+            pw += chars.charAt(values[i] % chars.length);
+        }
+        jQuery('#redisinst_password').val(pw);
+    });
+</script>
