@@ -1,0 +1,234 @@
+#!/usr/bin/env php
+<?php
+/*
+ * ispc-migrate - move Shopware 6 / Nextcloud / generic PHP apps from any Linux
+ * server (no ISPConfig needed there) onto this ISPConfig 3.3 server.
+ */
+
+if(PHP_SAPI !== 'cli') exit(1);
+
+$base = is_link(__FILE__) ? dirname(realpath(__FILE__)) : __DIR__;
+foreach(array('Util', 'IspApi', 'Source', 'Target', 'Adapter', 'Migration') as $f) require $base.'/lib/'.$f.'.php';
+foreach(array('Shopware', 'Nextcloud', 'Generic') as $f) require $base.'/adapters/'.$f.'.php';
+
+const CONFIG_FILE = '/etc/ispc-migrate.conf';
+const VERSION = '1.1.0';
+
+function usage() {
+	echo <<<TXT
+ispc-migrate – Apps per SSH auf diesen ISPConfig-Server umziehen
+
+  ispc-migrate setup
+        Zugang zur ISPConfig-API einrichten (/etc/ispc-migrate.conf)
+
+  ispc-migrate check <app> --source=user@host:/pfad
+        Quelle nur analysieren (nichts wird verändert)
+
+  ispc-migrate migrate <app> --source=user@host:/pfad --domain=neu.example.de --client=kunde
+        Website + DB anlegen, Dateien und Datenbank übertragen, App anpassen
+
+  ispc-migrate ssl <domain> [--force]
+        Let's Encrypt aktivieren (sobald DNS umgestellt ist) und App auf https umstellen
+
+  ispc-migrate status <domain>
+        Gespeicherten Stand einer Migration anzeigen
+
+  ispc-migrate remove <domain> --yes
+        Alles wieder entfernen, was die Migration in ISPConfig angelegt hat
+        (Website inkl. Dateien, Datenbank, Cronjobs, Redis). Die Quelle bleibt unberührt.
+
+Apps: shopware, nextcloud, generic
+
+Optionen für migrate:
+  --client=NAME|ID      ISPConfig-Kunde (Benutzername oder ID, 0/admin = Admin)
+  --phase=all|initial|final
+                        all (Standard): erster Abgleich, dann finaler mit Wartungsmodus
+                        initial: nur kopieren, Quelle bleibt online (für große Datenmengen)
+                        final:   Wartungsmodus, Restabgleich, App anpassen
+  --php=8.2             PHP-Version (Standard: wie auf der Quelle)
+  --redis=MB            Redis-Instanz anlegen (Standard: automatisch, wenn die Quelle Redis nutzt)
+  --no-redis            keine Redis-Instanz
+  --www                 www-Subdomain mit anlegen
+  --url=https://…       URL der App erzwingen (z. B. hinter einem Proxy)
+  --map-domain=alt=neu  Shopware: weitere Shop-Domain umschreiben (mehrfach möglich)
+  --skip-previews       Nextcloud: Vorschaubilder nicht kopieren (werden neu erzeugt)
+  --force               abgeschlossene Migration erneut abgleichen (überschreibt die neue
+                        Instanz – nur für Testinstanzen!) bzw. andere Quelle zulassen
+  --source-online       Quelle nach dem finalen Abgleich wieder online nehmen
+  --no-source-maintenance  Quelle nie in den Wartungsmodus setzen
+  --no-preset           nginx-Regeln des Tools verwenden, auch wenn die Extension webpresets
+                        ein Schnipsel für die App hat (Standard: das Schnipsel zuweisen)
+  --no-ssl              Let's Encrypt nicht versuchen
+  --ssh-port=22  --ssh-key=/root/.ssh/id_ed25519  --source-sudo
+  --db-name= --db-user= --db-pass= --db-host=   (generic)
+  --web-folder=public   (generic: Unterordner von web/ als Docroot)
+  --dry-run             nur analysieren und Plan zeigen
+  -v                    ausführliche Ausgabe
+
+TXT;
+}
+
+function parse_args(array $argv) {
+	$opt = array(
+		'source' => '', 'domain' => '', 'client' => '0', 'phase' => 'all', 'php' => '', 'redis' => 0, 'url' => '',
+		'ssh-port' => 22, 'ssh-key' => '', 'source-sudo' => false, 'no-redis' => false, 'www' => false,
+		'no-ssl' => false, 'no-preset' => false, 'source-online' => false, 'no-source-maintenance' => false, 'skip-previews' => false,
+		'dry-run' => false, 'force' => false, 'yes' => false, 'map-domain' => array(),
+		'db-name' => '', 'db-user' => '', 'db-pass' => '', 'db-host' => '', 'web-folder' => '',
+	);
+	$flags = array('source-sudo', 'no-redis', 'www', 'no-ssl', 'no-preset', 'source-online', 'no-source-maintenance', 'skip-previews', 'dry-run', 'force', 'yes');
+	$pos = array();
+	for($i = 1; $i < count($argv); $i++) {
+		$a = $argv[$i];
+		if($a === '-v' || $a === '--verbose') { Log::$verbose = true; continue; }
+		if($a === '-h' || $a === '--help') { usage(); exit(0); }
+		if(substr($a, 0, 2) !== '--') { $pos[] = $a; continue; }
+		$a = substr($a, 2);
+		if(strpos($a, '=') !== false) {
+			list($k, $v) = explode('=', $a, 2);
+		} else {
+			$k = $a;
+			if(in_array($k, $flags, true)) $v = true;
+			elseif(isset($argv[$i + 1])) $v = $argv[++$i];
+			else throw new MigrateError('Wert für --'.$k.' fehlt.');
+		}
+		if(!array_key_exists($k, $opt)) throw new MigrateError('Unbekannte Option --'.$k);
+		if($k === 'map-domain') $opt[$k][] = $v;
+		elseif(in_array($k, $flags, true)) $opt[$k] = ($v === true || $v === '1' || $v === 'yes');
+		else $opt[$k] = $v;
+	}
+	if(!in_array($opt['phase'], array('all', 'initial', 'final'), true)) throw new MigrateError('--phase muss all, initial oder final sein.');
+	if($opt['php'] !== '' && !preg_match('/^\d+\.\d+$/', $opt['php'])) throw new MigrateError('--php im Format 8.2 angeben.');
+	if($opt['domain'] !== '') {
+		$opt['domain'] = strtolower(trim($opt['domain']));
+		if(!preg_match('/^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,}$/', $opt['domain'])) throw new MigrateError('Ungültige Domain: '.$opt['domain']);
+	}
+	return array($pos, $opt);
+}
+
+function load_config() {
+	if(!is_file(CONFIG_FILE)) throw new MigrateError(CONFIG_FILE.' fehlt – zuerst "ispc-migrate setup" ausführen.');
+	$c = parse_ini_file(CONFIG_FILE, false, INI_SCANNER_RAW);
+	if(!$c || empty($c['url']) || empty($c['user'])) throw new MigrateError(CONFIG_FILE.' ist unvollständig.');
+	$c['verify_tls'] = isset($c['verify_tls']) && in_array(strtolower($c['verify_tls']), array('1', 'yes', 'true', 'on'), true);
+	$c['password'] = isset($c['password']) ? $c['password'] : '';
+	return $c;
+}
+
+function make_adapter($name, array $opt) {
+	switch($name) {
+		case 'shopware':  return new ShopwareAdapter($opt);
+		case 'nextcloud': return new NextcloudAdapter($opt);
+		case 'generic':   return new GenericAdapter($opt);
+	}
+	throw new MigrateError('Unbekannte App "'.$name.'" (shopware, nextcloud, generic).');
+}
+
+function prompt($q, $default = '', $hidden = false) {
+	echo $q.($default !== '' ? ' ['.$default.']' : '').': ';
+	if($hidden) system('stty -echo');
+	$v = trim((string)fgets(STDIN));
+	if($hidden) { system('stty echo'); echo "\n"; }
+	return $v === '' ? $default : $v;
+}
+
+function setup() {
+	if(posix_getuid() !== 0) throw new MigrateError('Bitte als root ausführen.');
+	echo "ISPConfig-API einrichten.\n";
+	echo "Vorher im Panel unter System > Remote-Benutzer einen Benutzer anlegen mit den Rechten:\n";
+	echo "  Server functions, Client functions, Sites Domain functions, Sites database functions,\n";
+	echo "  Sites cron functions, Monitor functions\n\n";
+	$url  = prompt('API-URL', 'https://localhost:8080/remote/json.php');
+	$user = prompt('Remote-Benutzer', 'migrate');
+	$pass = prompt('Passwort', '', true);
+	if(strpbrk($pass, "\"\n") !== false) throw new MigrateError('Das Passwort darf keine Anführungszeichen enthalten (Einschränkung der Konfigdatei). Bitte im Panel ein anderes setzen.');
+	$verify = strtolower(prompt('TLS-Zertifikat prüfen? (bei localhost/selbstsigniert: nein)', 'nein'));
+	$verify = in_array($verify, array('j', 'ja', 'y', 'yes'), true);
+	$server_id = prompt('Server-ID des Webservers', '1');
+
+	$api = new IspApi($url, $user, $pass, $verify);
+	$api->login();
+	foreach(array(
+		array('server_get', array('server_id' => (int)$server_id, 'section' => 'web')),
+		array('monitor_jobqueue_count', array('server_id' => (int)$server_id)),
+		array('system_config_get', array('section' => 'sites')),
+	) as $test) {
+		$api->call($test[0], $test[1]);
+	}
+	$web = $api->call('server_get', array('server_id' => (int)$server_id, 'section' => 'web'));
+	$api->logout();
+	Log::ok('Login und Rechte ok, Webserver: '.(isset($web['server_type']) ? $web['server_type'] : '?'));
+
+	$ini = "; ispc-migrate\nurl = \"$url\"\nuser = \"$user\"\npassword = \"".$pass."\"\n"
+		."verify_tls = ".($verify ? 'yes' : 'no')."\nserver_id = ".(int)$server_id."\n; job_timeout = 600\n";
+	$old = umask(077);
+	file_put_contents(CONFIG_FILE, $ini);
+	umask($old);
+	chmod(CONFIG_FILE, 0600);
+	Log::ok(CONFIG_FILE.' geschrieben');
+
+	if(!is_file('/root/.ssh/id_ed25519') && !is_file('/root/.ssh/id_rsa')) {
+		echo "\nNoch kein SSH-Key für root. Anlegen und auf den Quellserver kopieren:\n";
+		echo "  ssh-keygen -t ed25519 && ssh-copy-id root@quellserver\n";
+	}
+}
+
+try {
+	list($pos, $opt) = parse_args($argv);
+	$cmd = isset($pos[0]) ? $pos[0] : '';
+
+	switch($cmd) {
+		case 'setup':
+			setup();
+			break;
+
+		case 'check':
+		case 'migrate':
+			if(empty($pos[1])) throw new MigrateError('App fehlt (shopware, nextcloud, generic).');
+			if($opt['source'] === '') throw new MigrateError('--source=user@host:/pfad fehlt.');
+			$adapter = make_adapter($pos[1], $opt);
+			$cfg = ($cmd === 'migrate' && !$opt['dry-run']) ? load_config()
+				: (is_file(CONFIG_FILE) ? load_config() : array('url' => '', 'user' => '', 'password' => '', 'verify_tls' => false));
+			$m = new Migration($opt, $cfg, $adapter);
+			if($cmd === 'check') $m->check(); else $m->run();
+			break;
+
+		case 'ssl':
+			if(empty($pos[1])) throw new MigrateError('Domain fehlt.');
+			$opt['domain'] = strtolower($pos[1]);
+			$f = Migration::STATE_DIR.'/'.preg_replace('/[^a-z0-9.-]/', '_', $opt['domain']).'.json';
+			$st = is_file($f) ? json_decode(file_get_contents($f), true) : null;
+			if(!$st) throw new MigrateError('Keine Migration für '.$opt['domain'].' gefunden.');
+			$m = new Migration($opt, load_config(), make_adapter($st['app'], $opt));
+			$m->sslOnly();
+			break;
+
+		case 'remove':
+			if(empty($pos[1])) throw new MigrateError('Domain fehlt.');
+			$opt['domain'] = strtolower($pos[1]);
+			$f = Migration::STATE_DIR.'/'.preg_replace('/[^a-z0-9.-]/', '_', $opt['domain']).'.json';
+			$st = is_file($f) ? json_decode(file_get_contents($f), true) : null;
+			if(!$st) throw new MigrateError('Keine Migration für '.$opt['domain'].' gefunden.');
+			if(!$opt['yes']) throw new MigrateError('Löscht Website '.$opt['domain'].' inkl. Dateien und Datenbank '.(isset($st['db_name']) ? $st['db_name'] : '').'. Zum Bestätigen --yes anhängen.');
+			$m = new Migration($opt, load_config(), make_adapter($st['app'], $opt));
+			$m->remove();
+			break;
+
+		case 'status':
+			if(empty($pos[1])) throw new MigrateError('Domain fehlt.');
+			$f = Migration::STATE_DIR.'/'.preg_replace('/[^a-z0-9.-]/', '_', strtolower($pos[1])).'.json';
+			if(!is_file($f)) throw new MigrateError('Keine Migration für '.$pos[1].' gefunden.');
+			$st = json_decode(file_get_contents($f), true);
+			if(isset($st['db_pass'])) $st['db_pass'] = '*** (in '.$f.')';
+			if(isset($st['redis']['password'])) $st['redis']['password'] = '***';
+			echo json_encode($st, JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)."\n";
+			break;
+
+		default:
+			usage();
+			exit($cmd === '' ? 0 : 1);
+	}
+} catch(MigrateError $e) {
+	Log::err($e->getMessage());
+	exit(1);
+}
