@@ -1,0 +1,3 @@
+# table:privileges for the ispcsrv* users of the other servers (they install the CA into their trust store)
+localca_ca:SELECT
+localca_setting:SELECT

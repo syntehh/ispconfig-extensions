@@ -1,0 +1,111 @@
+<?php
+$wb['page_ca_title'] = 'Local CA';
+$wb['page_certs_title'] = 'Local certificates';
+$wb['ca_intro'] = 'Your own certificate authority for websites that are only reachable in the local network and therefore cannot get a Let\'s Encrypt certificate. Install the CA certificate once on the clients, then HTTPS works without warnings. The private key of the CA is stored on the master server only (root, 0600), never in the database.';
+$wb['certs_intro'] = 'Certificates of the local CA for websites. They are issued on the master server within a minute; ISPConfig stores the certificate like a manually entered one (SSL tab of the website) and enables HTTPS. Alias domains, subdomains and www / * are included; changes to them trigger a new certificate, as does expiry (renewal).';
+$wb['error_heading'] = 'Error';
+$wb['yes_txt'] = 'Yes';
+$wb['no_txt'] = 'No';
+$wb['inactive_txt'] = 'inactive';
+
+$wb['head_ca'] = 'Certificate authority';
+$wb['head_create'] = 'Create CA';
+$wb['head_settings'] = 'Settings';
+$wb['head_replace'] = 'Create a new CA (replaces the existing one)';
+$wb['head_clients'] = 'Install the CA on the clients';
+$wb['lbl_ca_name'] = 'CA name';
+$wb['lbl_years'] = 'Validity (years)';
+$wb['lbl_valid'] = 'Valid';
+$wb['lbl_constraints'] = 'Allowed domains';
+$wb['lbl_fp_sha1'] = 'SHA-1 (Windows "Thumbprint")';
+$wb['lbl_issued_certs'] = 'Issued certificates';
+$wb['link_certs'] = 'Manage certificates';
+$wb['link_ca'] = 'Local CA';
+$wb['no_constraints'] = 'unrestricted';
+$wb['help_constraints'] = 'One domain per line. The CA can only issue certificates for these domains and their subdomains (X.509 name constraints) – even a stolen CA key cannot be used to fake other websites (banks, Google …). Local endings such as <code>lan</code>, <code>test</code> or <code>home.arpa</code> can be used as a whole. Changing this later means: create a new CA and install it on all clients again.';
+$wb['lbl_no_constraints'] = 'Create without restriction (not recommended: the CA could issue certificates for any domain)';
+$wb['btn_create'] = 'Create CA';
+$wb['btn_replace'] = 'Create new CA';
+$wb['btn_save'] = 'Save';
+$wb['btn_download_pem'] = 'Download CA certificate (.crt)';
+$wb['btn_download_der'] = 'For Windows/Android (.cer)';
+$wb['help_replace'] = 'The existing CA is deactivated and all certificates are issued again by the new CA. The new CA has to be installed on all clients; until then browsers show a certificate warning. Remove the old CA from the clients afterwards.';
+$wb['lbl_confirm_replace'] = 'Yes, create a new CA and issue all certificates again';
+
+$wb['lbl_auto_new'] = 'New websites';
+$wb['help_auto_new'] = 'New websites without SSL get a certificate automatically (if their domain is allowed). Existing websites: "Issue for all …" under Local certificates.';
+$wb['lbl_auto_redirect'] = 'HTTPS redirect';
+$wb['help_auto_redirect'] = 'Also enable "Rewrite HTTP to HTTPS" for automatically issued certificates';
+$wb['lbl_leaf_days'] = 'Certificate validity (days)';
+$wb['help_leaf_days'] = 'Default 397. At most 825 – Apple devices reject server certificates valid for longer, even from private CAs.';
+$wb['lbl_renew_days'] = 'Renew (days before expiry)';
+$wb['lbl_trust_servers'] = 'ISPConfig servers';
+$wb['help_trust_servers'] = 'Add the CA to the system trust store of all ISPConfig servers (so apps like Shopware or Nextcloud can call their own HTTPS address)';
+
+$wb['msg_saved'] = 'Saved.';
+$wb['msg_ca_requested'] = 'The CA is being created on the master server (within a minute).';
+$wb['msg_ca_pending'] = 'The CA is being created on the master server … this page refreshes itself.';
+$wb['hint_cron'] = 'A job has been waiting for more than 5 minutes. Is the ISPConfig cron job (cron.sh) running on the master server?';
+$wb['err_ca_name'] = 'Please enter a name for the CA (at most 64 characters).';
+$wb['err_years'] = 'Validity: 1 to 30 years.';
+$wb['err_constraints'] = 'Invalid domains: {list}';
+$wb['err_constraints_empty'] = 'Please enter at least one allowed domain or choose "without restriction".';
+$wb['err_ca_exists'] = 'A CA already exists.';
+$wb['err_confirm'] = 'Please confirm that a new CA shall be created.';
+$wb['err_ca_pending'] = 'A CA job is already running.';
+$wb['err_ca_failed'] = 'The CA could not be created: {msg}';
+$wb['err_leaf_days'] = 'Certificate validity: 7 to {max} days.';
+$wb['err_renew_days'] = 'Renew: at least 1 day and less than the validity.';
+$wb['err_no_ca'] = 'There is no CA yet.';
+$wb['err_no_website'] = 'Website not found.';
+$wb['err_no_ssl'] = 'The website has no SSL.';
+$wb['err_domain_not_allowed'] = 'The domain is not within the allowed domains of the CA.';
+$wb['err_domain_not_allowed_site'] = '{domain} is not within the allowed domains of the CA.';
+$wb['hint_no_ca'] = 'There is no CA yet.';
+
+$wb['col_website'] = 'Website';
+$wb['col_server'] = 'Server';
+$wb['col_status'] = 'Certificate';
+$wb['col_names'] = 'Names in the certificate';
+$wb['col_redirect'] = 'HTTP → HTTPS';
+$wb['col_actions'] = 'Actions';
+$wb['state_none'] = 'No SSL';
+$wb['state_localca'] = 'Local CA';
+$wb['state_letsencrypt'] = 'Let\'s Encrypt';
+$wb['state_other'] = 'Own certificate';
+$wb['state_requested'] = 'Being issued …';
+$wb['state_failed'] = 'Error';
+$wb['valid_until'] = 'valid until {date}';
+$wb['requested_at'] = 'requested {date}';
+$wb['reason_new_ca'] = 'issued again (new CA)';
+$wb['reason_names'] = 'issued again (domains changed)';
+$wb['reason_renew'] = 'renewed';
+$wb['not_allowed'] = 'Domain outside the allowed domains';
+$wb['lbl_skipped'] = 'Not included (outside the allowed domains)';
+$wb['lbl_redirect_new'] = 'Rewrite HTTP to HTTPS when issuing';
+$wb['btn_issue'] = 'Issue';
+$wb['btn_renew'] = 'Issue again';
+$wb['btn_remove'] = 'Remove';
+$wb['btn_cancel'] = 'Cancel';
+$wb['btn_on'] = 'turn on';
+$wb['btn_off'] = 'turn off';
+$wb['btn_issue_all'] = 'Issue for all websites without SSL ({n})';
+$wb['confirm_issue_all'] = 'Issue a local CA certificate for {n} websites without SSL?';
+$wb['confirm_replace_cert'] = '{domain} already has a certificate. Replace it by a local CA certificate (Let\'s Encrypt will be turned off)?';
+$wb['confirm_remove'] = 'Remove the certificate of {domain}? SSL will be turned off for the website.';
+$wb['confirm_cancel'] = 'Discard the job for {domain}?';
+$wb['msg_requested'] = 'Certificate for {domain} requested – it is issued within a minute, then ISPConfig writes the configuration.';
+$wb['msg_requested_all'] = '{n} certificates requested.';
+$wb['msg_removed'] = 'Certificate of {domain} removed.';
+
+$wb['clients_help'] = '<p>Compare the fingerprint (above) first. Restart the browser afterwards.</p>
+<p><strong>Windows (one computer):</strong> double-click the .crt file → "Install certificate" → "Local machine" → "Place all certificates in the following store" → "Trusted Root Certification Authorities". Or in a PowerShell as administrator:</p>
+<pre>Import-Certificate -FilePath .\ca.crt -CertStoreLocation Cert:\LocalMachine\Root</pre>
+<p><strong>Windows (many computers):</strong> Group policy → Computer configuration → Policies → Windows settings → Security settings → Public key policies → Trusted Root Certification Authorities → Import. Chrome and Edge use the Windows store.</p>
+<p><strong>Firefox:</strong> Settings → Privacy &amp; Security → View certificates → Authorities → Import → "Trust this CA to identify websites". Or set <code>security.enterprise_roots.enabled</code> to <code>true</code> in <code>about:config</code> (uses the Windows/macOS store).</p>
+<p><strong>macOS:</strong></p>
+<pre>sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.crt</pre>
+<p><strong>Linux (Debian/Ubuntu):</strong></p>
+<pre>sudo cp ca.crt /usr/local/share/ca-certificates/ispconfig-localca.crt &amp;&amp; sudo update-ca-certificates</pre>
+<p><strong>iOS/iPadOS:</strong> open the file via mail/AirDrop → Settings → Profile downloaded → Install; then Settings → General → About → Certificate Trust Settings → enable the CA.</p>
+<p><strong>Android:</strong> Settings → Security → Encryption &amp; credentials → Install a certificate → CA certificate (.cer). Chrome trusts it then; some apps only trust system CAs.</p>';

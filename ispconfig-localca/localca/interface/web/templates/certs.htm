@@ -1,0 +1,76 @@
+<div class='page-header'><h1><tmpl_var name="page_certs_title"></h1></div>
+<p><tmpl_var name="certs_intro"></p>
+<tmpl_if name="msg"><div class='alert alert-success'>{tmpl_var name='msg'}</div></tmpl_if>
+<tmpl_if name="error"><div class='alert alert-danger clear'><div class='alert-content'><ul style="list-style-type:none;padding-left:0;margin:0">{tmpl_var name='error'}</ul></div></div></tmpl_if>
+<tmpl_if name="cron_hint"><div class='alert alert-warning'>{tmpl_var name='cron_hint'}</div></tmpl_if>
+<style>
+#localca-certs .lc-badge { display:inline-block; padding:2px 8px; border-radius:10px; font-size:12px; font-weight:600; white-space:nowrap; }
+#localca-certs .lc-none { background:#eee; color:#555; }
+#localca-certs .lc-localca { background:#dff0d8; color:#2b6a2b; }
+#localca-certs .lc-letsencrypt, #localca-certs .lc-other { background:#d9edf7; color:#245269; }
+#localca-certs .lc-requested { background:#fcf8e3; color:#7a5a12; }
+#localca-certs .lc-failed { background:#f2dede; color:#a94442; }
+#localca-certs .lc-names { font-size:12px; color:#555; overflow-wrap:anywhere; }
+#localca-certs .lc-skipped { font-size:12px; color:#a94442; overflow-wrap:anywhere; }
+#localca-certs td { vertical-align:top !important; }
+#localca-certs .lc-actions { text-align:right; min-width:120px; }
+#localca-certs .lc-actions .btn { margin:0 0 4px 4px; }
+</style>
+<div id="localca-certs">
+<tmpl_unless name="has_ca">
+	<div class="alert alert-warning"><tmpl_var name="hint_no_ca"> <a href="#" data-load-content="localca/ca.php"><tmpl_var name="link_ca"></a></div>
+</tmpl_unless>
+<tmpl_if name="has_ca">
+<div class="panel" style="padding:12px 20px; margin-bottom:12px">
+	<div class="checkbox" style="display:inline-block; margin:0 20px 0 0"><label><input type="checkbox" name="redirect_new" value="1" {tmpl_var name='redirect_new_checked'}> <tmpl_var name="lbl_redirect_new"></label></div>
+	<tmpl_if name="open"><button class="btn btn-default formbutton-success lc-act" type="button" data-do="issue_all" data-confirm="{tmpl_var name='confirm_issue_all'}">{tmpl_var name='btn_issue_all_txt'}</button></tmpl_if>
+	<span class="text-muted" style="margin-left:12px">CA: {tmpl_var name='ca_name'} · <a href="#" data-load-content="localca/ca.php"><tmpl_var name="link_ca"></a></span>
+</div>
+</tmpl_if>
+<div class="table-wrapper marginTop15">
+<table class="table">
+	<thead class="dark form-group-sm">
+		<tr>
+			<th><tmpl_var name="col_website"></th>
+			<th><tmpl_var name="col_server"></th>
+			<th><tmpl_var name="col_status"></th>
+			<th><tmpl_var name="col_names"></th>
+			<th><tmpl_var name="col_redirect"></th>
+			<th class="text-right"><tmpl_var name="col_actions"></th>
+		</tr>
+	</thead>
+	<tbody>
+	<tmpl_loop name="records">
+		<tr>
+			<td><a href="#" data-load-content="sites/web_vhost_domain_edit.php?id={tmpl_var name='domain_id'}">{tmpl_var name='domain'}</a><tmpl_if name="inactive"> <span class="text-muted">(<tmpl_var name="inactive_txt">)</span></tmpl_if></td>
+			<td>{tmpl_var name='server'}</td>
+			<td><span class="lc-badge lc-{tmpl_var name='state'}">{tmpl_var name='status'}</span><tmpl_if name="detail"><div class="lc-names" style="margin-top:4px">{tmpl_var name='detail'}</div></tmpl_if></td>
+			<td><div class="lc-names">{tmpl_var name='names'}</div><tmpl_if name="skipped"><div class="lc-skipped"><tmpl_var name="lbl_skipped">: {tmpl_var name='skipped'}</div></tmpl_if></td>
+			<td><tmpl_if name="ssl_on"><tmpl_if name="redirect"><tmpl_var name="yes_txt"> <button class="btn btn-default btn-xs lc-act" type="button" data-do="redirect_off" data-id="{tmpl_var name='domain_id'}"><tmpl_var name="btn_off"></button><tmpl_else><tmpl_var name="no_txt"> <button class="btn btn-default btn-xs lc-act" type="button" data-do="redirect_on" data-id="{tmpl_var name='domain_id'}"><tmpl_var name="btn_on"></button></tmpl_if><tmpl_else>–</tmpl_if></td>
+			<td class="lc-actions">
+				<tmpl_if name="can_issue"><button class="btn btn-default formbutton-success btn-sm lc-act" type="button" data-do="issue" data-id="{tmpl_var name='domain_id'}" data-confirm="{tmpl_var name='confirm_issue'}"><tmpl_var name="btn_issue"></button></tmpl_if>
+				<tmpl_if name="can_renew"><button class="btn btn-default btn-sm lc-act" type="button" data-do="renew" data-id="{tmpl_var name='domain_id'}"><tmpl_var name="btn_renew"></button></tmpl_if>
+				<tmpl_if name="can_remove"><button class="btn btn-default formbutton-danger btn-sm lc-act" type="button" data-do="remove" data-id="{tmpl_var name='domain_id'}" data-confirm="{tmpl_var name='confirm_remove'}">{tmpl_var name='btn_remove_txt'}</button></tmpl_if>
+			</td>
+		</tr>
+	</tmpl_loop>
+	</tbody>
+</table>
+</div>
+<input type="hidden" name="_csrf_id" value="{tmpl_var name='_csrf_id'}">
+<input type="hidden" name="_csrf_key" value="{tmpl_var name='_csrf_key'}">
+</div>
+<script>
+(function(){
+	$(document).off('click.localca').on('click.localca', '#localca-certs .lc-act', function(e) {
+		e.preventDefault();
+		var $b = $(this), url = 'localca/certs.php?do=' + encodeURIComponent($b.attr('data-do'));
+		if($b.attr('data-id')) url += '&id=' + encodeURIComponent($b.attr('data-id'));
+		var c = $b.attr('data-confirm');
+		ISPConfig.submitForm('pageForm', url, c ? c : false);
+	});
+	<tmpl_if name="pending">
+	setTimeout(function(){ if(document.getElementById('localca-certs') && ISPConfig.requestsRunning == 0) ISPConfig.loadContent('localca/certs.php'); }, 10000);
+	</tmpl_if>
+})();
+</script>

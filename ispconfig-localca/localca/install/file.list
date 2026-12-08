@@ -1,0 +1,9 @@
+# action:source:target   c = copy, s = symlink, d = directory (relative to /usr/local/ispconfig)
+# --- panel
+c:interface/web:interface/web/localca
+c:lib/localca_lib.inc.php:interface/web/localca/lib/localca_lib.inc.php
+c:interface/menu/localca_admin.menu.php:interface/web/admin/lib/menu.d/localca.menu.php
+# --- server
+c:server/lib:server/lib/localca
+c:lib/localca_lib.inc.php:server/lib/localca/localca_lib.inc.php
+c:server/cron/450-localca.inc.php:server/lib/classes/cron.d/450-localca.inc.php

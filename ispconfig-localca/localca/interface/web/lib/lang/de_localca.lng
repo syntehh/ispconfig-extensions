@@ -1,0 +1,111 @@
+<?php
+$wb['page_ca_title'] = 'Lokale CA';
+$wb['page_certs_title'] = 'Lokale Zertifikate';
+$wb['ca_intro'] = 'Eigene Zertifizierungsstelle für Websites, die nur im lokalen Netz erreichbar sind und deshalb kein Let\'s-Encrypt-Zertifikat bekommen. Das CA-Zertifikat wird einmal auf den Clients installiert, danach läuft HTTPS ohne Warnung. Der private Schlüssel der CA liegt nur auf dem Master-Server (root, 0600), nie in der Datenbank.';
+$wb['certs_intro'] = 'Zertifikate der lokalen CA für Websites. Ausgestellt wird auf dem Master-Server innerhalb einer Minute; ISPConfig schreibt das Zertifikat wie ein manuell eingetragenes in die Website (SSL-Reiter) und aktiviert HTTPS. Alias- und Subdomains sowie www bzw. * werden mit aufgenommen; Änderungen daran lösen eine Neuausstellung aus, ebenso der Ablauf (Verlängerung).';
+$wb['error_heading'] = 'Fehler';
+$wb['yes_txt'] = 'Ja';
+$wb['no_txt'] = 'Nein';
+$wb['inactive_txt'] = 'inaktiv';
+
+$wb['head_ca'] = 'Zertifizierungsstelle';
+$wb['head_create'] = 'CA erstellen';
+$wb['head_settings'] = 'Einstellungen';
+$wb['head_replace'] = 'Neue CA erstellen (ersetzt die bestehende)';
+$wb['head_clients'] = 'CA auf den Clients installieren';
+$wb['lbl_ca_name'] = 'Name der CA';
+$wb['lbl_years'] = 'Gültigkeit (Jahre)';
+$wb['lbl_valid'] = 'Gültig';
+$wb['lbl_constraints'] = 'Erlaubte Domains';
+$wb['lbl_fp_sha1'] = 'SHA-1 (Windows „Fingerabdruck“)';
+$wb['lbl_issued_certs'] = 'Ausgestellte Zertifikate';
+$wb['link_certs'] = 'Zertifikate verwalten';
+$wb['link_ca'] = 'Lokale CA';
+$wb['no_constraints'] = 'keine Einschränkung';
+$wb['help_constraints'] = 'Eine Domain pro Zeile. Die CA kann nur Zertifikate für diese Domains und ihre Subdomains ausstellen (X.509 Name Constraints) – selbst wenn ihr Schlüssel einmal in falsche Hände gerät, lassen sich damit keine fremden Websites (Bank, Google …) fälschen. Lokale Endungen wie <code>lan</code>, <code>test</code> oder <code>home.arpa</code> sind als Ganzes möglich. Später ändern heißt: neue CA erstellen und auf allen Clients neu installieren.';
+$wb['lbl_no_constraints'] = 'Ohne Einschränkung erstellen (nicht empfohlen: die CA könnte Zertifikate für beliebige Domains ausstellen)';
+$wb['btn_create'] = 'CA erstellen';
+$wb['btn_replace'] = 'Neue CA erstellen';
+$wb['btn_save'] = 'Speichern';
+$wb['btn_download_pem'] = 'CA-Zertifikat herunterladen (.crt)';
+$wb['btn_download_der'] = 'Für Windows/Android (.cer)';
+$wb['help_replace'] = 'Die bestehende CA wird deaktiviert, alle Zertifikate werden mit der neuen CA neu ausgestellt. Die neue CA muss auf allen Clients installiert werden; bis dahin zeigen die Browser eine Zertifikatswarnung. Die alte CA danach auf den Clients entfernen.';
+$wb['lbl_confirm_replace'] = 'Ja, neue CA erstellen und alle Zertifikate neu ausstellen';
+
+$wb['lbl_auto_new'] = 'Neue Websites';
+$wb['help_auto_new'] = 'Neu angelegte Websites ohne SSL bekommen automatisch ein Zertifikat (wenn ihre Domain erlaubt ist). Bestehende Websites: „Für alle … ausstellen“ unter Lokale Zertifikate.';
+$wb['lbl_auto_redirect'] = 'HTTPS-Weiterleitung';
+$wb['help_auto_redirect'] = 'Bei automatisch ausgestellten Zertifikaten auch „HTTP auf HTTPS umleiten“ einschalten';
+$wb['lbl_leaf_days'] = 'Gültigkeit der Zertifikate (Tage)';
+$wb['help_leaf_days'] = 'Standard 397. Höchstens 825 – Apple-Geräte lehnen länger gültige Serverzertifikate ab, auch von eigenen CAs.';
+$wb['lbl_renew_days'] = 'Verlängern (Tage vor Ablauf)';
+$wb['lbl_trust_servers'] = 'ISPConfig-Server';
+$wb['help_trust_servers'] = 'CA auf allen ISPConfig-Servern in den System-Vertrauensspeicher eintragen (damit Apps wie Shopware oder Nextcloud ihre eigene HTTPS-Adresse aufrufen können)';
+
+$wb['msg_saved'] = 'Gespeichert.';
+$wb['msg_ca_requested'] = 'Die CA wird auf dem Master-Server erstellt (innerhalb einer Minute).';
+$wb['msg_ca_pending'] = 'Die CA wird auf dem Master-Server erstellt … diese Seite aktualisiert sich selbst.';
+$wb['hint_cron'] = 'Seit über 5 Minuten wartet ein Auftrag. Läuft der ISPConfig-Cronjob (cron.sh) auf dem Master-Server?';
+$wb['err_ca_name'] = 'Bitte einen Namen für die CA angeben (höchstens 64 Zeichen).';
+$wb['err_years'] = 'Gültigkeit: 1 bis 30 Jahre.';
+$wb['err_constraints'] = 'Ungültige Domains: {list}';
+$wb['err_constraints_empty'] = 'Bitte mindestens eine erlaubte Domain angeben oder „Ohne Einschränkung“ wählen.';
+$wb['err_ca_exists'] = 'Es gibt bereits eine CA.';
+$wb['err_confirm'] = 'Bitte bestätigen, dass eine neue CA erstellt werden soll.';
+$wb['err_ca_pending'] = 'Es läuft bereits ein Auftrag für eine CA.';
+$wb['err_ca_failed'] = 'Die CA konnte nicht erstellt werden: {msg}';
+$wb['err_leaf_days'] = 'Gültigkeit der Zertifikate: 7 bis {max} Tage.';
+$wb['err_renew_days'] = 'Verlängern: mindestens 1 Tag und weniger als die Gültigkeit.';
+$wb['err_no_ca'] = 'Es gibt noch keine CA.';
+$wb['err_no_website'] = 'Website nicht gefunden.';
+$wb['err_no_ssl'] = 'Die Website hat kein SSL.';
+$wb['err_domain_not_allowed'] = 'Die Domain liegt nicht innerhalb der erlaubten Domains der CA.';
+$wb['err_domain_not_allowed_site'] = '{domain} liegt nicht innerhalb der erlaubten Domains der CA.';
+$wb['hint_no_ca'] = 'Es gibt noch keine CA.';
+
+$wb['col_website'] = 'Website';
+$wb['col_server'] = 'Server';
+$wb['col_status'] = 'Zertifikat';
+$wb['col_names'] = 'Namen im Zertifikat';
+$wb['col_redirect'] = 'HTTP → HTTPS';
+$wb['col_actions'] = 'Aktionen';
+$wb['state_none'] = 'Kein SSL';
+$wb['state_localca'] = 'Lokale CA';
+$wb['state_letsencrypt'] = 'Let\'s Encrypt';
+$wb['state_other'] = 'Eigenes Zertifikat';
+$wb['state_requested'] = 'Wird ausgestellt …';
+$wb['state_failed'] = 'Fehler';
+$wb['valid_until'] = 'gültig bis {date}';
+$wb['requested_at'] = 'angefordert {date}';
+$wb['reason_new_ca'] = 'neu ausgestellt (neue CA)';
+$wb['reason_names'] = 'neu ausgestellt (Domains geändert)';
+$wb['reason_renew'] = 'verlängert';
+$wb['not_allowed'] = 'Domain außerhalb der erlaubten Domains';
+$wb['lbl_skipped'] = 'Nicht aufgenommen (außerhalb der erlaubten Domains)';
+$wb['lbl_redirect_new'] = 'Beim Ausstellen HTTP auf HTTPS umleiten';
+$wb['btn_issue'] = 'Ausstellen';
+$wb['btn_renew'] = 'Neu ausstellen';
+$wb['btn_remove'] = 'Entfernen';
+$wb['btn_cancel'] = 'Abbrechen';
+$wb['btn_on'] = 'einschalten';
+$wb['btn_off'] = 'ausschalten';
+$wb['btn_issue_all'] = 'Für alle Websites ohne SSL ausstellen ({n})';
+$wb['confirm_issue_all'] = 'Für {n} Websites ohne SSL ein Zertifikat der lokalen CA ausstellen?';
+$wb['confirm_replace_cert'] = '{domain} hat bereits ein Zertifikat. Durch ein Zertifikat der lokalen CA ersetzen (Let\'s Encrypt wird abgeschaltet)?';
+$wb['confirm_remove'] = 'Zertifikat von {domain} entfernen? SSL wird für die Website abgeschaltet.';
+$wb['confirm_cancel'] = 'Auftrag für {domain} verwerfen?';
+$wb['msg_requested'] = 'Zertifikat für {domain} angefordert – wird innerhalb einer Minute ausgestellt, danach schreibt ISPConfig die Konfiguration.';
+$wb['msg_requested_all'] = '{n} Zertifikate angefordert.';
+$wb['msg_removed'] = 'Zertifikat von {domain} entfernt.';
+
+$wb['clients_help'] = '<p>Vorher den Fingerabdruck vergleichen (oben). Danach den Browser neu starten.</p>
+<p><strong>Windows (ein Rechner):</strong> .crt-Datei doppelklicken → „Zertifikat installieren“ → „Lokaler Computer“ → „Alle Zertifikate in folgendem Speicher speichern“ → „Vertrauenswürdige Stammzertifizierungsstellen“. Oder in einer PowerShell als Administrator:</p>
+<pre>Import-Certificate -FilePath .\ca.crt -CertStoreLocation Cert:\LocalMachine\Root</pre>
+<p><strong>Windows (viele Rechner):</strong> Gruppenrichtlinie → Computerkonfiguration → Richtlinien → Windows-Einstellungen → Sicherheitseinstellungen → Richtlinien für öffentliche Schlüssel → Vertrauenswürdige Stammzertifizierungsstellen → Importieren. Chrome und Edge nutzen den Windows-Speicher.</p>
+<p><strong>Firefox:</strong> Einstellungen → Datenschutz &amp; Sicherheit → Zertifikate anzeigen → Zertifizierungsstellen → Importieren → „Dieser CA vertrauen, um Websites zu identifizieren“. Alternativ in <code>about:config</code> <code>security.enterprise_roots.enabled</code> auf <code>true</code> (übernimmt den Windows-/macOS-Speicher).</p>
+<p><strong>macOS:</strong></p>
+<pre>sudo security add-trusted-cert -d -r trustRoot -k /Library/Keychains/System.keychain ca.crt</pre>
+<p><strong>Linux (Debian/Ubuntu):</strong></p>
+<pre>sudo cp ca.crt /usr/local/share/ca-certificates/ispconfig-localca.crt &amp;&amp; sudo update-ca-certificates</pre>
+<p><strong>iOS/iPadOS:</strong> Datei per Mail/AirDrop öffnen → Einstellungen → Profil geladen → Installieren; danach Einstellungen → Allgemein → Info → Zertifikatsvertrauenseinstellungen → für die CA einschalten.</p>
+<p><strong>Android:</strong> Einstellungen → Sicherheit → Verschlüsselung &amp; Anmeldedaten → Zertifikat installieren → CA-Zertifikat (.cer). Chrome vertraut ihr dann; manche Apps vertrauen nur System-CAs.</p>';

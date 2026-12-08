@@ -1,0 +1,100 @@
+<div class='page-header'><h1><tmpl_var name="page_ca_title"></h1></div>
+<p><tmpl_var name="ca_intro"></p>
+<tmpl_if name="msg"><div class='alert alert-success'>{tmpl_var name='msg'}</div></tmpl_if>
+<tmpl_if name="error"><div class='alert alert-danger clear'><div class='alert-content'><ul style="list-style-type:none;padding-left:0;margin:0">{tmpl_var name='error'}</ul></div></div></tmpl_if>
+<tmpl_if name="ca_error"><div class='alert alert-danger'>{tmpl_var name='ca_error'}</div></tmpl_if>
+<tmpl_if name="cron_hint"><div class='alert alert-warning'>{tmpl_var name='cron_hint'}</div></tmpl_if>
+<style>
+#localca-ca .lc-dl { display:grid; grid-template-columns: 220px 1fr; gap:6px 16px; margin:0 0 16px; }
+#localca-ca .lc-dl dt { font-weight:600; }
+#localca-ca .lc-dl dd { margin:0; word-break:break-all; }
+#localca-ca details { margin:12px 0; }
+#localca-ca details > summary { cursor:pointer; font-weight:600; }
+#localca-ca pre { white-space:pre-wrap; }
+#localca-ca .lc-section { padding:20px; margin-bottom:20px; }
+</style>
+<div id="localca-ca">
+
+<tmpl_if name="pending">
+	<div class="alert alert-info"><tmpl_var name="msg_ca_pending"></div>
+	<script>setTimeout(function(){ if(document.getElementById('localca-ca')) ISPConfig.loadContent('localca/ca.php'); }, 8000);</script>
+</tmpl_if>
+
+<tmpl_if name="has_ca">
+<div class="panel lc-section">
+	<h3 style="margin-top:0"><tmpl_var name="head_ca"></h3>
+	<dl class="lc-dl">
+		<dt><tmpl_var name="lbl_ca_name"></dt><dd>{tmpl_var name='ca_name'}</dd>
+		<dt><tmpl_var name="lbl_valid"></dt><dd>{tmpl_var name='ca_valid'}</dd>
+		<dt><tmpl_var name="lbl_constraints"></dt><dd>{tmpl_var name='ca_constraints'}</dd>
+		<dt>SHA-256</dt><dd><code>{tmpl_var name='ca_fp'}</code></dd>
+		<dt><tmpl_var name="lbl_fp_sha1"></dt><dd><code>{tmpl_var name='ca_fp1'}</code></dd>
+		<dt><tmpl_var name="lbl_issued_certs"></dt><dd>{tmpl_var name='ca_certs'} · <a href="#" data-load-content="localca/certs.php"><tmpl_var name="link_certs"></a></dd>
+	</dl>
+	<a class="btn btn-default formbutton-success" href="localca/download.php?fmt=pem" download="{tmpl_var name='ca_file'}.crt"><tmpl_var name="btn_download_pem"></a>
+	<a class="btn btn-default formbutton-default" href="localca/download.php?fmt=der" download="{tmpl_var name='ca_file'}.cer"><tmpl_var name="btn_download_der"></a>
+	<details>
+		<summary><tmpl_var name="head_clients"></summary>
+		<tmpl_var name="clients_help">
+	</details>
+</div>
+</tmpl_if>
+
+<tmpl_unless name="has_ca"><tmpl_unless name="pending">
+<div class="panel lc-section">
+	<h3 style="margin-top:0"><tmpl_var name="head_create"></h3>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_ca_name"></label>
+		<div class="col-sm-6"><input type="text" name="ca_name" maxlength="64" value="{tmpl_var name='f_ca_name'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_years"></label>
+		<div class="col-sm-2"><input type="number" name="years" min="1" max="30" value="{tmpl_var name='f_years'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_constraints"></label>
+		<div class="col-sm-6"><textarea name="constraints" rows="5" class="form-control" spellcheck="false">{tmpl_var name='f_constraints'}</textarea>
+		<p class="help-block"><tmpl_var name="help_constraints"></p>
+		<div class="checkbox"><label><input type="checkbox" name="no_constraints" value="1" {tmpl_var name='f_no_constraints'}> <tmpl_var name="lbl_no_constraints"></label></div></div></div>
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" data-submit-form="pageForm" data-form-action="localca/ca.php?do=create"><tmpl_var name="btn_create"></button>
+	</div></div>
+</div>
+</tmpl_unless></tmpl_unless>
+
+<div class="panel lc-section">
+	<h3 style="margin-top:0"><tmpl_var name="head_settings"></h3>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_auto_new"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="auto_new" value="1" {tmpl_var name='auto_new_checked'}> <tmpl_var name="help_auto_new"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_auto_redirect"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="auto_redirect" value="1" {tmpl_var name='auto_redirect_checked'}> <tmpl_var name="help_auto_redirect"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_leaf_days"></label>
+		<div class="col-sm-2"><input type="number" name="leaf_days" min="7" max="{tmpl_var name='max_leaf_days'}" value="{tmpl_var name='leaf_days'}" class="form-control"></div>
+		<div class="col-sm-7 text-muted" style="padding-top:7px"><tmpl_var name="help_leaf_days"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_renew_days"></label>
+		<div class="col-sm-2"><input type="number" name="renew_days" min="1" value="{tmpl_var name='renew_days'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_trust_servers"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="trust_servers" value="1" {tmpl_var name='trust_servers_checked'}> <tmpl_var name="help_trust_servers"></label></div></div></div>
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" data-submit-form="pageForm" data-form-action="localca/ca.php?do=settings"><tmpl_var name="btn_save"></button>
+	</div></div>
+</div>
+
+<tmpl_if name="has_ca"><tmpl_unless name="pending">
+<details class="panel lc-section">
+	<summary><tmpl_var name="head_replace"></summary>
+	<p class="text-danger" style="margin-top:12px"><tmpl_var name="help_replace"></p>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_ca_name"></label>
+		<div class="col-sm-6"><input type="text" name="ca_name" maxlength="64" value="{tmpl_var name='f_ca_name'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_years"></label>
+		<div class="col-sm-2"><input type="number" name="years" min="1" max="30" value="{tmpl_var name='f_years'}" class="form-control"></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"><tmpl_var name="lbl_constraints"></label>
+		<div class="col-sm-6"><textarea name="constraints" rows="5" class="form-control" spellcheck="false">{tmpl_var name='f_constraints'}</textarea>
+		<p class="help-block"><tmpl_var name="help_constraints"></p>
+		<div class="checkbox"><label><input type="checkbox" name="no_constraints" value="1" {tmpl_var name='f_no_constraints'}> <tmpl_var name="lbl_no_constraints"></label></div></div></div>
+	<div class="form-group"><label class="col-sm-3 control-label"></label>
+		<div class="col-sm-9"><div class="checkbox"><label><input type="checkbox" name="confirm" value="1"> <tmpl_var name="lbl_confirm_replace"></label></div></div></div>
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-danger" type="button" data-submit-form="pageForm" data-form-action="localca/ca.php?do=replace"><tmpl_var name="btn_replace"></button>
+	</div></div>
+</details>
+</tmpl_unless></tmpl_if>
+
+<input type="hidden" name="_csrf_id" value="{tmpl_var name='_csrf_id'}">
+<input type="hidden" name="_csrf_key" value="{tmpl_var name='_csrf_key'}">
+</div>
