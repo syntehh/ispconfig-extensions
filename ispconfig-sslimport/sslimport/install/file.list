@@ -1,0 +1,13 @@
+# ISPConfig extension "sslimport" – files for the panel (action:source:target)
+# Module directory with AJAX endpoint, styles, texts and helpers
+c:interface/module:interface/web/sslimport
+c:lib/sslimport_cert.inc.php:interface/web/sslimport/lib/sslimport_cert.inc.php
+# Browser script, loaded once per panel page
+c:interface/js/sslimport.js:interface/web/js/js.d/sslimport.js
+# Interface plugin and wrapper template for the SSL tab of websites
+d:install:interface/web/sites/lib/plugin.d
+c:interface/plugin/sslimport_ui_plugin.inc.php:interface/web/sites/lib/plugin.d/sslimport_ui_plugin.inc.php
+c:interface/templates/sslimport_web_vhost_domain_ssl.htm:interface/web/sites/templates/sslimport_web_vhost_domain_ssl.htm
+# Certificate store page: menu entry in Sites → Websites
+d:install:interface/web/sites/lib/menu.d
+c:interface/menu/sslimport.menu.php:interface/web/sites/lib/menu.d/sslimport.menu.php

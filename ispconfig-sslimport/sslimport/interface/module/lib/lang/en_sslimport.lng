@@ -1,0 +1,180 @@
+<?php
+// Browser texts (prefix js_)
+$wb['js_label'] = 'Import certificate';
+$wb['js_drop_main'] = 'Drop certificate files here or click to choose';
+$wb['js_drop_sub'] = 'Certificate, private key and intermediates – separately, in one file, as ZIP, PFX/P12, P7B or DER. Ctrl+V pastes PEM text.';
+$wb['js_password_placeholder'] = 'Password for PFX/P12 or encrypted key';
+$wb['js_password_button'] = 'Check';
+$wb['js_opt_enable_ssl'] = 'Enable SSL for this website';
+$wb['js_opt_disable_le'] = 'Disable Let\'s Encrypt for this website (otherwise the Let\'s Encrypt certificate stays in use)';
+$wb['js_remove'] = 'Remove';
+$wb['js_busy'] = 'Checking files …';
+$wb['js_bad_response'] = 'Unexpected response from the panel';
+$wb['js_network_error'] = 'The panel could not be reached. Please try again.';
+$wb['js_too_many_files'] = 'At most %s files at once.';
+$wb['js_pasted_name'] = 'pasted-%d.pem';
+$wb['js_filled_title'] = 'Fields filled.';
+$wb['js_filled_text'] = 'Private key, certificate and bundle were entered below and "Save certificate" was selected. Click "Save" to apply it.';
+$wb['js_days_left'] = '%s days left';
+$wb['js_expired'] = 'expired';
+$wb['js_f_names'] = 'Names';
+$wb['js_f_issuer'] = 'Issuer';
+$wb['js_f_valid'] = 'Valid';
+$wb['js_f_key'] = 'Key';
+$wb['js_f_serial'] = 'Serial number';
+$wb['js_f_fingerprint'] = 'SHA-256';
+$wb['js_chain_title'] = 'Certificate chain (%s)';
+$wb['js_coverage_title'] = 'Domains of the website: %s of %s covered';
+$wb['js_valid_until'] = 'valid until %s';
+$wb['js_root_not_sent'] = 'not sent (browsers have it)';
+
+// file kinds
+$wb['kind_cert'] = 'certificate';
+$wb['kind_key'] = 'private key';
+$wb['kind_csr'] = 'CSR';
+$wb['kind_pkcs12'] = 'PKCS#12';
+$wb['kind_mixed'] = 'certificate + key';
+$wb['kind_zip'] = 'ZIP';
+$wb['kind_unknown'] = 'not recognized';
+$wb['kind_empty'] = 'empty';
+$wb['kind_too_large'] = 'too large';
+$wb['kind_ignored'] = 'ignored';
+
+// domain kinds
+$wb['dkind_main'] = 'domain';
+$wb['dkind_www'] = 'www';
+$wb['dkind_wildcard'] = 'wildcard (auto subdomain *)';
+$wb['dkind_subdomain'] = 'subdomain';
+$wb['dkind_alias'] = 'alias domain';
+$wb['dkind_alias_www'] = 'alias domain www';
+
+$wb['role_leaf'] = 'Certificate';
+$wb['role_intermediate'] = 'Intermediate';
+$wb['role_root'] = 'Root CA';
+$wb['source_upload'] = 'uploaded';
+$wb['source_aia'] = 'downloaded from the issuer';
+
+// errors
+$wb['err_no_permission'] = 'You are not allowed to change the SSL settings of this website.';
+$wb['err_token'] = 'The page has expired. Please reload the website form.';
+$wb['err_upload_limit'] = 'The files are larger than the panel accepts (PHP upload limit).';
+$wb['err_no_files'] = 'No files received.';
+$wb['err_too_many_files'] = 'Too many files (at most %s).';
+$wb['err_nothing_found'] = 'No certificate or key found in the files.';
+$wb['err_no_certificate'] = 'The files contain no certificate, only a key or CSR. Add the certificate you received from the certificate authority.';
+$wb['err_file_too_large'] = '%s is too large (at most %s bytes).';
+$wb['err_total_too_large'] = 'The files are too large in total (at most %s bytes).';
+$wb['err_zip_unsupported'] = 'ZIP files cannot be read on this server (PHP zip extension missing).';
+$wb['err_zip_invalid'] = '%s is not a valid ZIP file.';
+$wb['err_zip_too_many'] = '%s contains too many files (at most %s).';
+$wb['err_internal'] = 'Internal error while reading the files (temporary directory not writable).';
+$wb['err_password_required'] = '%s is password protected. Please enter the password.';
+$wb['err_password_wrong'] = 'Wrong password for %s.';
+$wb['err_pkcs12_invalid'] = '%s could not be read as PFX/P12 file (damaged or unsupported).';
+$wb['err_key_password_required'] = 'The private key in %s is encrypted. Please enter its password; the key is then stored without password, as the web server needs it.';
+$wb['err_key_password_wrong'] = 'Wrong password for the private key in %s.';
+$wb['err_key_export'] = 'The private key could not be converted.';
+$wb['err_only_ca_certs'] = 'Only CA certificates found. The certificate for your domain is missing.';
+$wb['err_key_mismatch'] = 'The private key does not belong to the certificate (%s).';
+$wb['err_key_mismatch_existing_form'] = 'The certificate (%s) does not belong to the private key in the form. Add the matching private key.';
+$wb['err_no_key'] = 'No private key found. Add the key file, or create the CSR in ISPConfig first so the key is already in the form.';
+$wb['err_expired'] = 'The certificate has expired (%s).';
+$wb['err_acme_invalid'] = 'The certificate contains a name below acme.invalid (temporary Let\'s Encrypt certificate) and cannot be used.';
+$wb['err_field_cert_foreign'] = 'The field "SSL Certificate" contains a block that is not a certificate (%s).';
+$wb['err_field_cert_invalid'] = 'The field "SSL Certificate" does not contain a valid certificate.';
+$wb['err_field_bundle_invalid'] = 'The field "SSL Bundle" contains an invalid certificate.';
+$wb['err_field_bundle_foreign'] = 'The field "SSL Bundle" may only contain certificates, found: %s.';
+$wb['err_field_key_invalid'] = 'The field "SSL Key" does not contain a valid private key.';
+$wb['err_field_key_encrypted'] = 'The private key is password protected; the web server cannot use it. Drop the key file into the import field and enter the password to store it without password.';
+$wb['err_key_mismatch_existing'] = 'The private key does not belong to the certificate.';
+$wb['err_ssl_ip_conflict'] = 'SSL cannot be enabled: SNI is disabled on this server and another website with SSL uses the same IP address.';
+$wb['err_kdf_iterations'] = '%s requires %s key derivation rounds and is not opened for safety reasons. Please export it again with usual settings.';
+$wb['err_field_label'] = 'The web server does not read blocks of type "%s". Paste them as plain "BEGIN CERTIFICATE" or drop the file into the import field.';
+$wb['err_busy'] = 'A check is already running. Please wait a moment.';
+
+// warnings
+$wb['warn_file_empty'] = '%s is empty.';
+$wb['warn_nested_zip'] = 'ZIP files inside %s are not unpacked.';
+$wb['warn_file_unknown'] = '%s was not recognized as certificate, key or CSR.';
+$wb['warn_zip_empty'] = '%s contains no certificate files.';
+$wb['warn_block_invalid'] = '%s: a block of type %s is damaged and was skipped.';
+$wb['warn_block_unknown'] = '%s: block type %s is not supported and was skipped.';
+$wb['warn_foreign_leaf'] = 'Certificate %s does not belong to the private key and was ignored.';
+$wb['warn_multiple_leaves'] = '%s server certificates found; the one valid longest is shown. Add the private key to pick the right one.';
+$wb['warn_aia_failed'] = 'The intermediate certificate could not be downloaded from %s.';
+$wb['warn_uploaded_key_unused'] = 'The private key in %s does not belong to the certificate; the key already in the form is used.';
+$wb['warn_locked_ignored'] = '%s is password protected and was not opened; key and certificate come from the other files.';
+$wb['warn_too_many_certs'] = 'More than %s certificates – the rest was ignored.';
+$wb['warn_too_many_keys'] = 'More than %s keys – the rest was ignored.';
+
+// notes
+$wb['note_pfx_legacy'] = '%s uses an older encryption (e.g. from Windows/IIS) and was read with the OpenSSL legacy mode.';
+$wb['note_key_decrypted'] = 'The private key from %s was decrypted.';
+$wb['note_older_cert_ignored'] = '%s older certificate(s) with the same key ignored, the newest is used.';
+$wb['note_cert_unused'] = 'Certificate %s is not part of the chain and is not used.';
+$wb['note_root_dropped'] = 'Root certificate %s is not added to the bundle (clients already have it).';
+$wb['note_aia_fetched'] = 'Missing intermediate certificate downloaded from %s.';
+
+// checks
+$wb['chk_key_upload'] = 'Private key belongs to the certificate.';
+$wb['chk_key_existing'] = 'Certificate belongs to the private key already in the form (from the CSR).';
+$wb['chk_key_missing'] = 'Matching private key missing.';
+$wb['chk_valid'] = 'Valid until %s (%s days).';
+$wb['chk_expired'] = 'Expired on %s.';
+$wb['chk_not_yet_valid'] = 'Not valid before %s.';
+$wb['chk_expires_soon'] = 'Expires in %s days (%s).';
+$wb['chk_self_signed'] = 'Self-signed certificate: browsers show a warning.';
+$wb['chk_chain_trusted'] = 'Chain complete and trusted (%s intermediate(s)).';
+$wb['chk_chain_incomplete'] = 'Chain incomplete: the intermediate certificate of "%s" is missing. Add it (often a .ca-bundle file); some browsers and many apps fail without it.';
+$wb['chk_chain_private'] = 'Chain complete up to "%s", but this root CA is not publicly trusted (internal CA?).';
+$wb['chk_chain_unknown_root'] = 'Chain ends at "%s": this issuer certificate is missing and is not a known root CA. Fine for an internal CA, otherwise add the missing intermediate certificate.';
+$wb['chk_chain_untrusted'] = 'The chain could not be verified against the public root CAs.';
+$wb['chk_domains_ok'] = 'All %s names of the website are covered.';
+$wb['chk_domain_main_missing'] = 'The certificate does not cover the domain of the website: %s.';
+$wb['chk_domain_other_missing'] = 'Not covered: %s. Visitors get a certificate warning there.';
+$wb['chk_no_server_auth'] = 'The certificate is not issued for web servers (extended key usage without "TLS Web Server Authentication").';
+$wb['chk_leaf_is_ca'] = 'The certificate is marked as CA certificate.';
+$wb['chk_weak_key'] = 'RSA key with only %s bits; at least 2048 are recommended.';
+$wb['chk_weak_signature'] = 'Weak signature algorithm (%s).';
+$wb['chk_csr_match'] = 'The CSR belongs to the certificate.';
+
+// certificate store and selection
+$wb['js_source_pick'] = '— Pick a stored certificate —';
+$wb['js_source_group_store'] = 'Certificate store';
+$wb['js_source_group_web'] = 'Certificate of another website';
+$wb['js_source_not_covering'] = 'not valid for this domain';
+$wb['js_source_store'] = 'from the store';
+$wb['js_source_web'] = 'from another website';
+$wb['js_opt_follow'] = 'Link to the stored certificate: renewals in the store are applied automatically';
+$wb['js_opt_store_save'] = 'Also save in the certificate store (for other websites and renewals) as:';
+$wb['js_store_name_placeholder'] = 'Name in the store';
+$wb['js_link_text'] = 'This website is linked to the stored certificate "%s" (valid until %s). When it is renewed in the store, it is applied here automatically.';
+$wb['js_link_remove'] = 'Remove link';
+$wb['js_store_title'] = 'SSL certificates';
+$wb['js_store_intro'] = 'Upload certificates once and assign them to any website, e.g. a wildcard certificate. Renewing a certificate updates all assigned websites automatically.';
+$wb['js_store_add_title'] = 'Add certificate';
+$wb['js_store_save_button'] = 'Save in store';
+$wb['js_store_list_title'] = 'Stored certificates (%s)';
+$wb['js_store_empty'] = 'No certificates stored yet.';
+$wb['js_f_owner'] = 'Owner';
+$wb['js_store_websites'] = 'Websites (%s):';
+$wb['js_store_hidden_website'] = '(website of another user)';
+$wb['js_store_unassign'] = 'Remove link (the website keeps the certificate)';
+$wb['js_store_assign'] = 'Assign website';
+$wb['js_store_renew'] = 'Renew';
+$wb['js_store_rename'] = 'Rename';
+$wb['js_store_rename_prompt'] = 'New name:';
+$wb['js_store_delete'] = 'Delete';
+$wb['js_store_delete_confirm'] = 'Delete "%s" from the store? %s assigned website(s) keep their certificate but are no longer renewed automatically.';
+$wb['js_store_no_targets'] = 'No other website available.';
+$wb['js_store_assign_button'] = 'Assign';
+$wb['js_store_renew_intro'] = 'Drop the new certificate (with key). It replaces the stored one and is written into %s assigned website(s).';
+$wb['js_store_renew_drop'] = 'Drop the renewed certificate here or click to choose';
+$wb['js_store_replace_button'] = 'Replace and update %s website(s)';
+$wb['js_store_names_lost'] = 'The new certificate is no longer valid for: %s.';
+$wb['js_store_replaced'] = 'Certificate replaced, %s website(s) are updated on the next server run.';
+$wb['err_store_duplicate'] = 'This certificate is already in the store ("%s").';
+$wb['err_store_same'] = 'This is the same certificate as the stored one.';
+$wb['warn_ssl_still_off'] = 'SSL is still switched off for this website; the certificate is used once SSL is on.';
+$wb['warn_le_still_on'] = 'Let\'s Encrypt is still active for this website; the certificate is used once it is switched off.';
+$wb['warn_store_exists'] = 'Already in the store as "%s".';

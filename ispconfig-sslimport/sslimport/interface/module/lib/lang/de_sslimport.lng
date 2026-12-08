@@ -1,0 +1,180 @@
+<?php
+// Texte im Browser (Präfix js_)
+$wb['js_label'] = 'Zertifikat importieren';
+$wb['js_drop_main'] = 'Zertifikatsdateien hierher ziehen oder klicken zum Auswählen';
+$wb['js_drop_sub'] = 'Zertifikat, privater Schlüssel und Zwischenzertifikate – einzeln, in einer Datei, als ZIP, PFX/P12, P7B oder DER. Strg+V fügt PEM-Text ein.';
+$wb['js_password_placeholder'] = 'Passwort für PFX/P12 oder verschlüsselten Schlüssel';
+$wb['js_password_button'] = 'Prüfen';
+$wb['js_opt_enable_ssl'] = 'SSL für diese Website aktivieren';
+$wb['js_opt_disable_le'] = 'Let\'s Encrypt für diese Website deaktivieren (sonst bleibt das Let\'s-Encrypt-Zertifikat in Gebrauch)';
+$wb['js_remove'] = 'Entfernen';
+$wb['js_busy'] = 'Dateien werden geprüft …';
+$wb['js_bad_response'] = 'Unerwartete Antwort vom Panel';
+$wb['js_network_error'] = 'Das Panel ist nicht erreichbar. Bitte noch einmal versuchen.';
+$wb['js_too_many_files'] = 'Höchstens %s Dateien auf einmal.';
+$wb['js_pasted_name'] = 'eingefuegt-%d.pem';
+$wb['js_filled_title'] = 'Felder ausgefüllt.';
+$wb['js_filled_text'] = 'Privater Schlüssel, Zertifikat und Bundle stehen unten in den Feldern, „Zertifikat speichern“ ist gewählt. Mit „Speichern“ wird es übernommen.';
+$wb['js_days_left'] = 'noch %s Tage';
+$wb['js_expired'] = 'abgelaufen';
+$wb['js_f_names'] = 'Namen';
+$wb['js_f_issuer'] = 'Aussteller';
+$wb['js_f_valid'] = 'Gültig';
+$wb['js_f_key'] = 'Schlüssel';
+$wb['js_f_serial'] = 'Seriennummer';
+$wb['js_f_fingerprint'] = 'SHA-256';
+$wb['js_chain_title'] = 'Zertifikatskette (%s)';
+$wb['js_coverage_title'] = 'Domains der Website: %s von %s abgedeckt';
+$wb['js_valid_until'] = 'gültig bis %s';
+$wb['js_root_not_sent'] = 'wird nicht mitgesendet (Browser kennen es)';
+
+// Dateiarten
+$wb['kind_cert'] = 'Zertifikat';
+$wb['kind_key'] = 'privater Schlüssel';
+$wb['kind_csr'] = 'CSR';
+$wb['kind_pkcs12'] = 'PKCS#12';
+$wb['kind_mixed'] = 'Zertifikat + Schlüssel';
+$wb['kind_zip'] = 'ZIP';
+$wb['kind_unknown'] = 'nicht erkannt';
+$wb['kind_empty'] = 'leer';
+$wb['kind_too_large'] = 'zu groß';
+$wb['kind_ignored'] = 'ignoriert';
+
+// Domain-Arten
+$wb['dkind_main'] = 'Domain';
+$wb['dkind_www'] = 'www';
+$wb['dkind_wildcard'] = 'Wildcard (Auto-Subdomain *)';
+$wb['dkind_subdomain'] = 'Subdomain';
+$wb['dkind_alias'] = 'Aliasdomain';
+$wb['dkind_alias_www'] = 'Aliasdomain www';
+
+$wb['role_leaf'] = 'Zertifikat';
+$wb['role_intermediate'] = 'Zwischenzertifikat';
+$wb['role_root'] = 'Root-CA';
+$wb['source_upload'] = 'hochgeladen';
+$wb['source_aia'] = 'vom Aussteller geladen';
+
+// Fehler
+$wb['err_no_permission'] = 'Sie dürfen die SSL-Einstellungen dieser Website nicht ändern.';
+$wb['err_token'] = 'Die Seite ist abgelaufen. Bitte das Website-Formular neu laden.';
+$wb['err_upload_limit'] = 'Die Dateien sind größer, als das Panel annimmt (PHP-Upload-Grenze).';
+$wb['err_no_files'] = 'Keine Dateien empfangen.';
+$wb['err_too_many_files'] = 'Zu viele Dateien (höchstens %s).';
+$wb['err_nothing_found'] = 'In den Dateien wurde kein Zertifikat und kein Schlüssel gefunden.';
+$wb['err_no_certificate'] = 'Die Dateien enthalten kein Zertifikat, nur Schlüssel oder CSR. Bitte das Zertifikat der Zertifizierungsstelle dazulegen.';
+$wb['err_file_too_large'] = '%s ist zu groß (höchstens %s Byte).';
+$wb['err_total_too_large'] = 'Die Dateien sind insgesamt zu groß (höchstens %s Byte).';
+$wb['err_zip_unsupported'] = 'ZIP-Dateien können auf diesem Server nicht gelesen werden (PHP-Erweiterung zip fehlt).';
+$wb['err_zip_invalid'] = '%s ist keine gültige ZIP-Datei.';
+$wb['err_zip_too_many'] = '%s enthält zu viele Dateien (höchstens %s).';
+$wb['err_internal'] = 'Interner Fehler beim Lesen der Dateien (temporäres Verzeichnis nicht beschreibbar).';
+$wb['err_password_required'] = '%s ist mit einem Passwort geschützt. Bitte das Passwort eingeben.';
+$wb['err_password_wrong'] = 'Falsches Passwort für %s.';
+$wb['err_pkcs12_invalid'] = '%s konnte nicht als PFX/P12-Datei gelesen werden (beschädigt oder nicht unterstützt).';
+$wb['err_key_password_required'] = 'Der private Schlüssel in %s ist verschlüsselt. Bitte das Passwort eingeben; der Schlüssel wird dann ohne Passwort gespeichert, weil der Webserver ihn so braucht.';
+$wb['err_key_password_wrong'] = 'Falsches Passwort für den privaten Schlüssel in %s.';
+$wb['err_key_export'] = 'Der private Schlüssel konnte nicht umgewandelt werden.';
+$wb['err_only_ca_certs'] = 'Nur CA-Zertifikate gefunden. Das Zertifikat für Ihre Domain fehlt.';
+$wb['err_key_mismatch'] = 'Der private Schlüssel gehört nicht zum Zertifikat (%s).';
+$wb['err_key_mismatch_existing_form'] = 'Das Zertifikat (%s) gehört nicht zum privaten Schlüssel im Formular. Bitte den passenden privaten Schlüssel dazulegen.';
+$wb['err_no_key'] = 'Kein privater Schlüssel gefunden. Bitte die Schlüsseldatei dazulegen oder den CSR vorher in ISPConfig erstellen, dann steht der Schlüssel schon im Formular.';
+$wb['err_expired'] = 'Das Zertifikat ist abgelaufen (%s).';
+$wb['err_acme_invalid'] = 'Das Zertifikat enthält einen Namen unter acme.invalid (vorläufiges Let\'s-Encrypt-Zertifikat) und kann nicht verwendet werden.';
+$wb['err_field_cert_foreign'] = 'Das Feld „SSL-Zertifikat“ enthält einen Block, der kein Zertifikat ist (%s).';
+$wb['err_field_cert_invalid'] = 'Das Feld „SSL-Zertifikat“ enthält kein gültiges Zertifikat.';
+$wb['err_field_bundle_invalid'] = 'Das Feld „SSL-Bundle“ enthält ein ungültiges Zertifikat.';
+$wb['err_field_bundle_foreign'] = 'Das Feld „SSL-Bundle“ darf nur Zertifikate enthalten, gefunden: %s.';
+$wb['err_field_key_invalid'] = 'Das Feld „SSL-Key“ enthält keinen gültigen privaten Schlüssel.';
+$wb['err_field_key_encrypted'] = 'Der private Schlüssel ist mit einem Passwort geschützt, der Webserver kann ihn nicht verwenden. Die Schlüsseldatei in das Import-Feld ziehen und das Passwort eingeben, dann wird er ohne Passwort gespeichert.';
+$wb['err_key_mismatch_existing'] = 'Der private Schlüssel gehört nicht zum Zertifikat.';
+$wb['err_ssl_ip_conflict'] = 'SSL kann nicht aktiviert werden: SNI ist auf diesem Server ausgeschaltet und eine andere Website mit SSL nutzt dieselbe IP-Adresse.';
+$wb['err_kdf_iterations'] = '%s verlangt %s Schlüsselableitungs-Durchläufe und wird aus Sicherheitsgründen nicht geöffnet. Bitte mit üblichen Einstellungen neu exportieren.';
+$wb['err_field_label'] = 'Blöcke vom Typ „%s“ liest der Webserver nicht. Bitte als normales „BEGIN CERTIFICATE“ einfügen oder die Datei in das Import-Feld ziehen.';
+$wb['err_busy'] = 'Es läuft bereits eine Prüfung. Bitte einen Moment warten.';
+
+// Warnungen
+$wb['warn_file_empty'] = '%s ist leer.';
+$wb['warn_nested_zip'] = 'ZIP-Dateien innerhalb von %s werden nicht entpackt.';
+$wb['warn_file_unknown'] = '%s wurde nicht als Zertifikat, Schlüssel oder CSR erkannt.';
+$wb['warn_zip_empty'] = '%s enthält keine Zertifikatsdateien.';
+$wb['warn_block_invalid'] = '%s: Ein Block vom Typ %s ist beschädigt und wurde übersprungen.';
+$wb['warn_block_unknown'] = '%s: Blocktyp %s wird nicht unterstützt und wurde übersprungen.';
+$wb['warn_foreign_leaf'] = 'Zertifikat %s gehört nicht zum privaten Schlüssel und wurde ignoriert.';
+$wb['warn_multiple_leaves'] = '%s Server-Zertifikate gefunden, angezeigt wird das am längsten gültige. Den privaten Schlüssel dazulegen, um das richtige auszuwählen.';
+$wb['warn_aia_failed'] = 'Das Zwischenzertifikat konnte nicht von %s geladen werden.';
+$wb['warn_uploaded_key_unused'] = 'Der private Schlüssel in %s gehört nicht zum Zertifikat; verwendet wird der Schlüssel, der schon im Formular steht.';
+$wb['warn_locked_ignored'] = '%s ist passwortgeschützt und wurde nicht geöffnet; Schlüssel und Zertifikat stammen aus den anderen Dateien.';
+$wb['warn_too_many_certs'] = 'Mehr als %s Zertifikate – der Rest wurde ignoriert.';
+$wb['warn_too_many_keys'] = 'Mehr als %s Schlüssel – der Rest wurde ignoriert.';
+
+// Hinweise
+$wb['note_pfx_legacy'] = '%s nutzt eine ältere Verschlüsselung (z. B. aus Windows/IIS) und wurde mit dem Legacy-Modus von OpenSSL gelesen.';
+$wb['note_key_decrypted'] = 'Der private Schlüssel aus %s wurde entschlüsselt.';
+$wb['note_older_cert_ignored'] = '%s ältere(s) Zertifikat(e) mit demselben Schlüssel ignoriert, verwendet wird das neueste.';
+$wb['note_cert_unused'] = 'Zertifikat %s gehört nicht zur Kette und wird nicht verwendet.';
+$wb['note_root_dropped'] = 'Root-Zertifikat %s kommt nicht ins Bundle (Clients haben es bereits).';
+$wb['note_aia_fetched'] = 'Fehlendes Zwischenzertifikat von %s geladen.';
+
+// Prüfungen
+$wb['chk_key_upload'] = 'Privater Schlüssel passt zum Zertifikat.';
+$wb['chk_key_existing'] = 'Zertifikat passt zum privaten Schlüssel, der schon im Formular steht (aus dem CSR).';
+$wb['chk_key_missing'] = 'Passender privater Schlüssel fehlt.';
+$wb['chk_valid'] = 'Gültig bis %s (%s Tage).';
+$wb['chk_expired'] = 'Abgelaufen am %s.';
+$wb['chk_not_yet_valid'] = 'Erst gültig ab %s.';
+$wb['chk_expires_soon'] = 'Läuft in %s Tagen ab (%s).';
+$wb['chk_self_signed'] = 'Selbst signiertes Zertifikat: Browser zeigen eine Warnung.';
+$wb['chk_chain_trusted'] = 'Kette vollständig und vertrauenswürdig (%s Zwischenzertifikat(e)).';
+$wb['chk_chain_incomplete'] = 'Kette unvollständig: Das Zwischenzertifikat von „%s“ fehlt. Bitte dazulegen (oft eine .ca-bundle-Datei); ohne scheitern manche Browser und viele Apps.';
+$wb['chk_chain_private'] = 'Kette vollständig bis „%s“, diese Root-CA ist aber nicht öffentlich vertrauenswürdig (interne CA?).';
+$wb['chk_chain_unknown_root'] = 'Kette endet bei „%s“: Dieses Aussteller-Zertifikat fehlt und ist keine bekannte Root-CA. Bei einer internen CA ist das in Ordnung, sonst bitte das fehlende Zwischenzertifikat dazulegen.';
+$wb['chk_chain_untrusted'] = 'Die Kette konnte nicht gegen die öffentlichen Root-CAs geprüft werden.';
+$wb['chk_domains_ok'] = 'Alle %s Namen der Website sind abgedeckt.';
+$wb['chk_domain_main_missing'] = 'Das Zertifikat gilt nicht für die Domain der Website: %s.';
+$wb['chk_domain_other_missing'] = 'Nicht abgedeckt: %s. Besucher bekommen dort eine Zertifikatswarnung.';
+$wb['chk_no_server_auth'] = 'Das Zertifikat ist nicht für Webserver ausgestellt (erweiterte Schlüsselverwendung ohne „TLS Web Server Authentication“).';
+$wb['chk_leaf_is_ca'] = 'Das Zertifikat ist als CA-Zertifikat markiert.';
+$wb['chk_weak_key'] = 'RSA-Schlüssel mit nur %s Bit, empfohlen sind mindestens 2048.';
+$wb['chk_weak_signature'] = 'Schwacher Signaturalgorithmus (%s).';
+$wb['chk_csr_match'] = 'Der CSR gehört zum Zertifikat.';
+
+// Zertifikatsablage und Auswahl
+$wb['js_source_pick'] = '— Gespeichertes Zertifikat auswählen —';
+$wb['js_source_group_store'] = 'Zertifikatsablage';
+$wb['js_source_group_web'] = 'Zertifikat einer anderen Website';
+$wb['js_source_not_covering'] = 'gilt nicht für diese Domain';
+$wb['js_source_store'] = 'aus der Ablage';
+$wb['js_source_web'] = 'von anderer Website';
+$wb['js_opt_follow'] = 'Mit dem Ablage-Zertifikat verknüpfen: Verlängerungen in der Ablage werden automatisch übernommen';
+$wb['js_opt_store_save'] = 'Zusätzlich in der Zertifikatsablage speichern (für weitere Websites und Verlängerungen) unter dem Namen:';
+$wb['js_store_name_placeholder'] = 'Name in der Ablage';
+$wb['js_link_text'] = 'Diese Website ist mit dem Ablage-Zertifikat „%s“ (gültig bis %s) verknüpft. Wird es in der Ablage erneuert, wird es hier automatisch übernommen.';
+$wb['js_link_remove'] = 'Verknüpfung lösen';
+$wb['js_store_title'] = 'SSL-Zertifikate';
+$wb['js_store_intro'] = 'Zertifikate einmal hochladen und beliebigen Websites zuweisen, z. B. ein Wildcard-Zertifikat. Beim Erneuern werden alle zugewiesenen Websites automatisch aktualisiert.';
+$wb['js_store_add_title'] = 'Zertifikat hinzufügen';
+$wb['js_store_save_button'] = 'In Ablage speichern';
+$wb['js_store_list_title'] = 'Gespeicherte Zertifikate (%s)';
+$wb['js_store_empty'] = 'Noch keine Zertifikate gespeichert.';
+$wb['js_f_owner'] = 'Besitzer';
+$wb['js_store_websites'] = 'Websites (%s):';
+$wb['js_store_hidden_website'] = '(Website eines anderen Benutzers)';
+$wb['js_store_unassign'] = 'Verknüpfung lösen (das Zertifikat bleibt in der Website)';
+$wb['js_store_assign'] = 'Website zuweisen';
+$wb['js_store_renew'] = 'Erneuern';
+$wb['js_store_rename'] = 'Umbenennen';
+$wb['js_store_rename_prompt'] = 'Neuer Name:';
+$wb['js_store_delete'] = 'Löschen';
+$wb['js_store_delete_confirm'] = '„%s“ aus der Ablage löschen? %s zugewiesene Website(s) behalten ihr Zertifikat, werden aber nicht mehr automatisch erneuert.';
+$wb['js_store_no_targets'] = 'Keine weitere Website verfügbar.';
+$wb['js_store_assign_button'] = 'Zuweisen';
+$wb['js_store_renew_intro'] = 'Neues Zertifikat (mit Schlüssel) hineinziehen. Es ersetzt das gespeicherte und wird in %s zugewiesene Website(s) geschrieben.';
+$wb['js_store_renew_drop'] = 'Erneuertes Zertifikat hierher ziehen oder klicken zum Auswählen';
+$wb['js_store_replace_button'] = 'Ersetzen und %s Website(s) aktualisieren';
+$wb['js_store_names_lost'] = 'Das neue Zertifikat gilt nicht mehr für: %s.';
+$wb['js_store_replaced'] = 'Zertifikat ersetzt, %s Website(s) werden beim nächsten Serverlauf aktualisiert.';
+$wb['err_store_duplicate'] = 'Dieses Zertifikat ist bereits in der Ablage gespeichert („%s“).';
+$wb['err_store_same'] = 'Das ist dasselbe Zertifikat wie das gespeicherte.';
+$wb['warn_ssl_still_off'] = 'SSL ist für diese Website noch ausgeschaltet; das Zertifikat wird erst nach dem Einschalten verwendet.';
+$wb['warn_le_still_on'] = 'Let\'s Encrypt ist für diese Website noch aktiv; das Zertifikat wird erst nach dem Ausschalten verwendet.';
+$wb['warn_store_exists'] = 'Bereits in der Ablage gespeichert als „%s“.';

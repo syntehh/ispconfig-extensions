@@ -1,0 +1,120 @@
+/* ISPConfig extension "sslimport" – drop zone in Sites → Website → SSL */
+.sslimport { --si-border: #c8ced6; --si-accent: #2a7ab8; --si-bg: #f7f9fb; --si-ok: #2e7d32; --si-warn: #b26a00; --si-err: #c62828; --si-muted: #6b7480; }
+.sslimport [hidden] { display: none !important; }
+
+.sslimport-drop {
+	position: relative;
+	border: 2px dashed var(--si-border);
+	border-radius: 6px;
+	background: var(--si-bg);
+	padding: 18px 16px;
+	text-align: center;
+	cursor: pointer;
+	transition: border-color .15s, background-color .15s;
+	outline: none;
+}
+.sslimport-drop:hover, .sslimport-drop:focus { border-color: var(--si-accent); }
+.sslimport-drop:focus { box-shadow: 0 0 0 3px rgba(42, 122, 184, .2); }
+.sslimport-drop.is-over { border-color: var(--si-accent); background: #eaf3fa; }
+.sslimport-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.sslimport-drop-main { font-weight: 600; font-size: 14px; }
+.sslimport-drop-main::before {
+	content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 8px; vertical-align: -2px;
+	background: no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a7ab8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4M7 9l5-5 5 5'/%3E%3Cpath d='M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3'/%3E%3C/svg%3E");
+}
+.sslimport-drop-sub { color: var(--si-muted); font-size: 12px; margin-top: 4px; }
+
+.sslimport-files { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.sslimport-file { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; border: 1px solid var(--si-border); border-radius: 14px; padding: 2px 4px 2px 10px; background: #fff; font-size: 12px; }
+.sslimport-file.is-problem { border-color: var(--si-err); }
+.sslimport-file-name { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+.sslimport-file-meta, .sslimport-file-kind { color: var(--si-muted); white-space: nowrap; }
+.sslimport-file-kind::before { content: "· "; }
+.sslimport-file-remove { border: 0; background: transparent; color: var(--si-muted); font-size: 16px; line-height: 1; width: 22px; height: 22px; border-radius: 50%; cursor: pointer; padding: 0; }
+.sslimport-file-remove:hover, .sslimport-file-remove:focus { background: #eceff3; color: #222; }
+
+.sslimport-pass { display: flex; gap: 6px; margin-top: 8px; max-width: 560px; }
+.sslimport-pass .form-control.is-wrong { border-color: var(--si-err); }
+
+.sslimport-busy { margin-top: 8px; color: var(--si-muted); font-size: 12px; }
+.sslimport-busy::before { content: ""; display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; border: 2px solid var(--si-border); border-top-color: var(--si-accent); border-radius: 50%; animation: sslimport-spin .8s linear infinite; }
+@keyframes sslimport-spin { to { transform: rotate(360deg); } }
+
+.sslimport-messages:empty { display: none; }
+.sslimport-messages { margin-top: 8px; }
+.sslimport-msg { border-left: 3px solid; padding: 6px 10px; margin-bottom: 4px; border-radius: 0 4px 4px 0; font-size: 13px; }
+.sslimport-msg.is-error { border-color: var(--si-err); background: #fdecea; }
+.sslimport-msg.is-warn { border-color: var(--si-warn); background: #fff4e5; }
+.sslimport-msg.is-ok { border-color: var(--si-ok); background: #edf7ee; }
+
+.sslimport-result { margin-top: 10px; border: 1px solid var(--si-border); border-radius: 6px; padding: 10px 12px; background: #fff; font-size: 13px; }
+.sslimport-summary-head { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 6px; }
+.sslimport-cn { font-weight: 700; font-size: 15px; word-break: break-all; }
+.sslimport-badge { font-size: 11px; padding: 1px 8px; border-radius: 10px; background: #edf7ee; color: var(--si-ok); border: 1px solid #c6e3c8; }
+.sslimport-badge.is-warn { background: #fff4e5; color: var(--si-warn); border-color: #f3d39b; }
+.sslimport-badge.is-error { background: #fdecea; color: var(--si-err); border-color: #f2b8b5; }
+.sslimport-dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 0 0 8px; }
+.sslimport-dl dt { color: var(--si-muted); font-weight: normal; }
+.sslimport-dl dd { margin: 0; word-break: break-all; }
+
+.sslimport-checks, .sslimport-coverage ul, .sslimport-notes { list-style: none; padding: 0; margin: 6px 0; }
+.sslimport-checks li, .sslimport-coverage li { display: flex; gap: 8px; align-items: baseline; padding: 2px 0; }
+.sslimport-icon { display: inline-block; width: 16px; height: 16px; line-height: 16px; text-align: center; border-radius: 50%; font-size: 11px; font-weight: 700; color: #fff; flex: none; }
+.is-ok > .sslimport-icon { background: var(--si-ok); }
+.is-warn > .sslimport-icon { background: var(--si-warn); }
+.is-error > .sslimport-icon { background: var(--si-err); }
+
+.sslimport-chain, .sslimport-coverage { margin-top: 6px; }
+.sslimport-chain summary, .sslimport-coverage summary { cursor: pointer; color: var(--si-accent); }
+.sslimport-chain ol { margin: 6px 0 0; padding-left: 20px; }
+.sslimport-chain li { padding: 2px 0; }
+.sslimport-chain li > span { vertical-align: baseline; }
+.sslimport-chain-role { display: inline-block; min-width: 150px; margin-right: 8px; color: var(--si-muted); }
+.sslimport-chain-cn { font-weight: 600; margin-right: 8px; word-break: break-all; }
+.sslimport-chain-meta, .sslimport-cov-kind { color: var(--si-muted); font-size: 12px; }
+.sslimport-chain li.role-root { opacity: .7; }
+.sslimport-cov-name { font-family: Menlo, Consolas, monospace; font-size: 12px; }
+
+.sslimport-notes li { padding: 2px 0 2px 14px; position: relative; font-size: 12px; }
+.sslimport-notes li::before { content: ""; position: absolute; left: 2px; top: 8px; width: 6px; height: 6px; border-radius: 50%; }
+.sslimport-notes li.is-warn::before { background: var(--si-warn); }
+.sslimport-notes li.is-note::before { background: var(--si-muted); }
+
+.sslimport-options { margin-top: 10px; display: flex; flex-direction: column; gap: 4px; }
+.sslimport-opt { font-weight: normal; margin: 0; cursor: pointer; }
+
+textarea.sslimport-filled { animation: sslimport-flash 1.6s ease-out; border-color: var(--si-ok); }
+@keyframes sslimport-flash { from { background-color: #e3f3e4; } to { background-color: #fff; } }
+
+@media (max-width: 767px) {
+	.sslimport-dl { grid-template-columns: 1fr; }
+	.sslimport-file-name { max-width: 160px; }
+	.sslimport-chain-role { min-width: 0; display: block; }
+}
+
+/* picker, link, store options (1.1) */
+.sslimport-link { border-left: 3px solid var(--si-accent); background: #eef5fb; padding: 6px 10px; margin-bottom: 8px; border-radius: 0 4px 4px 0; font-size: 13px; }
+.sslimport-link .btn { margin-left: 4px; }
+.sslimport-source-row { margin-bottom: 8px; }
+.sslimport-file.is-source { border-color: var(--si-accent); background: #eef5fb; }
+.sslimport-opt-store label { font-weight: normal; margin: 0; cursor: pointer; }
+.sslimport-opt-store .sslimport-store-name { margin-top: 4px; max-width: 420px; }
+
+/* certificate store page */
+.sslimport-store { max-width: 980px; }
+.sslimport-store h3 { font-size: 16px; margin: 22px 0 10px; }
+.sslimport-store-intro { color: var(--si-muted); }
+.sslimport-store-add { border: 1px solid var(--si-border); border-radius: 6px; padding: 4px 14px 14px; background: #fff; }
+.sslimport-store-save { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; align-items: center; }
+.sslimport-store-save .form-control { width: auto; min-width: 240px; flex: 1 1 240px; }
+.sslimport-store-list { display: flex; flex-direction: column; gap: 10px; }
+.sslimport-store-card { border: 1px solid var(--si-border); border-radius: 6px; padding: 10px 14px; background: #fff; font-size: 13px; }
+.sslimport-store-webs { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 8px; }
+.sslimport-store-webs .sslimport-files { margin: 0; }
+.sslimport-store-webs-label { color: var(--si-muted); }
+.sslimport-store-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+.sslimport-store-panel { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--si-border); display: flex; flex-direction: column; gap: 6px; }
+.sslimport-store-panel > select { max-width: 480px; }
+.sslimport-store-panel > .btn { align-self: flex-start; }
+.sslimport-btn-danger { color: var(--si-err); }
+.sslimport-store-empty { color: var(--si-muted); }
