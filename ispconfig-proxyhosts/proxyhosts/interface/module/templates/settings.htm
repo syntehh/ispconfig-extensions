@@ -1,0 +1,33 @@
+<link rel="stylesheet" href="proxyhosts/css/proxyhosts.css?v=1.0.0" />
+<div class='page-header'>
+	<h1>{tmpl_var name='settings_head_txt'}</h1>
+</div>
+<div class="ph-wrap">
+	<p>{tmpl_var name='settings_desc_txt'}</p>
+	<div class="alert alert-danger" id="ph-set-errors" style="display:none"></div>
+	<div class="alert alert-success" id="ph-set-ok" style="display:none">{tmpl_var name='saved_txt'}</div>
+	<tmpl_loop name='servers'>
+	<div class="ph-set-server" data-server="{tmpl_var name='server_id'}">
+		<h4 class="ph-section">{tmpl_var name="server_txt"}: {tmpl_var name="server_name"}</h4>
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='allowlist_txt'}</label>
+			<div class="col-sm-9">
+				<textarea class="form-control ph-set-allow" rows="6" spellcheck="false" style="font-family:Menlo,Consolas,monospace;font-size:12px">{tmpl_var name='client_allowlist'}</textarea>
+				<div class="ph-hint">{tmpl_var name='allowlist_hint_txt'}</div>
+			</div>
+		</div>
+		<div class="form-group">
+			<div class="col-sm-3"></div>
+			<div class="col-sm-9">
+				<label class="ph-switch"><input type="checkbox" class="ph-set-container" {tmpl_var name='container_checked'} /> <span>{tmpl_var name='allow_container_ports_txt'}<small>{tmpl_var name='allow_container_ports_hint_txt'}</small></span></label>
+			</div>
+		</div>
+	</div>
+	</tmpl_loop>
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" id="ph-set-save">{tmpl_var name='btn_save_txt'}</button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="proxyhosts/host_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+	</div></div>
+</div>
+<script type="application/json" id="ph-settings-config">{tmpl_var name='ph_config'}</script>
+<script type="text/javascript">if(window.ProxyHosts) window.ProxyHosts.initSettings();</script>

@@ -1,0 +1,30 @@
+<link rel="stylesheet" href="proxyhosts/css/proxyhosts.css?v=1.0.0" />
+<div id="ph-site">
+	<tmpl_if name="ph_is_proxy_host">
+		<div class="alert alert-info">{tmpl_var name='ph_is_proxy_host_txt'} <a href="#" data-load-content="proxyhosts/host_edit.php?id={tmpl_var name='id'}">{tmpl_var name='ph_open_short_form_txt'}</a></div>
+	<tmpl_else>
+	<p class="ph-hint">{tmpl_var name='ph_site_hint_txt'}</p>
+	<div class="ph-locked" id="ph-site-locked" style="display:none">{tmpl_var name='ph_locked_txt'}</div>
+	<div class="alert alert-warning" id="ph-site-nginx" style="display:none">{tmpl_var name='ph_err_not_nginx'}</div>
+	<div class="alert alert-danger" id="ph-site-errors" style="display:none"></div>
+	<div class="alert alert-success" id="ph-site-ok" style="display:none">{tmpl_var name='ph_saved_site_txt'}</div>
+	<div class="ph-rows">
+		<table class="table">
+			<thead><tr><th>{tmpl_var name='ph_loc_path_txt'}</th><th>{tmpl_var name='ph_loc_target_txt'}</th><th></th><th></th><th>{tmpl_var name='ph_loc_target_path_txt'}</th><th title="WebSockets">WS</th><th></th></tr></thead>
+			<tbody id="ph-site-locations"></tbody>
+		</table>
+	</div>
+	<button type="button" class="btn btn-default formbutton-default" id="ph-site-add">{tmpl_var name='ph_add_location_txt'}</button>
+	<div class="form-group" style="margin-top:12px">
+		<label class="col-sm-3 control-label">{tmpl_var name='ph_active_txt'}</label>
+		<div class="col-sm-9"><label class="ph-switch"><input type="checkbox" id="ph-site-active" /> <span>{tmpl_var name='ph_site_active_hint_txt'}</span></label></div>
+	</div>
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" id="ph-site-save">{tmpl_var name='ph_save_locations_txt'}</button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="sites/web_vhost_domain_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+	</div></div>
+	<script type="application/json" id="ph-site-config">{tmpl_var name='ph_site_config'}</script>
+	<script type="text/javascript">if(window.ProxyHosts) { window.ProxyHosts.initSiteTab(); } else { jQuery('#ph-site-errors').text('{tmpl_var name="ph_relogin_txt"}').show(); }</script>
+	</tmpl_if>
+</div>
+<input type="hidden" name="id" value="{tmpl_var name='id'}">

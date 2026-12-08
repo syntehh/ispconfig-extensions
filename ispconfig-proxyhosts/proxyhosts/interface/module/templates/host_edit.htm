@@ -1,0 +1,171 @@
+<link rel="stylesheet" href="proxyhosts/css/proxyhosts.css?v=1.0.0" />
+<div class='page-header'>
+	<h1>{tmpl_var name='ph_title'}</h1>
+</div>
+
+<div id="ph-form" class="ph-wrap">
+	<div class="ph-locked" id="ph-locked" style="display:none">{tmpl_var name='locked_txt'}</div>
+	<div class="alert alert-danger" id="ph-errors" style="display:none"></div>
+	<div class="alert alert-warning" id="ph-warnings" style="display:none"></div>
+
+	<ul class="nav nav-tabs ph-tabs">
+		<li class="active"><a data-ph-tab="details">{tmpl_var name='tab_details_txt'}</a></li>
+		<li><a data-ph-tab="ssl">{tmpl_var name='tab_ssl_txt'}</a></li>
+		<li><a data-ph-tab="locations">{tmpl_var name='tab_locations_txt'} <span class="badge" id="ph-loc-count"></span></a></li>
+		<li><a data-ph-tab="access">{tmpl_var name='tab_access_txt'}</a></li>
+		<tmpl_if name='is_admin'><li><a data-ph-tab="advanced">{tmpl_var name='tab_advanced_txt'}</a></li></tmpl_if>
+	</ul>
+
+	<!-- Details -->
+	<div class="ph-pane active" data-ph-pane="details">
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='domains_txt'}</label>
+			<div class="col-sm-9">
+				<div class="ph-chips" id="ph-domains"><input type="text" id="ph-domain-input" autocomplete="off" spellcheck="false" placeholder="{tmpl_var name='domains_placeholder_txt'}" /></div>
+				<div class="ph-hint">{tmpl_var name='domains_hint_txt'}</div>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='target_txt'}</label>
+			<div class="col-sm-9">
+				<div class="ph-target-row">
+					<select class="form-control" id="ph-scheme"><option value="http">http://</option><option value="https">https://</option></select>
+					<input type="text" class="form-control ph-host" id="ph-host" placeholder="{tmpl_var name='target_host_placeholder_txt'}" autocomplete="off" spellcheck="false" />
+					<input type="text" class="form-control ph-port" id="ph-port" placeholder="{tmpl_var name='target_port_placeholder_txt'}" inputmode="numeric" />
+					<button type="button" class="btn btn-default formbutton-default" id="ph-test">{tmpl_var name='test_target_txt'}</button>
+					<span class="ph-result" id="ph-test-result"></span>
+				</div>
+				<div class="ph-hint">{tmpl_var name='target_hint_txt'}</div>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='options_txt'}</label>
+			<div class="col-sm-9">
+				<label class="ph-switch"><input type="checkbox" id="ph-websockets" /> <span>{tmpl_var name='websockets_txt'}<small>{tmpl_var name='websockets_hint_txt'}</small></span></label>
+				<label class="ph-switch"><input type="checkbox" id="ph-cache" /> <span>{tmpl_var name='cache_assets_txt'}<small>{tmpl_var name='cache_assets_hint_txt'}</small></span></label>
+				<label class="ph-switch"><input type="checkbox" id="ph-exploits" /> <span>{tmpl_var name='block_exploits_txt'}<small>{tmpl_var name='block_exploits_hint_txt'}</small></span></label>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-sm-3 control-label" for="ph-maxbody">{tmpl_var name='max_body_txt'}</label>
+			<div class="col-sm-9">
+				<input type="text" class="form-control" id="ph-maxbody" style="max-width:140px" inputmode="numeric" />
+				<div class="ph-hint">{tmpl_var name='max_body_hint_txt'}</div>
+			</div>
+		</div>
+		<div class="form-group" id="ph-owner-row" style="display:none">
+			<label class="col-sm-3 control-label" for="ph-client">{tmpl_var name='client_txt'}</label>
+			<div class="col-sm-9"><select class="form-control" id="ph-client"></select></div>
+		</div>
+		<div class="form-group" id="ph-server-row" style="display:none">
+			<label class="col-sm-3 control-label" for="ph-server">{tmpl_var name='server_txt'}</label>
+			<div class="col-sm-9"><select class="form-control" id="ph-server"></select></div>
+		</div>
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='active_txt'}</label>
+			<div class="col-sm-9"><label class="ph-switch"><input type="checkbox" id="ph-active" /> <span>{tmpl_var name='active_hint_txt'}</span></label></div>
+		</div>
+	</div>
+
+	<!-- SSL -->
+	<div class="ph-pane" data-ph-pane="ssl">
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='ssl_cert_txt'}</label>
+			<div class="col-sm-9">
+				<label class="ph-switch ph-le-row"><input type="checkbox" id="ph-le" /> <span>{tmpl_var name='letsencrypt_txt'}<small>{tmpl_var name='letsencrypt_hint_txt'}</small></span></label>
+				<label class="ph-switch ph-ssl-row"><input type="checkbox" id="ph-ssl" /> <span>{tmpl_var name='ssl_own_txt'}<small>{tmpl_var name='ssl_own_hint_txt'}</small></span></label>
+				<div id="ph-cert-link" class="ph-hint"></div>
+			</div>
+		</div>
+		<div class="form-group">
+			<label class="col-sm-3 control-label">{tmpl_var name='ssl_options_txt'}</label>
+			<div class="col-sm-9">
+				<label class="ph-switch"><input type="checkbox" id="ph-force" /> <span>{tmpl_var name='force_https_txt'}</span></label>
+				<label class="ph-switch"><input type="checkbox" id="ph-hsts" /> <span>{tmpl_var name='hsts_txt'}<small>{tmpl_var name='hsts_hint_txt'}</small></span></label>
+				<label class="ph-switch" style="margin-left:22px"><input type="checkbox" id="ph-hsts-sub" /> <span>{tmpl_var name='hsts_subdomains_txt'}</span></label>
+				<div class="ph-hint">{tmpl_var name='http2_hint_txt'}</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- Locations -->
+	<div class="ph-pane" data-ph-pane="locations">
+		<p class="ph-hint">{tmpl_var name='locations_hint_txt'}</p>
+		<div class="ph-rows">
+			<table class="table">
+				<thead><tr><th>{tmpl_var name='loc_path_txt'}</th><th>{tmpl_var name='loc_target_txt'}</th><th></th><th></th><th>{tmpl_var name='loc_target_path_txt'}</th><th title="WebSockets">WS</th><th></th></tr></thead>
+				<tbody id="ph-locations"></tbody>
+			</table>
+		</div>
+		<button type="button" class="btn btn-default formbutton-default" id="ph-add-location">{tmpl_var name='add_location_txt'}</button>
+	</div>
+
+	<!-- Access -->
+	<div class="ph-pane" data-ph-pane="access">
+		<h4 class="ph-section">{tmpl_var name="auth_head_txt"}</h4>
+		<p class="ph-hint">{tmpl_var name='auth_hint_txt'}</p>
+		<div class="ph-rows">
+			<table class="table">
+				<thead><tr><th>{tmpl_var name='auth_user_txt'}</th><th>{tmpl_var name='auth_password_txt'}</th><th></th></tr></thead>
+				<tbody id="ph-users"></tbody>
+			</table>
+		</div>
+		<button type="button" class="btn btn-default formbutton-default" id="ph-add-user">{tmpl_var name='add_user_txt'}</button>
+		<div class="form-group" style="margin-top:12px">
+			<label class="col-sm-3 control-label" for="ph-realm">{tmpl_var name='auth_realm_txt'}</label>
+			<div class="col-sm-9"><input type="text" class="form-control" id="ph-realm" maxlength="64" style="max-width:320px" /></div>
+		</div>
+		<div class="form-group">
+			<div class="col-sm-3"></div>
+			<div class="col-sm-9"><label class="ph-switch"><input type="checkbox" id="ph-passauth" /> <span>{tmpl_var name='pass_auth_txt'}<small>{tmpl_var name='pass_auth_hint_txt'}</small></span></label></div>
+		</div>
+
+		<h4 class="ph-section" style="margin-top:24px">{tmpl_var name="ip_head_txt"}</h4>
+		<p class="ph-hint">{tmpl_var name='ip_hint_txt'}</p>
+		<div class="ph-rows">
+			<table class="table">
+				<thead><tr><th style="width:160px">{tmpl_var name='ip_action_txt'}</th><th>{tmpl_var name='ip_addr_txt'}</th><th></th></tr></thead>
+				<tbody id="ph-rules"></tbody>
+			</table>
+		</div>
+		<button type="button" class="btn btn-default formbutton-default" id="ph-add-rule">{tmpl_var name='add_rule_txt'}</button>
+		<div class="form-group" style="margin-top:12px">
+			<label class="col-sm-3 control-label" for="ph-default">{tmpl_var name='ip_default_txt'}</label>
+			<div class="col-sm-9"><select class="form-control" id="ph-default" style="max-width:320px"><option value="allow">{tmpl_var name='ip_default_allow_txt'}</option><option value="deny">{tmpl_var name='ip_default_deny_txt'}</option></select></div>
+		</div>
+		<div class="form-group" id="ph-satisfy-row">
+			<label class="col-sm-3 control-label" for="ph-satisfy">{tmpl_var name='satisfy_txt'}</label>
+			<div class="col-sm-9"><select class="form-control" id="ph-satisfy" style="max-width:420px"><option value="all">{tmpl_var name='satisfy_all_txt'}</option><option value="any">{tmpl_var name='satisfy_any_txt'}</option></select></div>
+		</div>
+	</div>
+
+	<tmpl_if name='is_admin'>
+	<!-- Advanced (admin) -->
+	<div class="ph-pane" data-ph-pane="advanced">
+		<div class="form-group">
+			<label class="col-sm-3 control-label" for="ph-advanced">{tmpl_var name='advanced_txt'}</label>
+			<div class="col-sm-9">
+				<textarea class="form-control" id="ph-advanced" rows="10" spellcheck="false" style="font-family:Menlo,Consolas,monospace;font-size:12px"></textarea>
+				<div class="ph-hint">{tmpl_var name='advanced_hint_txt'}</div>
+			</div>
+		</div>
+		<div class="form-group">
+			<div class="col-sm-3"></div>
+			<div class="col-sm-9">
+				<button type="button" class="btn btn-default formbutton-default" id="ph-preview-btn">{tmpl_var name='preview_txt'}</button>
+				<a href="#" class="btn btn-default formbutton-default" id="ph-fullview" style="display:none">{tmpl_var name='full_view_txt'}</a>
+				<div class="ph-preview" id="ph-preview" style="display:none;margin-top:8px"></div>
+			</div>
+		</div>
+	</div>
+	</tmpl_if>
+
+	<div class="clear"><div class="right">
+		<button class="btn btn-default formbutton-success" type="button" id="ph-save">{tmpl_var name='btn_save_txt'}</button>
+		<button class="btn btn-default formbutton-default" type="button" data-load-content="proxyhosts/host_list.php">{tmpl_var name='btn_cancel_txt'}</button>
+	</div></div>
+</div>
+<script type="application/json" id="ph-form-config">{tmpl_var name='ph_config'}</script>
+<script type="text/javascript">
+	if(window.ProxyHosts) { window.ProxyHosts.initForm(); } else { jQuery('#ph-errors').text('{tmpl_var name="relogin_txt"}').show(); }
+</script>

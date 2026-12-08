@@ -1,0 +1,12 @@
+# ISPConfig extension "proxyhosts" - files enabled by the extension framework
+# action:source (in the extension):target (below /usr/local/ispconfig)
+# c = copy, s = symlink, d = create directory (the source only has to exist)
+d:interface:interface/web/sites/lib/plugin.d
+c:interface/module:interface/web/proxyhosts
+c:lib/proxyhosts_conf.inc.php:interface/web/proxyhosts/lib/proxyhosts_conf.inc.php
+c:interface/menu/proxyhosts.menu.php:interface/web/sites/lib/menu.d/proxyhosts.menu.php
+c:interface/plugin/proxyhosts_ui_plugin.inc.php:interface/web/sites/lib/plugin.d/proxyhosts_ui_plugin.inc.php
+c:interface/js/proxyhosts.js:interface/web/js/js.d/proxyhosts.js
+c:interface/templates/proxyhosts_web_vhost_domain_proxy.htm:interface/web/sites/templates/proxyhosts_web_vhost_domain_proxy.htm
+s:server/proxyhosts_plugin.inc.php:server/plugins-enabled/proxyhosts_plugin.inc.php
+s:server/cron/500-proxyhosts_monitor.inc.php:server/lib/classes/cron.d/500-proxyhosts_monitor.inc.php

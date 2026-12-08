@@ -1,0 +1,3 @@
+# Slave servers write the monitor status and test results of their proxy hosts.
+proxyhosts_status:SELECT,INSERT,UPDATE,DELETE
+proxyhosts_test:SELECT,INSERT,UPDATE,DELETE

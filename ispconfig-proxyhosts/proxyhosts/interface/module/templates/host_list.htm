@@ -1,0 +1,37 @@
+<link rel="stylesheet" href="proxyhosts/css/proxyhosts.css?v=1.0.0" />
+<div class='page-header'>
+	<h1>{tmpl_var name='list_head_txt'}</h1>
+</div>
+<p>{tmpl_var name='list_desc_txt'}</p>
+
+<p class="fieldset-legend">{tmpl_var name='toolsarea_head_txt'}</p>
+<tmpl_if name='can_add'>
+<button class="btn btn-default formbutton-success" type="button" data-load-content="proxyhosts/host_edit.php">{tmpl_var name='add_new_txt'}</button>
+</tmpl_if>
+<tmpl_if name='is_admin'>
+<button class="btn btn-default formbutton-default" type="button" data-load-content="proxyhosts/settings.php">{tmpl_var name='settings_txt'}</button>
+</tmpl_if>
+
+<p class="fieldset-legend">{tmpl_var name='list_head_txt'}</p>
+<div class="table-wrapper marginTop15 ph-wrap">
+	<table class="table ph-table" id="ph-list">
+		<thead class="dark form-group-sm">
+			<tr>
+				<th>{tmpl_var name='col_status_txt'}</th>
+				<th>{tmpl_var name='col_domains_txt'}</th>
+				<th>{tmpl_var name='col_target_txt'}</th>
+				<th class="ph-hide-xs">{tmpl_var name='col_ssl_txt'}</th>
+				<th class="ph-hide-xs">{tmpl_var name='col_access_txt'}</th>
+				<th class="ph-hide-xs ph-col-client">{tmpl_var name='col_client_txt'}</th>
+				<th class="ph-hide-xs ph-col-server">{tmpl_var name='col_server_txt'}</th>
+				<th class="tiny-col">{tmpl_var name='col_active_txt'}</th>
+				<th class="small-col text-right"></th>
+			</tr>
+		</thead>
+		<tbody></tbody>
+	</table>
+</div>
+<script type="application/json" id="ph-list-config">{tmpl_var name='ph_config'}</script>
+<script type="text/javascript">
+	if(window.ProxyHosts) { window.ProxyHosts.initList(); } else { jQuery('#ph-list tbody').html('<tr><td colspan="9">{tmpl_var name="relogin_txt"}</td></tr>'); }
+</script>
